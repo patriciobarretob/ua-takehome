@@ -1,0 +1,19 @@
+May Vendor Bills,,,,,,
+Every bill in May,,,,,,
+,,,,,,
+ID,Bill Date,Vendor,Bill Number,Description,Received or Period,Amount
+B-501,2026-05-04,Harbor Bean Imports,HB-2217,Green coffee (20 bags),2026-05-04,5900
+B-502,2026-05-06,Cascade Power,CP-0426,Electric service,April 2026,432
+B-503,2026-05-08,Boxline Packaging,BX-7815,Retail bags and labels (PO 611),2026-05-07,486
+B-504,2026-05-08,Boxline Packaging,BX-7816,Retail bags and labels (PO 612),2026-05-07,486
+B-505,2026-05-12,Harbor Bean Imports,HB2217R,Green coffee (20 bags),2026-05-04,5900
+B-506,2026-05-13,Palletwise Carriers,PW-90,3 pallets green coffee (port to roastery),2026-05-12,515
+B-507,2026-05-14,Northway Freight,NF-5610,Wholesale orders (roastery to customers),2026-05-14,310
+B-508,2026-05-15,Millstone Equipment,ME-319,Bean grinder,2026-05-15,2350
+B-509,2026-05-18,Brightline Roaster Service,BR-131,Replace failed burner on existing roaster,2026-05-18,2760
+B-510,2026-05-19,Harbor Bean Imports,HB-2225,Sample coffee for new wholesale blend testing,2026-05-19,280
+B-511,2026-05-21,Boxline Packaging,BX-7850,Shipping boxes,2026-05-21,512
+B-512,2026-05-22,Northway Freight,NF-5644,"Mixed load: 2 pallets green coffee in ($260), 1 pallet wholesale orders out ($130)",2026-05-22,390
+B-513,2026-05-22,Millstone Equipment,ME-319,Delivery and installation,2026-05-22,240
+B-514,2026-05-26,Alder & Finch,AF-0526,May accounting services,May 2026,650
+B-515,2026-05-29,Harbor Bean Imports,HB-2231,Green coffee (16 bags),2026-06-02,4760

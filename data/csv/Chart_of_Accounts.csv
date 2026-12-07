@@ -1,0 +1,36 @@
+Chart of Accounts,,
+List of categories every dollar must go into,,
+,,
+Account,Name,Type
+1000,Checking,Asset
+1050,Store Payouts in Transit,Asset
+1100,Accounts Receivable,Asset
+1150,Vendor Refunds Receivable,Asset
+1200,Prepaid Expenses,Asset
+1500,Equipment,Asset
+1900,Ask Client,Asset
+2000,Accounts Payable,Liability
+2050,Accrued Expenses,Liability
+2100,Credit Card,Liability
+2200,Gift Cards Outstanding,Liability
+2300,Customer Deposits,Liability
+2500,Equipment Loan,Liability
+3000,Owner Draws and Contributions,Equity
+4000,Online Sales,Income
+4100,Wholesale Sales,Income
+4900,Discounts and Refunds,Income
+5000,Coffee Beans,Cost of Goods Sold
+5100,Packaging,Cost of Goods Sold
+5200,Shipping and Fulfillment,Cost of Goods Sold
+6000,Advertising,Expense
+6050,Contract Labor,Expense
+6100,Insurance,Expense
+6150,Interest,Expense
+6200,Meals and Travel,Expense
+6250,Office Supplies,Expense
+6300,Payment and Bank Fees,Expense
+6350,Professional Fees,Expense
+6400,Rent,Expense
+6450,Repairs and Maintenance,Expense
+6500,Software,Expense
+6550,Utilities,Expense

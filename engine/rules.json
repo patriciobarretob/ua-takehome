@@ -1,0 +1,322 @@
+{
+  "meta": {
+    "client": "Tidewell Coffee Roasters",
+    "firm": "Alder & Finch",
+    "source": "data/workbook.xlsx, tabs 'Firm Rules' and 'Apr Corrections'",
+    "notes": [
+      "trigger, treatment, reason, issued, effective_from are verbatim from the workbook (rules: 'Set January 2026' read as 2026-01-01).",
+      "match and action are the engine-facing reading of each row. They are an interpretation, not workbook text. match.tag is a closed vocabulary the model assigns to a source line; rules decide what each tag costs.",
+      "A correction applies to a line only if the line's decisive date (ship date, sales period end, service period, received date, else transaction date) is on or after effective_from.",
+      "overrides lists the ids this item supersedes where both match the same line (R-02: newest correction wins; corrections beat rules). Ties on issued date break by higher id."
+    ]
+  },
+  "field_guide": {
+    "id": "R-nn = firm rule (tab 'Firm Rules'), C-nn = correction (tab 'Apr Corrections').",
+    "kind": "'rule' or 'correction'. Corrections beat rules.",
+    "precedence": "Who decides a line, first match wins: correction (newest issued first), rule, model, ask_client. The first two values equal 'kind'.",
+    "issued": "Corrections only: the date the accountant made the correction. Decides 'newest wins' (R-02).",
+    "trigger": "Workbook text: when the item applies (rules: 'Trigger Condition'; corrections: 'When to Apply').",
+    "treatment": "Workbook text: what to do (rules: 'Treatment'; corrections: 'New Correction').",
+    "original_entry / reason": "Corrections only, verbatim: what the first close did wrong and why it was changed.",
+    "scope": "kind 'every' = applies to all lines matching trigger; 'this_transaction' = only the listed source_ids. For 'every' corrections source_ids are the April examples, not a limit.",
+    "effective_from": "Lines dated before this are not touched. Watch C-13 (2026-06-01): it does not apply to May.",
+    "overrides": "Ids this item supersedes when both match the same line.",
+    "match": "Engine-facing: which lines trigger this item (tag from the model, vendor, counterparty, or exact source_id).",
+    "action": "Engine-facing: handler = the code function that does the work; other keys are its parameters (account numbers, thresholds, rates), kept here so numbers are data, not code."
+  },
+  "precedence": ["correction", "rule", "model", "ask_client"],
+  "decided_by_values": ["Rule", "Correction", "Computation", "Model", "Ask Client"],
+  "accounts": {
+    "checking": 1000, "store_payouts_in_transit": 1050, "accounts_receivable": 1100,
+    "vendor_refunds_receivable": 1150, "prepaid_expenses": 1200, "equipment": 1500, "ask_client": 1900,
+    "accounts_payable": 2000, "accrued_expenses": 2050, "credit_card": 2100, "gift_cards_outstanding": 2200,
+    "customer_deposits": 2300, "equipment_loan": 2500, "owner": 3000,
+    "online_sales": 4000, "wholesale_sales": 4100, "discounts_refunds": 4900,
+    "coffee_beans": 5000, "packaging": 5100, "shipping_fulfillment": 5200,
+    "advertising": 6000, "contract_labor": 6050, "insurance": 6100, "interest": 6150, "meals_travel": 6200,
+    "office_supplies": 6250, "bank_fees": 6300, "professional_fees": 6350, "rent": 6400,
+    "repairs_maintenance": 6450, "software": 6500, "utilities": 6550
+  },
+  "rules": [
+    {
+      "id": "R-01", "kind": "rule",
+      "trigger": "Every entry",
+      "treatment": "Accrual basis",
+      "scope": {"kind": "every"},
+      "effective_from": "2026-01-01", "overrides": [],
+      "match": {"tag": "*"},
+      "action": {"handler": "accrual_basis"}
+    },
+    {
+      "id": "R-02", "kind": "rule",
+      "trigger": "A rule and a correction disagree",
+      "treatment": "Newest correction wins",
+      "scope": {"kind": "every"},
+      "effective_from": "2026-01-01", "overrides": [],
+      "match": {"tag": "*"},
+      "action": {"handler": "precedence", "order": "newest issued correction first, then firm rules"}
+    },
+    {
+      "id": "R-03", "kind": "rule",
+      "trigger": "Wholesale sales",
+      "treatment": "Income when shipped (money received before shipment goes to Customer Deposits)",
+      "scope": {"kind": "every"},
+      "effective_from": "2026-01-01", "overrides": [],
+      "match": {"tag": "wholesale_sale"},
+      "action": {"handler": "wholesale_revenue", "date_basis": "ship_date", "debit": 1100, "credit": 4100, "unshipped_cash_account": 2300, "partial_shipments": "recognise shipped quantity only"}
+    },
+    {
+      "id": "R-04", "kind": "rule",
+      "trigger": "Online store sales",
+      "treatment": "Use the sales dates, not the payout date",
+      "scope": {"kind": "every"},
+      "effective_from": "2026-01-01", "overrides": [],
+      "match": {"tag": "store_payout"},
+      "action": {"handler": "store_sales_by_period", "date_basis": "sales_to", "clearing_account": 1050, "sales": 4000, "discounts_refunds": 4900, "fees": 6300, "note": "Net payout = gross - gift cards used - discounts - refunds - fees. Cash line (1000/1050) is booked from the bank row."}
+    },
+    {
+      "id": "R-05", "kind": "rule",
+      "trigger": "Coffee and packaging",
+      "treatment": "Cost when received",
+      "scope": {"kind": "every"},
+      "effective_from": "2026-01-01", "overrides": [],
+      "match": {"tag": ["coffee_purchase", "packaging_purchase"]},
+      "action": {"handler": "cost_when_received", "date_basis": "received_date", "coffee": 5000, "packaging": 5100, "credit": 2000}
+    },
+    {
+      "id": "R-06", "kind": "rule",
+      "trigger": "Shipping boxes",
+      "treatment": "Office Supplies",
+      "scope": {"kind": "every"},
+      "effective_from": "2026-01-01", "overrides": [],
+      "match": {"tag": "shipping_boxes"},
+      "action": {"handler": "account", "account": 6250}
+    },
+    {
+      "id": "R-07", "kind": "rule",
+      "trigger": "Coffee samples",
+      "treatment": "Coffee Beans",
+      "scope": {"kind": "every"},
+      "effective_from": "2026-01-01", "overrides": [],
+      "match": {"tag": "coffee_samples"},
+      "action": {"handler": "account", "account": 5000}
+    },
+    {
+      "id": "R-08", "kind": "rule",
+      "trigger": "Equipment",
+      "treatment": "New equipment of $2,500+ goes to Equipment (depreciation is recorded once a year)",
+      "scope": {"kind": "every"},
+      "effective_from": "2026-01-01", "overrides": [],
+      "match": {"tag": "equipment_purchase"},
+      "action": {"handler": "equipment_threshold", "threshold": 2500, "at_or_above": 1500, "below": null, "depreciation": "annual only, no monthly entry", "note": "Treatment below the threshold is not stated; route to model, then Ask Client."}
+    },
+    {
+      "id": "R-09", "kind": "rule",
+      "trigger": "Prepaid annual plans",
+      "treatment": "Under $1,000: cost when paid. $1,000 or more: spread evenly over 12 months (if the plan starts by the 15th, that month counts as month one. If it starts later, next month is month one)",
+      "scope": {"kind": "every"},
+      "effective_from": "2026-01-01", "overrides": [],
+      "match": {"tag": "annual_plan"},
+      "action": {"handler": "prepaid_spread", "threshold": 1000, "months": 12, "month_one_if_start_day_lte": 15, "prepaid_account": 1200, "below_threshold": "expense when paid"}
+    },
+    {
+      "id": "R-10", "kind": "rule",
+      "trigger": "Electric",
+      "treatment": "The bill comes one month late. At month end, estimate the current month using the most recent actual bill then record only the difference",
+      "scope": {"kind": "every"},
+      "effective_from": "2026-01-01", "overrides": [],
+      "match": {"tag": "electric_bill"},
+      "action": {"handler": "electric_accrual", "expense": 6550, "accrued": 2050, "estimate": "most recent actual bill amount", "on_bill": "reverse prior accrual, book the difference to expense"}
+    },
+    {
+      "id": "R-11", "kind": "rule",
+      "trigger": "Card payments and owner money",
+      "treatment": "Card payments are transfers (owner money and personal spending go to Owner Draws and Contributions)",
+      "scope": {"kind": "every"},
+      "effective_from": "2026-01-01", "overrides": [],
+      "match": {"tag": ["card_payment", "owner_money", "personal_spend"]},
+      "action": {"handler": "transfer", "card_payment": {"debit": 2100, "credit": 1000}, "owner_money_and_personal": 3000}
+    },
+    {
+      "id": "R-12", "kind": "rule",
+      "trigger": "Customer gifts and giveaways",
+      "treatment": "Advertising",
+      "scope": {"kind": "every"},
+      "effective_from": "2026-01-01", "overrides": [],
+      "match": {"tag": "giveaway"},
+      "action": {"handler": "account", "account": 6000}
+    },
+    {
+      "id": "R-13", "kind": "rule",
+      "trigger": "Duplicate charges we will get back",
+      "treatment": "Vendor Refunds Receivable",
+      "scope": {"kind": "every"},
+      "effective_from": "2026-01-01", "overrides": [],
+      "match": {"tag": "duplicate_charge_recoverable"},
+      "action": {"handler": "account", "account": 1150}
+    },
+    {
+      "id": "R-14", "kind": "rule",
+      "trigger": "We do not know what it is",
+      "treatment": "Record it in Ask Client (balance sheet) and write the question.",
+      "scope": {"kind": "every"},
+      "effective_from": "2026-01-01", "overrides": [],
+      "match": {"tag": "unknown"},
+      "action": {"handler": "ask_client", "account": 1900, "requires": "question"}
+    },
+    {
+      "id": "R-15", "kind": "rule",
+      "trigger": "Rent",
+      "treatment": "Cost of the month it covers",
+      "scope": {"kind": "every"},
+      "effective_from": "2026-01-01", "overrides": [],
+      "match": {"tag": "rent"},
+      "action": {"handler": "rent_by_period", "date_basis": "month_covered", "expense": 6400, "paid_ahead": 1200}
+    }
+  ],
+  "corrections": [
+    {
+      "id": "C-01", "kind": "correction", "issued": "2026-05-04",
+      "trigger": "Every annual insurance policy",
+      "treatment": "Prepaid Expenses. April cost is $500.",
+      "original_entry": "Insurance $6,000",
+      "reason": "Policy covers 12 months",
+      "scope": {"kind": "every", "source_ids": ["K-403"]},
+      "effective_from": "2026-04-01", "overrides": [],
+      "match": {"tag": "annual_plan", "category": "insurance"},
+      "action": {"handler": "prepaid_spread", "prepaid_account": 1200, "expense": 6100, "months": 12, "note": "Restates R-09 for insurance; the first close had expensed it."}
+    },
+    {
+      "id": "C-02", "kind": "correction", "issued": "2026-05-04",
+      "trigger": "Every loan payment",
+      "treatment": "Interest $180, Equipment Loan $580",
+      "original_entry": "Loan payment, all $760 to Interest",
+      "reason": "9% a year on the balance before the payment, divided by 12",
+      "scope": {"kind": "every", "source_ids": ["K-408"]},
+      "effective_from": "2026-04-01", "overrides": [],
+      "match": {"tag": "loan_payment"},
+      "action": {"handler": "loan_split", "annual_rate": 0.09, "basis": "balance_before_payment", "periods_per_year": 12, "interest": 6150, "principal": 2500, "cash": 1000}
+    },
+    {
+      "id": "C-03", "kind": "correction", "issued": "2026-05-04",
+      "trigger": "All Northway Freight",
+      "treatment": "Shipping and Fulfillment",
+      "original_entry": "Northway Freight to Office Supplies",
+      "reason": "Northway is a freight company",
+      "scope": {"kind": "every", "source_ids": ["B-404", "B-405"]},
+      "effective_from": "2026-04-01", "overrides": [],
+      "match": {"vendor": "Northway Freight"},
+      "action": {"handler": "account", "account": 5200, "note": "Inbound coffee freight is carved out by C-09 (newer)."}
+    },
+    {
+      "id": "C-04", "kind": "correction", "issued": "2026-05-04",
+      "trigger": "Every transfer to/from N Reyes",
+      "treatment": "Owner Draws and Contributions",
+      "original_entry": "Transfer to N Reyes to Contract Labor",
+      "reason": "N Reyes is the owner",
+      "scope": {"kind": "every", "source_ids": ["K-413"]},
+      "effective_from": "2026-04-01", "overrides": [],
+      "match": {"tag": "owner_money", "counterparty": "N Reyes"},
+      "action": {"handler": "account", "account": 3000}
+    },
+    {
+      "id": "C-05", "kind": "correction", "issued": "2026-05-04",
+      "trigger": "This transaction only",
+      "treatment": "Owner Draws and Contributions",
+      "original_entry": "Toyland to Office Supplies",
+      "reason": "Personal gift (see M-401)",
+      "scope": {"kind": "this_transaction", "source_ids": ["CC-408"]},
+      "effective_from": "2026-04-15", "overrides": [],
+      "match": {"source_id": "CC-408"},
+      "action": {"handler": "account", "account": 3000}
+    },
+    {
+      "id": "C-06", "kind": "correction", "issued": "2026-05-05",
+      "trigger": "Every repair to equipment we own",
+      "treatment": "Repairs and Maintenance",
+      "original_entry": "Drum bearings to Equipment",
+      "reason": "Fixes something we already own. Any amount.",
+      "scope": {"kind": "every", "source_ids": ["B-406"]},
+      "effective_from": "2026-04-01", "overrides": ["R-08"],
+      "match": {"tag": "equipment_repair"},
+      "action": {"handler": "account", "account": 6450, "any_amount": true}
+    },
+    {
+      "id": "C-07", "kind": "correction", "issued": "2026-05-05",
+      "trigger": "Every gift card sold",
+      "treatment": "Gift Cards Outstanding",
+      "original_entry": "Gift cards sold counted in Online Sales",
+      "reason": "Not income until the card is used.",
+      "scope": {"kind": "every", "source_ids": ["S-0401", "S-0406", "S-0413", "S-0420", "S-0427"]},
+      "effective_from": "2026-04-01", "overrides": [],
+      "match": {"tag": "gift_card_sale"},
+      "action": {"handler": "gift_card_liability", "liability": 2200, "sold": "credit", "used": "debit", "online_sales": "gross - gift cards sold"}
+    },
+    {
+      "id": "C-08", "kind": "correction", "issued": "2026-05-05",
+      "trigger": "Every shipping box purchase",
+      "treatment": "Packaging",
+      "original_entry": "Shipping boxes to Office Supplies",
+      "reason": "Replaces R-06",
+      "scope": {"kind": "every", "source_ids": ["B-409"]},
+      "effective_from": "2026-04-01", "overrides": ["R-06"],
+      "match": {"tag": "shipping_boxes"},
+      "action": {"handler": "account", "account": 5100}
+    },
+    {
+      "id": "C-09", "kind": "correction", "issued": "2026-05-06",
+      "trigger": "Any carrier, inbound coffee only",
+      "treatment": "Coffee Beans",
+      "original_entry": "Northway NF-5501 to Shipping and Fulfillment",
+      "reason": "Freight to bring coffee in is part of what the coffee costs",
+      "scope": {"kind": "every", "source_ids": ["B-404"]},
+      "effective_from": "2026-04-01", "overrides": ["C-03"],
+      "match": {"tag": "freight_inbound_coffee"},
+      "action": {"handler": "account", "account": 5000, "split_mixed_loads": true}
+    },
+    {
+      "id": "C-10", "kind": "correction", "issued": "2026-05-06",
+      "trigger": "Every equipment purchase",
+      "treatment": "Equipment",
+      "original_entry": "Packing table to Office Supplies, setup to Repairs and Maintenance",
+      "reason": "Test the $2,500 limit on the full invoice, with delivery and setup",
+      "scope": {"kind": "every", "source_ids": ["B-411", "B-412"]},
+      "effective_from": "2026-04-01", "overrides": ["R-08"],
+      "match": {"tag": "equipment_purchase"},
+      "action": {"handler": "equipment_threshold", "threshold": 2500, "group_by": ["vendor", "bill_number"], "test_on": "group total including delivery and setup", "at_or_above": 1500, "all_lines_in_group": true}
+    },
+    {
+      "id": "C-11", "kind": "correction", "issued": "2026-05-06",
+      "trigger": "This transaction only",
+      "treatment": "Advertising",
+      "original_entry": "Trade show samples to Coffee Beans",
+      "reason": "Used at a trade show",
+      "scope": {"kind": "this_transaction", "source_ids": ["B-408"]},
+      "effective_from": "2026-04-22", "overrides": ["R-07"],
+      "match": {"source_id": "B-408"},
+      "action": {"handler": "account", "account": 6000}
+    },
+    {
+      "id": "C-12", "kind": "correction", "issued": "2026-05-06",
+      "trigger": "Every wholesale order",
+      "treatment": "Not April income",
+      "original_entry": "Wholesale Sales in April",
+      "reason": "Shipped in May",
+      "scope": {"kind": "every", "source_ids": ["W-1050"]},
+      "effective_from": "2026-04-01", "overrides": [],
+      "match": {"tag": "wholesale_sale"},
+      "action": {"handler": "wholesale_revenue", "date_basis": "ship_date", "note": "Restates R-03: an order shipped after month end belongs to the month it ships."}
+    },
+    {
+      "id": "C-13", "kind": "correction", "issued": "2026-05-06",
+      "trigger": "Every Pingmail charge",
+      "treatment": "Advertising",
+      "original_entry": "Pingmail to Software",
+      "reason": "Contract changes to a campaign plan",
+      "scope": {"kind": "every", "source_ids": ["CC-417"]},
+      "effective_from": "2026-06-01", "overrides": [],
+      "match": {"vendor": "Pingmail"},
+      "action": {"handler": "account", "account": 6000, "note": "Not in force for April or May; charges before 2026-06-01 stay in Software."}
+    }
+  ]
+}

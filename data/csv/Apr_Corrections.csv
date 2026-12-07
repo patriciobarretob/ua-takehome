@@ -1,0 +1,17 @@
+April Corrections,,,,,,,
+What the human accountant changed after the first close,,,,,,,
+,,,,,,,
+ID,Date,Source ID,Original Entry,New Correction,Reason,When to Apply,Effective From
+C-01,2026-05-04,K-403,"Insurance $6,000",Prepaid Expenses. April cost is $500.,Policy covers 12 months,Every annual insurance policy,2026-04-01
+C-02,2026-05-04,K-408,"Loan payment, all $760 to Interest","Interest $180, Equipment Loan $580","9% a year on the balance before the payment, divided by 12",Every loan payment,2026-04-01
+C-03,2026-05-04,"B-404, B-405",Northway Freight to Office Supplies,Shipping and Fulfillment,Northway is a freight company,All Northway Freight,2026-04-01
+C-04,2026-05-04,K-413,Transfer to N Reyes to Contract Labor,Owner Draws and Contributions,N Reyes is the owner,Every transfer to/from N Reyes,2026-04-01
+C-05,2026-05-04,CC-408,Toyland to Office Supplies,Owner Draws and Contributions,Personal gift (see M-401),This transaction only,2026-04-15
+C-06,2026-05-05,B-406,Drum bearings to Equipment,Repairs and Maintenance,Fixes something we already own. Any amount.,Every repair to equipment we own,2026-04-01
+C-07,2026-05-05,S-0401 to S-0427,Gift cards sold counted in Online Sales,Gift Cards Outstanding,Not income until the card is used.,Every gift card sold,2026-04-01
+C-08,2026-05-05,B-409,Shipping boxes to Office Supplies,Packaging,Replaces R-06,Every shipping box purchase,2026-04-01
+C-09,2026-05-06,B-404,Northway NF-5501 to Shipping and Fulfillment,Coffee Beans,Freight to bring coffee in is part of what the coffee costs,"Any carrier, inbound coffee only",2026-04-01
+C-10,2026-05-06,"B-411, B-412","Packing table to Office Supplies, setup to Repairs and Maintenance",Equipment,"Test the $2,500 limit on the full invoice, with delivery and setup",Every equipment purchase,2026-04-01
+C-11,2026-05-06,B-408,Trade show samples to Coffee Beans,Advertising,Used at a trade show,This transaction only,2026-04-22
+C-12,2026-05-06,W-1050,Wholesale Sales in April,Not April income,Shipped in May,Every wholesale order,2026-04-01
+C-13,2026-05-06,CC-417,Pingmail to Software,Advertising,Contract changes to a campaign plan,Every Pingmail charge,2026-06-01

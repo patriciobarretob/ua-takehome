@@ -1,0 +1,2 @@
+# Only needed to export the workbook to CSV (engine/export_csv.py). eval.py uses the standard library only.
+openpyxl>=3.1

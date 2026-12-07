@@ -1,5 +1,10 @@
+# Node / Next.js build output (portal/)
 node_modules/
-.env
 .next/
+# Secrets: never commit API keys
+.env
+# Python bytecode and the local virtualenv
 __pycache__/
+.venv/
+# macOS
 .DS_Store

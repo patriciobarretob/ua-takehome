@@ -1,0 +1,17 @@
+Tidewell Coffee Roasters,
+Accounting firm: Alder & Finch (all fictional data),
+,
+Tab,Description
+Start Here,This page
+Chart of Accounts,Every account
+Firm Rules,Guidelines for Alder & Finch to keep books
+April >>>,Section divider
+"Apr Bank, Card, Store Payouts, Wholesale Invoices, Bills, Messages",Inputs
+Apr Corrections,Human accountant changes after close
+Apr Open Items,Balances carried in from March and out to May
+Apr Entries,Final approved entries
+Apr P&L,Contains before/after corrections
+May >>>,Section divider
+"May Bank, Card, Store Payouts, Wholesale Invoices, Bills, Messages",Inputs
+May Entries,For you to fill in
+May P&L,Automatically calculates from May Entries

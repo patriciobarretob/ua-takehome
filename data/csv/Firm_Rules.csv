@@ -1,0 +1,19 @@
+Firm Rules,,
+Alder & Finch rules for Tidewell. Set January 2026,,
+,,
+Rule,Trigger Condition,Treatment
+R-01,Every entry,Accrual basis
+R-02,A rule and a correction disagree,Newest correction wins
+R-03,Wholesale sales,Income when shipped (money received before shipment goes to Customer Deposits)
+R-04,Online store sales,"Use the sales dates, not the payout date"
+R-05,Coffee and packaging,Cost when received
+R-06,Shipping boxes,Office Supplies
+R-07,Coffee samples,Coffee Beans
+R-08,Equipment,"New equipment of $2,500+ goes to Equipment (depreciation is recorded once a year)"
+R-09,Prepaid annual plans,"Under $1,000: cost when paid. $1,000 or more: spread evenly over 12 months (if the plan starts by the 15th, that month counts as month one. If it starts later, next month is month one)"
+R-10,Electric,"The bill comes one month late. At month end, estimate the current month using the most recent actual bill then record only the difference"
+R-11,Card payments and owner money,Card payments are transfers (owner money and personal spending go to Owner Draws and Contributions)
+R-12,Customer gifts and giveaways,Advertising
+R-13,Duplicate charges we will get back,Vendor Refunds Receivable
+R-14,We do not know what it is,Record it in Ask Client (balance sheet) and write the question.
+R-15,Rent,Cost of the month it covers
