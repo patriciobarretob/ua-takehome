@@ -6,7 +6,7 @@
     "trail": [
       {
         "seq": 3,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -18,8 +18,8 @@
         }
       },
       {
-        "seq": 167,
-        "ts": "2026-12-08T16:32:53.008+00:00",
+        "seq": 144,
+        "ts": "2026-12-08T16:36:35.912+00:00",
         "stage": "read",
         "step": "read",
         "by": "model",
@@ -35,25 +35,23 @@
         ],
         "precedent": "K-401",
         "call": {
-          "cache": "miss",
+          "cache": "hit",
           "model": "claude-opus-5-5",
           "request_id": "req_011ChpabUoMwakWjLemKpxt2",
-          "attempts": 1,
-          "problems": null,
           "answered": true
         }
       },
       {
-        "seq": 207,
-        "ts": "2026-12-08T16:32:53.010+00:00",
+        "seq": 184,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-01",
         "verdict": "in month"
       },
       {
-        "seq": 208,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 185,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-15",
@@ -61,8 +59,8 @@
         "why": "Cost of the month it covers"
       },
       {
-        "seq": 351,
-        "ts": "2026-12-08T16:32:53.017+00:00",
+        "seq": 328,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -70,8 +68,8 @@
         "path": "rules"
       },
       {
-        "seq": 352,
-        "ts": "2026-12-08T16:32:53.017+00:00",
+        "seq": 329,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -98,7 +96,7 @@
     "trail": [
       {
         "seq": 4,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -111,7 +109,7 @@
       },
       {
         "seq": 87,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settles",
@@ -126,7 +124,7 @@
       },
       {
         "seq": 89,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settlement_total",
@@ -136,16 +134,16 @@
         "allocated": "in full"
       },
       {
-        "seq": 209,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 186,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-02",
         "verdict": "in month"
       },
       {
-        "seq": 354,
-        "ts": "2026-12-08T16:32:53.017+00:00",
+        "seq": 331,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -153,8 +151,8 @@
         "path": "settlement"
       },
       {
-        "seq": 355,
-        "ts": "2026-12-08T16:32:53.017+00:00",
+        "seq": 332,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -181,7 +179,7 @@
     "trail": [
       {
         "seq": 5,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -194,7 +192,7 @@
       },
       {
         "seq": 90,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settles",
@@ -207,7 +205,7 @@
       },
       {
         "seq": 91,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settlement_total",
@@ -217,16 +215,16 @@
         "allocated": "in full"
       },
       {
-        "seq": 210,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 187,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-04",
         "verdict": "in month"
       },
       {
-        "seq": 357,
-        "ts": "2026-12-08T16:32:53.017+00:00",
+        "seq": 334,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -234,8 +232,8 @@
         "path": "settlement"
       },
       {
-        "seq": 358,
-        "ts": "2026-12-08T16:32:53.017+00:00",
+        "seq": 335,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -262,7 +260,7 @@
     "trail": [
       {
         "seq": 6,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -275,7 +273,7 @@
       },
       {
         "seq": 92,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settles",
@@ -288,7 +286,7 @@
       },
       {
         "seq": 93,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settlement_total",
@@ -298,16 +296,16 @@
         "allocated": "in full"
       },
       {
-        "seq": 211,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 188,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-05",
         "verdict": "in month"
       },
       {
-        "seq": 360,
-        "ts": "2026-12-08T16:32:53.017+00:00",
+        "seq": 337,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -315,8 +313,8 @@
         "path": "settlement"
       },
       {
-        "seq": 361,
-        "ts": "2026-12-08T16:32:53.017+00:00",
+        "seq": 338,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -343,7 +341,7 @@
     "trail": [
       {
         "seq": 7,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -356,7 +354,7 @@
       },
       {
         "seq": 94,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settles",
@@ -371,7 +369,7 @@
       },
       {
         "seq": 96,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settlement_total",
@@ -381,16 +379,16 @@
         "allocated": "in full"
       },
       {
-        "seq": 212,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 189,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-06",
         "verdict": "in month"
       },
       {
-        "seq": 363,
-        "ts": "2026-12-08T16:32:53.017+00:00",
+        "seq": 340,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -398,8 +396,8 @@
         "path": "settlement"
       },
       {
-        "seq": 364,
-        "ts": "2026-12-08T16:32:53.017+00:00",
+        "seq": 341,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -426,7 +424,7 @@
     "trail": [
       {
         "seq": 8,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -439,7 +437,7 @@
       },
       {
         "seq": 97,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settles",
@@ -452,7 +450,7 @@
       },
       {
         "seq": 98,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settlement_total",
@@ -462,16 +460,16 @@
         "allocated": "in full"
       },
       {
-        "seq": 213,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 190,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-07",
         "verdict": "in month"
       },
       {
-        "seq": 366,
-        "ts": "2026-12-08T16:32:53.017+00:00",
+        "seq": 343,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -479,8 +477,8 @@
         "path": "settlement"
       },
       {
-        "seq": 367,
-        "ts": "2026-12-08T16:32:53.017+00:00",
+        "seq": 344,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -507,7 +505,7 @@
     "trail": [
       {
         "seq": 9,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -520,7 +518,7 @@
       },
       {
         "seq": 99,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settles",
@@ -533,7 +531,7 @@
       },
       {
         "seq": 100,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settlement_total",
@@ -543,16 +541,16 @@
         "allocated": "in full"
       },
       {
-        "seq": 214,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 191,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-08",
         "verdict": "in month"
       },
       {
-        "seq": 369,
-        "ts": "2026-12-08T16:32:53.017+00:00",
+        "seq": 346,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -560,8 +558,8 @@
         "path": "settlement"
       },
       {
-        "seq": 370,
-        "ts": "2026-12-08T16:32:53.017+00:00",
+        "seq": 347,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -588,7 +586,7 @@
     "trail": [
       {
         "seq": 10,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -601,23 +599,23 @@
       },
       {
         "seq": 137,
-        "ts": "2026-12-08T16:32:38.082+00:00",
+        "ts": "2026-12-08T16:36:35.853+00:00",
         "stage": "match",
         "step": "match",
         "relation": "loan_payment",
         "balance_before": 23420.0
       },
       {
-        "seq": 215,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 192,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-11",
         "verdict": "in month"
       },
       {
-        "seq": 216,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 193,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "C-02",
@@ -625,8 +623,8 @@
         "why": "Interest $180, Equipment Loan $580"
       },
       {
-        "seq": 372,
-        "ts": "2026-12-08T16:32:53.017+00:00",
+        "seq": 349,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "math",
         "formula": "9.00% / 12 on balance 23,420.00 = interest 175.65; principal 760.00 - 175.65 = 584.35",
@@ -635,8 +633,8 @@
         "principal": 584.35
       },
       {
-        "seq": 373,
-        "ts": "2026-12-08T16:32:53.017+00:00",
+        "seq": 350,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Computation",
@@ -644,8 +642,8 @@
         "path": "rules"
       },
       {
-        "seq": 374,
-        "ts": "2026-12-08T16:32:53.017+00:00",
+        "seq": 351,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -678,7 +676,7 @@
     "trail": [
       {
         "seq": 11,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -691,7 +689,7 @@
       },
       {
         "seq": 101,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settles",
@@ -704,7 +702,7 @@
       },
       {
         "seq": 102,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settlement_total",
@@ -714,16 +712,16 @@
         "allocated": "in full"
       },
       {
-        "seq": 217,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 194,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-11",
         "verdict": "in month"
       },
       {
-        "seq": 376,
-        "ts": "2026-12-08T16:32:53.018+00:00",
+        "seq": 353,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -731,8 +729,8 @@
         "path": "settlement"
       },
       {
-        "seq": 377,
-        "ts": "2026-12-08T16:32:53.018+00:00",
+        "seq": 354,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -759,7 +757,7 @@
     "trail": [
       {
         "seq": 12,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -772,7 +770,7 @@
       },
       {
         "seq": 138,
-        "ts": "2026-12-08T16:32:38.082+00:00",
+        "ts": "2026-12-08T16:36:35.853+00:00",
         "stage": "match",
         "step": "match",
         "relation": "card_payment",
@@ -781,16 +779,16 @@
         "pays_full_balance": true
       },
       {
-        "seq": 218,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 195,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-12",
         "verdict": "in month"
       },
       {
-        "seq": 219,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 196,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-11",
@@ -798,8 +796,8 @@
         "why": "Card payments are transfers (owner money and personal spending go to Owner Draws and Contributions)"
       },
       {
-        "seq": 379,
-        "ts": "2026-12-08T16:32:53.018+00:00",
+        "seq": 356,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -807,8 +805,8 @@
         "path": "rules"
       },
       {
-        "seq": 380,
-        "ts": "2026-12-08T16:32:53.018+00:00",
+        "seq": 357,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -835,7 +833,7 @@
     "trail": [
       {
         "seq": 13,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -848,7 +846,7 @@
       },
       {
         "seq": 103,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settles",
@@ -863,7 +861,7 @@
       },
       {
         "seq": 105,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settlement_total",
@@ -873,16 +871,16 @@
         "allocated": "in full"
       },
       {
-        "seq": 220,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 197,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-13",
         "verdict": "in month"
       },
       {
-        "seq": 382,
-        "ts": "2026-12-08T16:32:53.018+00:00",
+        "seq": 359,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -890,8 +888,8 @@
         "path": "settlement"
       },
       {
-        "seq": 383,
-        "ts": "2026-12-08T16:32:53.018+00:00",
+        "seq": 360,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -918,7 +916,7 @@
     "trail": [
       {
         "seq": 14,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -931,7 +929,7 @@
       },
       {
         "seq": 106,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settles",
@@ -944,7 +942,7 @@
       },
       {
         "seq": 107,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settlement_total",
@@ -954,16 +952,16 @@
         "allocated": "in full"
       },
       {
-        "seq": 221,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 198,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-14",
         "verdict": "in month"
       },
       {
-        "seq": 385,
-        "ts": "2026-12-08T16:32:53.018+00:00",
+        "seq": 362,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -971,8 +969,8 @@
         "path": "settlement"
       },
       {
-        "seq": 386,
-        "ts": "2026-12-08T16:32:53.018+00:00",
+        "seq": 363,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -999,7 +997,7 @@
     "trail": [
       {
         "seq": 15,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -1012,7 +1010,7 @@
       },
       {
         "seq": 108,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settles",
@@ -1027,7 +1025,7 @@
       },
       {
         "seq": 110,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settlement_total",
@@ -1037,16 +1035,16 @@
         "allocated": "in full"
       },
       {
-        "seq": 222,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 199,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-15",
         "verdict": "in month"
       },
       {
-        "seq": 388,
-        "ts": "2026-12-08T16:32:53.018+00:00",
+        "seq": 365,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -1054,8 +1052,8 @@
         "path": "settlement"
       },
       {
-        "seq": 389,
-        "ts": "2026-12-08T16:32:53.018+00:00",
+        "seq": 366,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -1082,7 +1080,7 @@
     "trail": [
       {
         "seq": 16,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -1095,23 +1093,23 @@
       },
       {
         "seq": 139,
-        "ts": "2026-12-08T16:32:38.082+00:00",
+        "ts": "2026-12-08T16:36:35.853+00:00",
         "stage": "match",
         "step": "match",
         "relation": "counterparty",
         "name": "N Reyes"
       },
       {
-        "seq": 223,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 200,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-18",
         "verdict": "in month"
       },
       {
-        "seq": 224,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 201,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "C-04",
@@ -1119,8 +1117,8 @@
         "why": "Owner Draws and Contributions"
       },
       {
-        "seq": 225,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 202,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-11",
@@ -1128,8 +1126,8 @@
         "why": "C-04 takes precedence (R-02)"
       },
       {
-        "seq": 391,
-        "ts": "2026-12-08T16:32:53.018+00:00",
+        "seq": 368,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Correction",
@@ -1137,8 +1135,8 @@
         "path": "rules"
       },
       {
-        "seq": 392,
-        "ts": "2026-12-08T16:32:53.018+00:00",
+        "seq": 369,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -1165,7 +1163,7 @@
     "trail": [
       {
         "seq": 17,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -1178,7 +1176,7 @@
       },
       {
         "seq": 111,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settles",
@@ -1193,7 +1191,7 @@
       },
       {
         "seq": 113,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settlement_total",
@@ -1203,16 +1201,16 @@
         "allocated": "in full"
       },
       {
-        "seq": 226,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 203,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-19",
         "verdict": "in month"
       },
       {
-        "seq": 394,
-        "ts": "2026-12-08T16:32:53.018+00:00",
+        "seq": 371,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -1220,8 +1218,8 @@
         "path": "settlement"
       },
       {
-        "seq": 395,
-        "ts": "2026-12-08T16:32:53.018+00:00",
+        "seq": 372,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -1248,7 +1246,7 @@
     "trail": [
       {
         "seq": 18,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -1261,7 +1259,7 @@
       },
       {
         "seq": 114,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settles",
@@ -1276,7 +1274,7 @@
       },
       {
         "seq": 116,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settlement_total",
@@ -1286,16 +1284,16 @@
         "allocated": "in full"
       },
       {
-        "seq": 227,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 204,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-20",
         "verdict": "in month"
       },
       {
-        "seq": 397,
-        "ts": "2026-12-08T16:32:53.018+00:00",
+        "seq": 374,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -1303,8 +1301,8 @@
         "path": "settlement"
       },
       {
-        "seq": 398,
-        "ts": "2026-12-08T16:32:53.018+00:00",
+        "seq": 375,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -1331,7 +1329,7 @@
     "trail": [
       {
         "seq": 19,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -1344,7 +1342,7 @@
       },
       {
         "seq": 117,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settles",
@@ -1359,7 +1357,7 @@
       },
       {
         "seq": 119,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settlement_total",
@@ -1369,16 +1367,16 @@
         "allocated": "in full"
       },
       {
-        "seq": 228,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 205,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-20",
         "verdict": "in month"
       },
       {
-        "seq": 400,
-        "ts": "2026-12-08T16:32:53.018+00:00",
+        "seq": 377,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -1386,8 +1384,8 @@
         "path": "settlement"
       },
       {
-        "seq": 401,
-        "ts": "2026-12-08T16:32:53.019+00:00",
+        "seq": 378,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -1414,7 +1412,7 @@
     "trail": [
       {
         "seq": 20,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -1426,8 +1424,8 @@
         }
       },
       {
-        "seq": 168,
-        "ts": "2026-12-08T16:32:53.008+00:00",
+        "seq": 145,
+        "ts": "2026-12-08T16:36:35.912+00:00",
         "stage": "read",
         "step": "read",
         "by": "model",
@@ -1443,25 +1441,23 @@
         ],
         "question": "On 2026-05-21 the business received $1,840.00 by \"ONLINE TRANSFER REF 88213\". Who sent this money and what was it for (for example, a wholesale customer paying ahead of an order, or the owner putting money into the business)?",
         "call": {
-          "cache": "miss",
+          "cache": "hit",
           "model": "claude-opus-5-5",
           "request_id": "req_011ChpabV4zC4C1bmWTWwP1Z",
-          "attempts": 1,
-          "problems": null,
           "answered": true
         }
       },
       {
-        "seq": 229,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 206,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-21",
         "verdict": "in month"
       },
       {
-        "seq": 230,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 207,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-14",
@@ -1469,16 +1465,16 @@
         "why": "read as unknown with low confidence"
       },
       {
-        "seq": 403,
-        "ts": "2026-12-08T16:32:53.019+00:00",
+        "seq": 380,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "flag",
         "review": "ask_client",
         "message": "On 2026-05-21 the business received $1,840.00 by \"ONLINE TRANSFER REF 88213\". Who sent this money and what was it for (for example, a wholesale customer paying ahead of an order, or the owner putting money into the business)?"
       },
       {
-        "seq": 404,
-        "ts": "2026-12-08T16:32:53.019+00:00",
+        "seq": 381,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Ask Client",
@@ -1486,8 +1482,8 @@
         "path": "unsure"
       },
       {
-        "seq": 405,
-        "ts": "2026-12-08T16:32:53.019+00:00",
+        "seq": 382,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -1514,7 +1510,7 @@
     "trail": [
       {
         "seq": 21,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -1527,7 +1523,7 @@
       },
       {
         "seq": 120,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settles",
@@ -1542,7 +1538,7 @@
       },
       {
         "seq": 122,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settlement_total",
@@ -1552,16 +1548,16 @@
         "allocated": "in full"
       },
       {
-        "seq": 231,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 208,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-22",
         "verdict": "in month"
       },
       {
-        "seq": 407,
-        "ts": "2026-12-08T16:32:53.019+00:00",
+        "seq": 384,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -1569,8 +1565,8 @@
         "path": "settlement"
       },
       {
-        "seq": 408,
-        "ts": "2026-12-08T16:32:53.019+00:00",
+        "seq": 385,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -1597,7 +1593,7 @@
     "trail": [
       {
         "seq": 22,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -1610,7 +1606,7 @@
       },
       {
         "seq": 123,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settles",
@@ -1625,7 +1621,7 @@
       },
       {
         "seq": 125,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settlement_total",
@@ -1635,16 +1631,16 @@
         "allocated": "in full"
       },
       {
-        "seq": 232,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 209,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-22",
         "verdict": "in month"
       },
       {
-        "seq": 410,
-        "ts": "2026-12-08T16:32:53.019+00:00",
+        "seq": 387,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -1652,8 +1648,8 @@
         "path": "settlement"
       },
       {
-        "seq": 411,
-        "ts": "2026-12-08T16:32:53.019+00:00",
+        "seq": 388,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -1680,7 +1676,7 @@
     "trail": [
       {
         "seq": 23,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -1693,7 +1689,7 @@
       },
       {
         "seq": 126,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settles",
@@ -1708,7 +1704,7 @@
       },
       {
         "seq": 128,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settlement_total",
@@ -1718,16 +1714,16 @@
         "allocated": "in full"
       },
       {
-        "seq": 233,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 210,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-26",
         "verdict": "in month"
       },
       {
-        "seq": 413,
-        "ts": "2026-12-08T16:32:53.019+00:00",
+        "seq": 390,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -1735,8 +1731,8 @@
         "path": "settlement"
       },
       {
-        "seq": 414,
-        "ts": "2026-12-08T16:32:53.019+00:00",
+        "seq": 391,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -1763,7 +1759,7 @@
     "trail": [
       {
         "seq": 24,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -1776,7 +1772,7 @@
       },
       {
         "seq": 129,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settles",
@@ -1791,7 +1787,7 @@
       },
       {
         "seq": 131,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settlement_total",
@@ -1801,16 +1797,16 @@
         "allocated": "in full"
       },
       {
-        "seq": 234,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 211,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-27",
         "verdict": "in month"
       },
       {
-        "seq": 416,
-        "ts": "2026-12-08T16:32:53.019+00:00",
+        "seq": 393,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -1818,8 +1814,8 @@
         "path": "settlement"
       },
       {
-        "seq": 417,
-        "ts": "2026-12-08T16:32:53.019+00:00",
+        "seq": 394,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -1846,7 +1842,7 @@
     "trail": [
       {
         "seq": 25,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -1858,8 +1854,8 @@
         }
       },
       {
-        "seq": 169,
-        "ts": "2026-12-08T16:32:53.008+00:00",
+        "seq": 146,
+        "ts": "2026-12-08T16:36:35.912+00:00",
         "stage": "read",
         "step": "read",
         "by": "model",
@@ -1874,25 +1870,23 @@
           }
         ],
         "call": {
-          "cache": "miss",
+          "cache": "hit",
           "model": "claude-opus-5-5",
           "request_id": "req_011ChpabVM76ddpAc7nKXSTV",
-          "attempts": 1,
-          "problems": null,
           "answered": true
         }
       },
       {
-        "seq": 235,
-        "ts": "2026-12-08T16:32:53.011+00:00",
+        "seq": 212,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-28",
         "verdict": "in month"
       },
       {
-        "seq": 236,
-        "ts": "2026-12-08T16:32:53.012+00:00",
+        "seq": 213,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-03",
@@ -1900,8 +1894,8 @@
         "why": "Income when shipped (money received before shipment goes to Customer Deposits)"
       },
       {
-        "seq": 419,
-        "ts": "2026-12-08T16:32:53.019+00:00",
+        "seq": 396,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -1909,8 +1903,8 @@
         "path": "rules"
       },
       {
-        "seq": 420,
-        "ts": "2026-12-08T16:32:53.019+00:00",
+        "seq": 397,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -1937,7 +1931,7 @@
     "trail": [
       {
         "seq": 26,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -1950,7 +1944,7 @@
       },
       {
         "seq": 132,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settles",
@@ -1965,7 +1959,7 @@
       },
       {
         "seq": 134,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settlement_total",
@@ -1975,16 +1969,16 @@
         "allocated": "in full"
       },
       {
-        "seq": 237,
-        "ts": "2026-12-08T16:32:53.012+00:00",
+        "seq": 214,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-28",
         "verdict": "in month"
       },
       {
-        "seq": 422,
-        "ts": "2026-12-08T16:32:53.019+00:00",
+        "seq": 399,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -1992,8 +1986,8 @@
         "path": "settlement"
       },
       {
-        "seq": 423,
-        "ts": "2026-12-08T16:32:53.019+00:00",
+        "seq": 400,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -2020,7 +2014,7 @@
     "trail": [
       {
         "seq": 27,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -2032,8 +2026,8 @@
         }
       },
       {
-        "seq": 170,
-        "ts": "2026-12-08T16:32:53.008+00:00",
+        "seq": 147,
+        "ts": "2026-12-08T16:36:35.912+00:00",
         "stage": "read",
         "step": "read",
         "by": "model",
@@ -2053,25 +2047,23 @@
         ],
         "precedent": "K-401",
         "call": {
-          "cache": "miss",
+          "cache": "hit",
           "model": "claude-opus-5-5",
           "request_id": "req_011ChpabYhGENU4P9L3pgkrf",
-          "attempts": 1,
-          "problems": null,
           "answered": true
         }
       },
       {
-        "seq": 238,
-        "ts": "2026-12-08T16:32:53.012+00:00",
+        "seq": 215,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-29",
         "verdict": "in month"
       },
       {
-        "seq": 239,
-        "ts": "2026-12-08T16:32:53.012+00:00",
+        "seq": 216,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-15",
@@ -2079,8 +2071,8 @@
         "why": "Cost of the month it covers"
       },
       {
-        "seq": 425,
-        "ts": "2026-12-08T16:32:53.019+00:00",
+        "seq": 402,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -2088,8 +2080,8 @@
         "path": "rules"
       },
       {
-        "seq": 426,
-        "ts": "2026-12-08T16:32:53.019+00:00",
+        "seq": 403,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -2116,7 +2108,7 @@
     "trail": [
       {
         "seq": 28,
-        "ts": "2026-12-08T16:32:38.078+00:00",
+        "ts": "2026-12-08T16:36:35.849+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bank",
@@ -2128,8 +2120,8 @@
         }
       },
       {
-        "seq": 171,
-        "ts": "2026-12-08T16:32:53.008+00:00",
+        "seq": 148,
+        "ts": "2026-12-08T16:36:35.912+00:00",
         "stage": "read",
         "step": "read",
         "by": "alias",
@@ -2147,16 +2139,16 @@
         "why": "vendor alias V-account_fee: MONTHLY ACCOUNT FEE is bank_fee (Bank account, card processing or payment service fees)"
       },
       {
-        "seq": 240,
-        "ts": "2026-12-08T16:32:53.012+00:00",
+        "seq": 217,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-29",
         "verdict": "in month"
       },
       {
-        "seq": 241,
-        "ts": "2026-12-08T16:32:53.012+00:00",
+        "seq": 218,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "T-bank_fee",
@@ -2164,8 +2156,8 @@
         "why": "no rule or correction covers bank_fee: standing default 6300 Payment and Bank Fees"
       },
       {
-        "seq": 428,
-        "ts": "2026-12-08T16:32:53.019+00:00",
+        "seq": 405,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Tag",
@@ -2173,8 +2165,8 @@
         "path": "rules"
       },
       {
-        "seq": 429,
-        "ts": "2026-12-08T16:32:53.019+00:00",
+        "seq": 406,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -2201,7 +2193,7 @@
     "trail": [
       {
         "seq": 29,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Card",
@@ -2213,8 +2205,8 @@
         }
       },
       {
-        "seq": 172,
-        "ts": "2026-12-08T16:32:53.008+00:00",
+        "seq": 149,
+        "ts": "2026-12-08T16:36:35.912+00:00",
         "stage": "read",
         "step": "read",
         "by": "alias",
@@ -2232,16 +2224,16 @@
         "why": "vendor alias V-shiplane: SHIPLANE is outbound_freight (Postage, couriers or freight that ship orders out to customers)"
       },
       {
-        "seq": 242,
-        "ts": "2026-12-08T16:32:53.012+00:00",
+        "seq": 219,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-02",
         "verdict": "in month"
       },
       {
-        "seq": 243,
-        "ts": "2026-12-08T16:32:53.012+00:00",
+        "seq": 220,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "T-outbound_freight",
@@ -2249,8 +2241,8 @@
         "why": "no rule or correction covers outbound_freight: standing default 5200 Shipping and Fulfillment"
       },
       {
-        "seq": 431,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 408,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Tag",
@@ -2258,8 +2250,8 @@
         "path": "rules"
       },
       {
-        "seq": 432,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 409,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -2286,7 +2278,7 @@
     "trail": [
       {
         "seq": 30,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Card",
@@ -2298,8 +2290,8 @@
         }
       },
       {
-        "seq": 173,
-        "ts": "2026-12-08T16:32:53.008+00:00",
+        "seq": 150,
+        "ts": "2026-12-08T16:36:35.912+00:00",
         "stage": "read",
         "step": "read",
         "by": "alias",
@@ -2317,16 +2309,16 @@
         "why": "vendor alias V-pixelcart: PIXELCART is software_subscription (Software, apps, hosting, domains or online services billed as a plan)"
       },
       {
-        "seq": 244,
-        "ts": "2026-12-08T16:32:53.012+00:00",
+        "seq": 221,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-04",
         "verdict": "in month"
       },
       {
-        "seq": 245,
-        "ts": "2026-12-08T16:32:53.012+00:00",
+        "seq": 222,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "T-software_subscription",
@@ -2334,8 +2326,8 @@
         "why": "no rule or correction covers software_subscription: standing default 6500 Software"
       },
       {
-        "seq": 434,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 411,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Tag",
@@ -2343,8 +2335,8 @@
         "path": "rules"
       },
       {
-        "seq": 435,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 412,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -2371,7 +2363,7 @@
     "trail": [
       {
         "seq": 31,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Card",
@@ -2383,8 +2375,8 @@
         }
       },
       {
-        "seq": 174,
-        "ts": "2026-12-08T16:32:53.008+00:00",
+        "seq": 151,
+        "ts": "2026-12-08T16:36:35.912+00:00",
         "stage": "read",
         "step": "read",
         "by": "alias",
@@ -2402,16 +2394,16 @@
         "why": "vendor alias V-socialreach: SOCIALREACH is advertising (Paid ads and marketing campaigns)"
       },
       {
-        "seq": 246,
-        "ts": "2026-12-08T16:32:53.012+00:00",
+        "seq": 223,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-05",
         "verdict": "in month"
       },
       {
-        "seq": 247,
-        "ts": "2026-12-08T16:32:53.012+00:00",
+        "seq": 224,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "T-advertising",
@@ -2419,8 +2411,8 @@
         "why": "no rule or correction covers advertising: standing default 6000 Advertising"
       },
       {
-        "seq": 437,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 414,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Tag",
@@ -2428,8 +2420,8 @@
         "path": "rules"
       },
       {
-        "seq": 438,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 415,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -2456,7 +2448,7 @@
     "trail": [
       {
         "seq": 32,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Card",
@@ -2468,8 +2460,8 @@
         }
       },
       {
-        "seq": 175,
-        "ts": "2026-12-08T16:32:53.008+00:00",
+        "seq": 152,
+        "ts": "2026-12-08T16:36:35.912+00:00",
         "stage": "read",
         "step": "read",
         "by": "alias",
@@ -2487,16 +2479,16 @@
         "why": "vendor alias V-pine_paper: PINE & PAPER is office_supplies (Office and break-room supplies and small items for running the business)"
       },
       {
-        "seq": 248,
-        "ts": "2026-12-08T16:32:53.012+00:00",
+        "seq": 225,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-07",
         "verdict": "in month"
       },
       {
-        "seq": 249,
-        "ts": "2026-12-08T16:32:53.012+00:00",
+        "seq": 226,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "T-office_supplies",
@@ -2504,8 +2496,8 @@
         "why": "no rule or correction covers office_supplies: standing default 6250 Office Supplies"
       },
       {
-        "seq": 440,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 417,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Tag",
@@ -2513,8 +2505,8 @@
         "path": "rules"
       },
       {
-        "seq": 441,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 418,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -2541,7 +2533,7 @@
     "trail": [
       {
         "seq": 33,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Card",
@@ -2553,8 +2545,8 @@
         }
       },
       {
-        "seq": 176,
-        "ts": "2026-12-08T16:32:53.008+00:00",
+        "seq": 153,
+        "ts": "2026-12-08T16:36:35.912+00:00",
         "stage": "read",
         "step": "read",
         "by": "alias",
@@ -2572,16 +2564,16 @@
         "why": "vendor alias V-shiplane: SHIPLANE is outbound_freight (Postage, couriers or freight that ship orders out to customers)"
       },
       {
-        "seq": 250,
-        "ts": "2026-12-08T16:32:53.012+00:00",
+        "seq": 227,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-09",
         "verdict": "in month"
       },
       {
-        "seq": 251,
-        "ts": "2026-12-08T16:32:53.012+00:00",
+        "seq": 228,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "T-outbound_freight",
@@ -2589,8 +2581,8 @@
         "why": "no rule or correction covers outbound_freight: standing default 5200 Shipping and Fulfillment"
       },
       {
-        "seq": 443,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 420,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Tag",
@@ -2598,8 +2590,8 @@
         "path": "rules"
       },
       {
-        "seq": 444,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 421,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -2626,7 +2618,7 @@
     "trail": [
       {
         "seq": 34,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Card",
@@ -2638,8 +2630,8 @@
         }
       },
       {
-        "seq": 177,
-        "ts": "2026-12-08T16:32:53.008+00:00",
+        "seq": 154,
+        "ts": "2026-12-08T16:36:35.912+00:00",
         "stage": "read",
         "step": "read",
         "by": "model",
@@ -2659,25 +2651,23 @@
         ],
         "precedent": "CC-417",
         "call": {
-          "cache": "miss",
+          "cache": "hit",
           "model": "claude-opus-5-5",
           "request_id": "req_011Chpab9mdNT85o1SFXMtWb",
-          "attempts": 1,
-          "problems": null,
           "answered": true
         }
       },
       {
-        "seq": 252,
-        "ts": "2026-12-08T16:32:53.012+00:00",
+        "seq": 229,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-11",
         "verdict": "in month"
       },
       {
-        "seq": 253,
-        "ts": "2026-12-08T16:32:53.012+00:00",
+        "seq": 230,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "C-13",
@@ -2685,8 +2675,8 @@
         "why": "effective 2026-06-01, after this line's date 2026-05-11"
       },
       {
-        "seq": 254,
-        "ts": "2026-12-08T16:32:53.012+00:00",
+        "seq": 231,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "T-software_subscription",
@@ -2694,8 +2684,8 @@
         "why": "no rule or correction covers software_subscription: standing default 6500 Software"
       },
       {
-        "seq": 446,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 423,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Tag",
@@ -2703,8 +2693,8 @@
         "path": "rules"
       },
       {
-        "seq": 447,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 424,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -2731,7 +2721,7 @@
     "trail": [
       {
         "seq": 35,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Card",
@@ -2744,7 +2734,7 @@
       },
       {
         "seq": 83,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "duplicate_charge_of",
@@ -2753,14 +2743,14 @@
       },
       {
         "seq": 84,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "flag",
         "message": "repeats CC-506 on the same day: possible double charge"
       },
       {
-        "seq": 178,
-        "ts": "2026-12-08T16:32:53.009+00:00",
+        "seq": 155,
+        "ts": "2026-12-08T16:36:35.912+00:00",
         "stage": "read",
         "step": "read",
         "by": "model",
@@ -2783,25 +2773,23 @@
           }
         ],
         "call": {
-          "cache": "miss",
+          "cache": "hit",
           "model": "claude-opus-5-5",
           "request_id": "req_011ChpabEuwZ5S2kQ2pa2orb",
-          "attempts": 1,
-          "problems": null,
           "answered": true
         }
       },
       {
-        "seq": 255,
-        "ts": "2026-12-08T16:32:53.012+00:00",
+        "seq": 232,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-11",
         "verdict": "in month"
       },
       {
-        "seq": 256,
-        "ts": "2026-12-08T16:32:53.012+00:00",
+        "seq": 233,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "C-13",
@@ -2809,8 +2797,8 @@
         "why": "effective 2026-06-01, after this line's date 2026-05-11"
       },
       {
-        "seq": 257,
-        "ts": "2026-12-08T16:32:53.012+00:00",
+        "seq": 234,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-13",
@@ -2818,8 +2806,8 @@
         "why": "Vendor Refunds Receivable"
       },
       {
-        "seq": 449,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 426,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -2827,8 +2815,8 @@
         "path": "rules"
       },
       {
-        "seq": 450,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 427,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -2855,7 +2843,7 @@
     "trail": [
       {
         "seq": 36,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Card",
@@ -2867,8 +2855,8 @@
         }
       },
       {
-        "seq": 179,
-        "ts": "2026-12-08T16:32:53.009+00:00",
+        "seq": 156,
+        "ts": "2026-12-08T16:36:35.912+00:00",
         "stage": "read",
         "step": "read",
         "by": "model",
@@ -2892,25 +2880,23 @@
           "tag": "office_supplies"
         },
         "call": {
-          "cache": "miss",
+          "cache": "hit",
           "model": "claude-opus-5-5",
           "request_id": "req_011ChpabKF8uSbnYvkZWyDKu",
-          "attempts": 1,
-          "problems": null,
           "answered": true
         }
       },
       {
-        "seq": 258,
-        "ts": "2026-12-08T16:32:53.013+00:00",
+        "seq": 235,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-13",
         "verdict": "in month"
       },
       {
-        "seq": 259,
-        "ts": "2026-12-08T16:32:53.013+00:00",
+        "seq": 236,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-11",
@@ -2918,16 +2904,16 @@
         "why": "Card payments are transfers (owner money and personal spending go to Owner Draws and Contributions)"
       },
       {
-        "seq": 452,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 429,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "flag",
         "review": "message_conflict",
         "message": "M-502 (\"Please book the CircuitBay laptop to office supplies.\") asks to book it as office_supplies (6250); R-11 books it to [3000]: the rule was followed"
       },
       {
-        "seq": 453,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 430,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -2935,8 +2921,8 @@
         "path": "rules"
       },
       {
-        "seq": 454,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 431,
+        "ts": "2026-12-08T16:36:35.916+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -2963,7 +2949,7 @@
     "trail": [
       {
         "seq": 37,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Card",
@@ -2975,8 +2961,8 @@
         }
       },
       {
-        "seq": 180,
-        "ts": "2026-12-08T16:32:53.009+00:00",
+        "seq": 157,
+        "ts": "2026-12-08T16:36:35.912+00:00",
         "stage": "read",
         "step": "read",
         "by": "model",
@@ -2995,25 +2981,23 @@
           }
         ],
         "call": {
-          "cache": "miss",
+          "cache": "hit",
           "model": "claude-opus-5-5",
           "request_id": "req_011ChpabKehEr5kCozjPoCqd",
-          "attempts": 1,
-          "problems": null,
           "answered": true
         }
       },
       {
-        "seq": 260,
-        "ts": "2026-12-08T16:32:53.013+00:00",
+        "seq": 237,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-14",
         "verdict": "in month"
       },
       {
-        "seq": 261,
-        "ts": "2026-12-08T16:32:53.013+00:00",
+        "seq": 238,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "T-meals_travel",
@@ -3021,8 +3005,8 @@
         "why": "no rule or correction covers meals_travel: standing default 6200 Meals and Travel"
       },
       {
-        "seq": 456,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 433,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Tag",
@@ -3030,8 +3014,8 @@
         "path": "rules"
       },
       {
-        "seq": 457,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 434,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -3058,7 +3042,7 @@
     "trail": [
       {
         "seq": 38,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Card",
@@ -3070,8 +3054,8 @@
         }
       },
       {
-        "seq": 181,
-        "ts": "2026-12-08T16:32:53.009+00:00",
+        "seq": 158,
+        "ts": "2026-12-08T16:36:35.912+00:00",
         "stage": "read",
         "step": "read",
         "by": "alias",
@@ -3089,16 +3073,16 @@
         "why": "vendor alias V-shiplane: SHIPLANE is outbound_freight (Postage, couriers or freight that ship orders out to customers)"
       },
       {
-        "seq": 262,
-        "ts": "2026-12-08T16:32:53.013+00:00",
+        "seq": 239,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-16",
         "verdict": "in month"
       },
       {
-        "seq": 263,
-        "ts": "2026-12-08T16:32:53.013+00:00",
+        "seq": 240,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "T-outbound_freight",
@@ -3106,8 +3090,8 @@
         "why": "no rule or correction covers outbound_freight: standing default 5200 Shipping and Fulfillment"
       },
       {
-        "seq": 459,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 436,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Tag",
@@ -3115,8 +3099,8 @@
         "path": "rules"
       },
       {
-        "seq": 460,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 437,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -3143,7 +3127,7 @@
     "trail": [
       {
         "seq": 39,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Card",
@@ -3155,8 +3139,8 @@
         }
       },
       {
-        "seq": 182,
-        "ts": "2026-12-08T16:32:53.009+00:00",
+        "seq": 159,
+        "ts": "2026-12-08T16:36:35.912+00:00",
         "stage": "read",
         "step": "read",
         "by": "alias",
@@ -3174,16 +3158,16 @@
         "why": "vendor alias V-shelfsense: SHELFSENSE is software_subscription (Software, apps, hosting, domains or online services billed as a plan)"
       },
       {
-        "seq": 264,
-        "ts": "2026-12-08T16:32:53.013+00:00",
+        "seq": 241,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-18",
         "verdict": "in month"
       },
       {
-        "seq": 265,
-        "ts": "2026-12-08T16:32:53.013+00:00",
+        "seq": 242,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-09",
@@ -3191,15 +3175,15 @@
         "why": "Under $1,000: cost when paid. $1,000 or more: spread evenly over 12 months (if the plan starts by the 15th, that month counts as month one. If it starts later, next month is month one)"
       },
       {
-        "seq": 462,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 439,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "math",
         "formula": "starts 2026-05-18: month one is 2026-06 (start day 18 > 15); 1,440.00 / 12 = 120.00 a month"
       },
       {
-        "seq": 463,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 440,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -3207,8 +3191,8 @@
         "path": "rules"
       },
       {
-        "seq": 464,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 441,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -3235,7 +3219,7 @@
     "trail": [
       {
         "seq": 40,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Card",
@@ -3247,8 +3231,8 @@
         }
       },
       {
-        "seq": 183,
-        "ts": "2026-12-08T16:32:53.009+00:00",
+        "seq": 160,
+        "ts": "2026-12-08T16:36:35.912+00:00",
         "stage": "read",
         "step": "read",
         "by": "alias",
@@ -3266,16 +3250,16 @@
         "why": "vendor alias V-lakeside_diner: LAKESIDE DINER is meals_travel (Business meals, flights, lodging, fuel and other business travel)"
       },
       {
-        "seq": 266,
-        "ts": "2026-12-08T16:32:53.013+00:00",
+        "seq": 243,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-19",
         "verdict": "in month"
       },
       {
-        "seq": 267,
-        "ts": "2026-12-08T16:32:53.013+00:00",
+        "seq": 244,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "T-meals_travel",
@@ -3283,8 +3267,8 @@
         "why": "no rule or correction covers meals_travel: standing default 6200 Meals and Travel"
       },
       {
-        "seq": 466,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 443,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Tag",
@@ -3292,8 +3276,8 @@
         "path": "rules"
       },
       {
-        "seq": 467,
-        "ts": "2026-12-08T16:32:53.020+00:00",
+        "seq": 444,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -3320,7 +3304,7 @@
     "trail": [
       {
         "seq": 41,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Card",
@@ -3332,8 +3316,8 @@
         }
       },
       {
-        "seq": 184,
-        "ts": "2026-12-08T16:32:53.009+00:00",
+        "seq": 161,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "read",
         "step": "read",
         "by": "alias",
@@ -3351,16 +3335,16 @@
         "why": "vendor alias V-socialreach: SOCIALREACH is advertising (Paid ads and marketing campaigns)"
       },
       {
-        "seq": 268,
-        "ts": "2026-12-08T16:32:53.013+00:00",
+        "seq": 245,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-21",
         "verdict": "in month"
       },
       {
-        "seq": 269,
-        "ts": "2026-12-08T16:32:53.013+00:00",
+        "seq": 246,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "T-advertising",
@@ -3368,8 +3352,8 @@
         "why": "no rule or correction covers advertising: standing default 6000 Advertising"
       },
       {
-        "seq": 469,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 446,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Tag",
@@ -3377,8 +3361,8 @@
         "path": "rules"
       },
       {
-        "seq": 470,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 447,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -3405,7 +3389,7 @@
     "trail": [
       {
         "seq": 42,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Card",
@@ -3417,8 +3401,8 @@
         }
       },
       {
-        "seq": 185,
-        "ts": "2026-12-08T16:32:53.009+00:00",
+        "seq": 162,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "read",
         "step": "read",
         "by": "model",
@@ -3437,25 +3421,23 @@
           }
         ],
         "call": {
-          "cache": "miss",
+          "cache": "hit",
           "model": "claude-opus-5-5",
           "request_id": "req_011ChpabLCSUtGs1eKW2aMbT",
-          "attempts": 1,
-          "problems": null,
           "answered": true
         }
       },
       {
-        "seq": 270,
-        "ts": "2026-12-08T16:32:53.013+00:00",
+        "seq": 247,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-22",
         "verdict": "in month"
       },
       {
-        "seq": 271,
-        "ts": "2026-12-08T16:32:53.013+00:00",
+        "seq": 248,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-12",
@@ -3463,8 +3445,8 @@
         "why": "Advertising"
       },
       {
-        "seq": 472,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 449,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -3472,8 +3454,8 @@
         "path": "rules"
       },
       {
-        "seq": 473,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 450,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -3500,7 +3482,7 @@
     "trail": [
       {
         "seq": 43,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Card",
@@ -3512,8 +3494,8 @@
         }
       },
       {
-        "seq": 186,
-        "ts": "2026-12-08T16:32:53.009+00:00",
+        "seq": 163,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "read",
         "step": "read",
         "by": "alias",
@@ -3531,16 +3513,16 @@
         "why": "vendor alias V-shiplane: SHIPLANE is outbound_freight (Postage, couriers or freight that ship orders out to customers)"
       },
       {
-        "seq": 272,
-        "ts": "2026-12-08T16:32:53.013+00:00",
+        "seq": 249,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-23",
         "verdict": "in month"
       },
       {
-        "seq": 273,
-        "ts": "2026-12-08T16:32:53.013+00:00",
+        "seq": 250,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "T-outbound_freight",
@@ -3548,8 +3530,8 @@
         "why": "no rule or correction covers outbound_freight: standing default 5200 Shipping and Fulfillment"
       },
       {
-        "seq": 475,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 452,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Tag",
@@ -3557,8 +3539,8 @@
         "path": "rules"
       },
       {
-        "seq": 476,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 453,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -3585,7 +3567,7 @@
     "trail": [
       {
         "seq": 44,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Card",
@@ -3597,8 +3579,8 @@
         }
       },
       {
-        "seq": 187,
-        "ts": "2026-12-08T16:32:53.009+00:00",
+        "seq": 164,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "read",
         "step": "read",
         "by": "model",
@@ -3614,25 +3596,23 @@
         ],
         "question": "On 2026-05-25 the card shows a $212.40 charge from \"SQ *MARKET ST 4471\". What was this purchase, and was it for the business?",
         "call": {
-          "cache": "miss",
+          "cache": "hit",
           "model": "claude-opus-5-5",
           "request_id": "req_011ChpabQvCWkFgKxFAg6MwP",
-          "attempts": 1,
-          "problems": null,
           "answered": true
         }
       },
       {
-        "seq": 274,
-        "ts": "2026-12-08T16:32:53.013+00:00",
+        "seq": 251,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-25",
         "verdict": "in month"
       },
       {
-        "seq": 275,
-        "ts": "2026-12-08T16:32:53.013+00:00",
+        "seq": 252,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-14",
@@ -3640,16 +3620,16 @@
         "why": "read as unknown with low confidence"
       },
       {
-        "seq": 478,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 455,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "flag",
         "review": "ask_client",
         "message": "On 2026-05-25 the card shows a $212.40 charge from \"SQ *MARKET ST 4471\". What was this purchase, and was it for the business?"
       },
       {
-        "seq": 479,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 456,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Ask Client",
@@ -3657,8 +3637,8 @@
         "path": "unsure"
       },
       {
-        "seq": 480,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 457,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -3685,7 +3665,7 @@
     "trail": [
       {
         "seq": 45,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Card",
@@ -3697,8 +3677,8 @@
         }
       },
       {
-        "seq": 188,
-        "ts": "2026-12-08T16:32:53.009+00:00",
+        "seq": 165,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "read",
         "step": "read",
         "by": "alias",
@@ -3716,16 +3696,16 @@
         "why": "vendor alias V-shiplane: SHIPLANE is outbound_freight (Postage, couriers or freight that ship orders out to customers)"
       },
       {
-        "seq": 276,
-        "ts": "2026-12-08T16:32:53.013+00:00",
+        "seq": 253,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-27",
         "verdict": "in month"
       },
       {
-        "seq": 277,
-        "ts": "2026-12-08T16:32:53.013+00:00",
+        "seq": 254,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "T-outbound_freight",
@@ -3733,8 +3713,8 @@
         "why": "no rule or correction covers outbound_freight: standing default 5200 Shipping and Fulfillment"
       },
       {
-        "seq": 482,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 459,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Tag",
@@ -3742,8 +3722,8 @@
         "path": "rules"
       },
       {
-        "seq": 483,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 460,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -3770,7 +3750,7 @@
     "trail": [
       {
         "seq": 46,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Card",
@@ -3782,8 +3762,8 @@
         }
       },
       {
-        "seq": 189,
-        "ts": "2026-12-08T16:32:53.009+00:00",
+        "seq": 166,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "read",
         "step": "read",
         "by": "alias",
@@ -3801,16 +3781,16 @@
         "why": "vendor alias V-cleancup: CLEANCUP is maintenance_supplies (Routine upkeep supplies such as water filters and cleaning products (not a repair))"
       },
       {
-        "seq": 278,
-        "ts": "2026-12-08T16:32:53.013+00:00",
+        "seq": 255,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-28",
         "verdict": "in month"
       },
       {
-        "seq": 279,
-        "ts": "2026-12-08T16:32:53.013+00:00",
+        "seq": 256,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "T-maintenance_supplies",
@@ -3818,8 +3798,8 @@
         "why": "no rule or correction covers maintenance_supplies: standing default 6450 Repairs and Maintenance"
       },
       {
-        "seq": 485,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 462,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Tag",
@@ -3827,8 +3807,8 @@
         "path": "rules"
       },
       {
-        "seq": 486,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 463,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -3855,7 +3835,7 @@
     "trail": [
       {
         "seq": 47,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Card",
@@ -3867,8 +3847,8 @@
         }
       },
       {
-        "seq": 190,
-        "ts": "2026-12-08T16:32:53.009+00:00",
+        "seq": 167,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "read",
         "step": "read",
         "by": "alias",
@@ -3886,16 +3866,16 @@
         "why": "vendor alias V-fuelstop: FUELSTOP is meals_travel (Business meals, flights, lodging, fuel and other business travel)"
       },
       {
-        "seq": 280,
-        "ts": "2026-12-08T16:32:53.013+00:00",
+        "seq": 257,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-29",
         "verdict": "in month"
       },
       {
-        "seq": 281,
-        "ts": "2026-12-08T16:32:53.014+00:00",
+        "seq": 258,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "T-meals_travel",
@@ -3903,8 +3883,8 @@
         "why": "no rule or correction covers meals_travel: standing default 6200 Meals and Travel"
       },
       {
-        "seq": 488,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 465,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Tag",
@@ -3912,8 +3892,8 @@
         "path": "rules"
       },
       {
-        "seq": 489,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 466,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -3940,7 +3920,7 @@
     "trail": [
       {
         "seq": 48,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Card",
@@ -3952,8 +3932,8 @@
         }
       },
       {
-        "seq": 191,
-        "ts": "2026-12-08T16:32:53.009+00:00",
+        "seq": 168,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "read",
         "step": "read",
         "by": "model",
@@ -3968,25 +3948,23 @@
           }
         ],
         "call": {
-          "cache": "miss",
+          "cache": "hit",
           "model": "claude-opus-5-5",
           "request_id": "req_011ChpabSGKGSXYP7z5uxJVc",
-          "attempts": 1,
-          "problems": null,
           "answered": true
         }
       },
       {
-        "seq": 282,
-        "ts": "2026-12-08T16:32:53.014+00:00",
+        "seq": 259,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-30",
         "verdict": "in month"
       },
       {
-        "seq": 283,
-        "ts": "2026-12-08T16:32:53.014+00:00",
+        "seq": 260,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-09",
@@ -3994,8 +3972,8 @@
         "why": "Under $1,000: cost when paid. $1,000 or more: spread evenly over 12 months (if the plan starts by the 15th, that month counts as month one. If it starts later, next month is month one)"
       },
       {
-        "seq": 491,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 468,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -4003,8 +3981,8 @@
         "path": "rules"
       },
       {
-        "seq": 492,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 469,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -4032,7 +4010,7 @@
     "trail": [
       {
         "seq": 49,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Store Payouts",
@@ -4053,7 +4031,7 @@
       },
       {
         "seq": 88,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settled_by",
@@ -4062,7 +4040,7 @@
       },
       {
         "seq": 135,
-        "ts": "2026-12-08T16:32:38.082+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "booked_earlier",
@@ -4078,7 +4056,7 @@
     "trail": [
       {
         "seq": 50,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Store Payouts",
@@ -4099,7 +4077,7 @@
       },
       {
         "seq": 95,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settled_by",
@@ -4107,16 +4085,16 @@
         "ref": "S-0501"
       },
       {
-        "seq": 284,
-        "ts": "2026-12-08T16:32:53.014+00:00",
+        "seq": 261,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-03",
         "verdict": "in month"
       },
       {
-        "seq": 285,
-        "ts": "2026-12-08T16:32:53.014+00:00",
+        "seq": 262,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "C-07",
@@ -4124,8 +4102,8 @@
         "why": "Gift Cards Outstanding"
       },
       {
-        "seq": 286,
-        "ts": "2026-12-08T16:32:53.014+00:00",
+        "seq": 263,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-04",
@@ -4133,15 +4111,15 @@
         "why": "C-07 takes precedence (R-02)"
       },
       {
-        "seq": 494,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 471,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "math",
         "formula": "sales 2026-05-01 to 2026-05-03: gross 1,780.00 - gift cards sold 25.00 = Online Sales 1,755.00; gift cards sold 25.00 - used 45.00 = -20.00 to Gift Cards Outstanding; discounts 52.00 + refunds 36.00; fees 48.81; net 1,598.19"
       },
       {
-        "seq": 495,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 472,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Computation",
@@ -4149,8 +4127,8 @@
         "path": "rules"
       },
       {
-        "seq": 496,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 473,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -4195,7 +4173,7 @@
     "trail": [
       {
         "seq": 51,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Store Payouts",
@@ -4216,7 +4194,7 @@
       },
       {
         "seq": 104,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settled_by",
@@ -4224,16 +4202,16 @@
         "ref": "S-0504"
       },
       {
-        "seq": 287,
-        "ts": "2026-12-08T16:32:53.014+00:00",
+        "seq": 264,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-10",
         "verdict": "in month"
       },
       {
-        "seq": 288,
-        "ts": "2026-12-08T16:32:53.014+00:00",
+        "seq": 265,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "C-07",
@@ -4241,8 +4219,8 @@
         "why": "Gift Cards Outstanding"
       },
       {
-        "seq": 289,
-        "ts": "2026-12-08T16:32:53.014+00:00",
+        "seq": 266,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-04",
@@ -4250,15 +4228,15 @@
         "why": "C-07 takes precedence (R-02)"
       },
       {
-        "seq": 498,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 475,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "math",
         "formula": "sales 2026-05-04 to 2026-05-10: gross 4,420.00 - gift cards sold 375.00 = Online Sales 4,045.00; gift cards sold 375.00 - used 60.00 = 315.00 to Gift Cards Outstanding; discounts 132.00 + refunds 88.00; fees 122.61; net 4,017.39"
       },
       {
-        "seq": 499,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 476,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Computation",
@@ -4266,8 +4244,8 @@
         "path": "rules"
       },
       {
-        "seq": 500,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 477,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -4312,7 +4290,7 @@
     "trail": [
       {
         "seq": 52,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Store Payouts",
@@ -4333,7 +4311,7 @@
       },
       {
         "seq": 115,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settled_by",
@@ -4341,16 +4319,16 @@
         "ref": "S-0511"
       },
       {
-        "seq": 290,
-        "ts": "2026-12-08T16:32:53.014+00:00",
+        "seq": 267,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-17",
         "verdict": "in month"
       },
       {
-        "seq": 291,
-        "ts": "2026-12-08T16:32:53.014+00:00",
+        "seq": 268,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "C-07",
@@ -4358,8 +4336,8 @@
         "why": "Gift Cards Outstanding"
       },
       {
-        "seq": 292,
-        "ts": "2026-12-08T16:32:53.014+00:00",
+        "seq": 269,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-04",
@@ -4367,15 +4345,15 @@
         "why": "C-07 takes precedence (R-02)"
       },
       {
-        "seq": 502,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 479,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "math",
         "formula": "sales 2026-05-11 to 2026-05-17: gross 4,075.00 - gift cards sold 100.00 = Online Sales 3,975.00; gift cards sold 100.00 - used 140.00 = -40.00 to Gift Cards Outstanding; discounts 122.00 + refunds 117.00; fees 110.58; net 3,585.42"
       },
       {
-        "seq": 503,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 480,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Computation",
@@ -4383,8 +4361,8 @@
         "path": "rules"
       },
       {
-        "seq": 504,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 481,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -4429,7 +4407,7 @@
     "trail": [
       {
         "seq": 53,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Store Payouts",
@@ -4450,7 +4428,7 @@
       },
       {
         "seq": 130,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settled_by",
@@ -4458,16 +4436,16 @@
         "ref": "S-0518"
       },
       {
-        "seq": 293,
-        "ts": "2026-12-08T16:32:53.014+00:00",
+        "seq": 270,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-24",
         "verdict": "in month"
       },
       {
-        "seq": 294,
-        "ts": "2026-12-08T16:32:53.014+00:00",
+        "seq": 271,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "C-07",
@@ -4475,8 +4453,8 @@
         "why": "Gift Cards Outstanding"
       },
       {
-        "seq": 295,
-        "ts": "2026-12-08T16:32:53.014+00:00",
+        "seq": 272,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-04",
@@ -4484,15 +4462,15 @@
         "why": "C-07 takes precedence (R-02)"
       },
       {
-        "seq": 506,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 483,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "math",
         "formula": "sales 2026-05-18 to 2026-05-24: gross 4,230.00 - gift cards sold 75.00 = Online Sales 4,155.00; gift cards sold 75.00 - used 115.00 = -40.00 to Gift Cards Outstanding; discounts 126.00 + refunds 84.00; fees 115.68; net 3,789.32"
       },
       {
-        "seq": 507,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 484,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Computation",
@@ -4500,8 +4478,8 @@
         "path": "rules"
       },
       {
-        "seq": 508,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 485,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -4546,7 +4524,7 @@
     "trail": [
       {
         "seq": 54,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Store Payouts",
@@ -4566,16 +4544,16 @@
         }
       },
       {
-        "seq": 296,
-        "ts": "2026-12-08T16:32:53.014+00:00",
+        "seq": 273,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-31",
         "verdict": "in month"
       },
       {
-        "seq": 297,
-        "ts": "2026-12-08T16:32:53.014+00:00",
+        "seq": 274,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "C-07",
@@ -4583,8 +4561,8 @@
         "why": "Gift Cards Outstanding"
       },
       {
-        "seq": 298,
-        "ts": "2026-12-08T16:32:53.014+00:00",
+        "seq": 275,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-04",
@@ -4592,15 +4570,15 @@
         "why": "C-07 takes precedence (R-02)"
       },
       {
-        "seq": 510,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 487,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "math",
         "formula": "sales 2026-05-25 to 2026-05-31: gross 4,515.00 - gift cards sold 125.00 = Online Sales 4,390.00; gift cards sold 125.00 - used 95.00 = 30.00 to Gift Cards Outstanding; discounts 135.00 + refunds 102.00; fees 124.27; net 4,058.73"
       },
       {
-        "seq": 511,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 488,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Computation",
@@ -4608,8 +4586,8 @@
         "path": "rules"
       },
       {
-        "seq": 512,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 489,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -4654,7 +4632,7 @@
     "trail": [
       {
         "seq": 55,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Wholesale Invoices",
@@ -4669,7 +4647,7 @@
       },
       {
         "seq": 127,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settled_by",
@@ -4677,16 +4655,16 @@
         "ref": "W-1051"
       },
       {
-        "seq": 299,
-        "ts": "2026-12-08T16:32:53.014+00:00",
+        "seq": 276,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-05",
         "verdict": "in month"
       },
       {
-        "seq": 300,
-        "ts": "2026-12-08T16:32:53.014+00:00",
+        "seq": 277,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-03",
@@ -4694,8 +4672,8 @@
         "why": "Income when shipped (money received before shipment goes to Customer Deposits)"
       },
       {
-        "seq": 514,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 491,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -4703,8 +4681,8 @@
         "path": "rules"
       },
       {
-        "seq": 515,
-        "ts": "2026-12-08T16:32:53.021+00:00",
+        "seq": 492,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -4731,7 +4709,7 @@
     "trail": [
       {
         "seq": 56,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Wholesale Invoices",
@@ -4745,16 +4723,16 @@
         }
       },
       {
-        "seq": 301,
-        "ts": "2026-12-08T16:32:53.014+00:00",
+        "seq": 278,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-08",
         "verdict": "in month"
       },
       {
-        "seq": 302,
-        "ts": "2026-12-08T16:32:53.014+00:00",
+        "seq": 279,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-03",
@@ -4762,8 +4740,8 @@
         "why": "Income when shipped (money received before shipment goes to Customer Deposits)"
       },
       {
-        "seq": 517,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 494,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -4771,8 +4749,8 @@
         "path": "rules"
       },
       {
-        "seq": 518,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 495,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -4799,7 +4777,7 @@
     "trail": [
       {
         "seq": 57,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Wholesale Invoices",
@@ -4813,16 +4791,16 @@
         }
       },
       {
-        "seq": 303,
-        "ts": "2026-12-08T16:32:53.014+00:00",
+        "seq": 280,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-12",
         "verdict": "in month"
       },
       {
-        "seq": 304,
-        "ts": "2026-12-08T16:32:53.015+00:00",
+        "seq": 281,
+        "ts": "2026-12-08T16:36:35.914+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-03",
@@ -4830,8 +4808,8 @@
         "why": "Income when shipped (money received before shipment goes to Customer Deposits)"
       },
       {
-        "seq": 520,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 497,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -4839,8 +4817,8 @@
         "path": "rules"
       },
       {
-        "seq": 521,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 498,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -4867,7 +4845,7 @@
     "trail": [
       {
         "seq": 58,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Wholesale Invoices",
@@ -4881,16 +4859,16 @@
         }
       },
       {
-        "seq": 305,
-        "ts": "2026-12-08T16:32:53.015+00:00",
+        "seq": 282,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-18",
         "verdict": "in month"
       },
       {
-        "seq": 306,
-        "ts": "2026-12-08T16:32:53.015+00:00",
+        "seq": 283,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-03",
@@ -4898,8 +4876,8 @@
         "why": "Income when shipped (money received before shipment goes to Customer Deposits)"
       },
       {
-        "seq": 523,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 500,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -4907,8 +4885,8 @@
         "path": "rules"
       },
       {
-        "seq": 524,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 501,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -4935,7 +4913,7 @@
     "trail": [
       {
         "seq": 59,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Wholesale Invoices",
@@ -4949,16 +4927,16 @@
         }
       },
       {
-        "seq": 307,
-        "ts": "2026-12-08T16:32:53.015+00:00",
+        "seq": 284,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-21",
         "verdict": "in month"
       },
       {
-        "seq": 308,
-        "ts": "2026-12-08T16:32:53.015+00:00",
+        "seq": 285,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-03",
@@ -4966,8 +4944,8 @@
         "why": "Income when shipped (money received before shipment goes to Customer Deposits)"
       },
       {
-        "seq": 526,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 503,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -4975,8 +4953,8 @@
         "path": "rules"
       },
       {
-        "seq": 527,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 504,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -5003,7 +4981,7 @@
     "trail": [
       {
         "seq": 60,
-        "ts": "2026-12-08T16:32:38.079+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Wholesale Invoices",
@@ -5018,7 +4996,7 @@
       },
       {
         "seq": 141,
-        "ts": "2026-12-08T16:32:38.082+00:00",
+        "ts": "2026-12-08T16:36:35.853+00:00",
         "stage": "match",
         "step": "match",
         "relation": "mentioned_in",
@@ -5026,8 +5004,8 @@
         "text": "Juniper W-1056: only 40 of the 60 bags went out today. The last 20 ship June 3."
       },
       {
-        "seq": 192,
-        "ts": "2026-12-08T16:32:53.009+00:00",
+        "seq": 169,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "read",
         "step": "read",
         "by": "model",
@@ -5047,25 +5025,23 @@
         ],
         "shipped_qty": 40,
         "call": {
-          "cache": "miss",
+          "cache": "hit",
           "model": "claude-opus-5-5",
           "request_id": "req_011ChpabaCJu4jtsuBN7QsEs",
-          "attempts": 1,
-          "problems": null,
           "answered": true
         }
       },
       {
-        "seq": 309,
-        "ts": "2026-12-08T16:32:53.015+00:00",
+        "seq": 286,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-27",
         "verdict": "in month"
       },
       {
-        "seq": 310,
-        "ts": "2026-12-08T16:32:53.015+00:00",
+        "seq": 287,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-03",
@@ -5073,8 +5049,8 @@
         "why": "Income when shipped (money received before shipment goes to Customer Deposits)"
       },
       {
-        "seq": 529,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 506,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "math",
         "formula": "recognise shipped quantity only: 40 of 60 x 30.00 = 1,200.00 (M-505)",
@@ -5083,16 +5059,16 @@
         "unit_price": 30.0
       },
       {
-        "seq": 530,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 507,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "flag",
         "review": "partial",
         "message": "20 of 60 units (600.00) not shipped yet: income of the month they ship, not May"
       },
       {
-        "seq": 531,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 508,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Computation",
@@ -5100,8 +5076,8 @@
         "path": "rules"
       },
       {
-        "seq": 532,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 509,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -5130,7 +5106,7 @@
     "trail": [
       {
         "seq": 61,
-        "ts": "2026-12-08T16:32:38.080+00:00",
+        "ts": "2026-12-08T16:36:35.850+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Wholesale Invoices",
@@ -5144,8 +5120,8 @@
         }
       },
       {
-        "seq": 311,
-        "ts": "2026-12-08T16:32:53.015+00:00",
+        "seq": 288,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-06-01",
@@ -5153,8 +5129,8 @@
         "cite": "C-12"
       },
       {
-        "seq": 535,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 512,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "flag",
         "review": "deferred",
@@ -5169,7 +5145,7 @@
     "trail": [
       {
         "seq": 62,
-        "ts": "2026-12-08T16:32:38.080+00:00",
+        "ts": "2026-12-08T16:36:35.851+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bills",
@@ -5185,7 +5161,7 @@
       },
       {
         "seq": 112,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settled_by",
@@ -5193,8 +5169,8 @@
         "ref": "HB-2217"
       },
       {
-        "seq": 193,
-        "ts": "2026-12-08T16:32:53.009+00:00",
+        "seq": 170,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "read",
         "step": "read",
         "by": "model",
@@ -5210,25 +5186,23 @@
         ],
         "precedent": "B-407",
         "call": {
-          "cache": "miss",
+          "cache": "hit",
           "model": "claude-opus-5-5",
           "request_id": "req_011Chpaande2YYMiGrASPXY4",
-          "attempts": 1,
-          "problems": null,
           "answered": true
         }
       },
       {
-        "seq": 315,
-        "ts": "2026-12-08T16:32:53.015+00:00",
+        "seq": 292,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-04",
         "verdict": "in month"
       },
       {
-        "seq": 316,
-        "ts": "2026-12-08T16:32:53.015+00:00",
+        "seq": 293,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-05",
@@ -5236,8 +5210,8 @@
         "why": "Cost when received"
       },
       {
-        "seq": 539,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 516,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -5245,8 +5219,8 @@
         "path": "rules"
       },
       {
-        "seq": 540,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 517,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -5273,7 +5247,7 @@
     "trail": [
       {
         "seq": 63,
-        "ts": "2026-12-08T16:32:38.080+00:00",
+        "ts": "2026-12-08T16:36:35.851+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bills",
@@ -5289,7 +5263,7 @@
       },
       {
         "seq": 109,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settled_by",
@@ -5298,7 +5272,7 @@
       },
       {
         "seq": 140,
-        "ts": "2026-12-08T16:32:38.082+00:00",
+        "ts": "2026-12-08T16:36:35.853+00:00",
         "stage": "match",
         "step": "match",
         "relation": "trues_up_accrual",
@@ -5308,16 +5282,16 @@
         "period": "2026-04"
       },
       {
-        "seq": 317,
-        "ts": "2026-12-08T16:32:53.015+00:00",
+        "seq": 294,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-06",
         "verdict": "in month"
       },
       {
-        "seq": 318,
-        "ts": "2026-12-08T16:32:53.015+00:00",
+        "seq": 295,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-10",
@@ -5325,8 +5299,8 @@
         "why": "The bill comes one month late. At month end, estimate the current month using the most recent actual bill then record only the difference"
       },
       {
-        "seq": 542,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 519,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "math",
         "formula": "bill 432.00 for 2026-04 replaces accrual CP-0426 410.00; difference 22.00 to Utilities",
@@ -5335,8 +5309,8 @@
         "difference": 22.0
       },
       {
-        "seq": 543,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 520,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Computation",
@@ -5344,8 +5318,8 @@
         "path": "rules"
       },
       {
-        "seq": 544,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 521,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -5378,7 +5352,7 @@
     "trail": [
       {
         "seq": 64,
-        "ts": "2026-12-08T16:32:38.080+00:00",
+        "ts": "2026-12-08T16:36:35.851+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bills",
@@ -5394,7 +5368,7 @@
       },
       {
         "seq": 121,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settled_by",
@@ -5402,8 +5376,8 @@
         "ref": "BX-7815"
       },
       {
-        "seq": 194,
-        "ts": "2026-12-08T16:32:53.009+00:00",
+        "seq": 171,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "read",
         "step": "read",
         "by": "model",
@@ -5419,25 +5393,23 @@
         ],
         "precedent": "B-403",
         "call": {
-          "cache": "miss",
+          "cache": "hit",
           "model": "claude-opus-5-5",
           "request_id": "req_011Chpaane8mvpiinhG42Pdv",
-          "attempts": 1,
-          "problems": null,
           "answered": true
         }
       },
       {
-        "seq": 319,
-        "ts": "2026-12-08T16:32:53.015+00:00",
+        "seq": 296,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-07",
         "verdict": "in month"
       },
       {
-        "seq": 320,
-        "ts": "2026-12-08T16:32:53.015+00:00",
+        "seq": 297,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-05",
@@ -5445,8 +5417,8 @@
         "why": "Cost when received"
       },
       {
-        "seq": 546,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 523,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -5454,8 +5426,8 @@
         "path": "rules"
       },
       {
-        "seq": 547,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 524,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -5482,7 +5454,7 @@
     "trail": [
       {
         "seq": 65,
-        "ts": "2026-12-08T16:32:38.080+00:00",
+        "ts": "2026-12-08T16:36:35.851+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bills",
@@ -5498,7 +5470,7 @@
       },
       {
         "seq": 124,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settled_by",
@@ -5506,8 +5478,8 @@
         "ref": "BX-7816"
       },
       {
-        "seq": 195,
-        "ts": "2026-12-08T16:32:53.009+00:00",
+        "seq": 172,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "read",
         "step": "read",
         "by": "model",
@@ -5523,25 +5495,23 @@
         ],
         "precedent": "B-403",
         "call": {
-          "cache": "miss",
+          "cache": "hit",
           "model": "claude-opus-5-5",
           "request_id": "req_011ChpaanddmfTVt7dVK2u6w",
-          "attempts": 1,
-          "problems": null,
           "answered": true
         }
       },
       {
-        "seq": 321,
-        "ts": "2026-12-08T16:32:53.015+00:00",
+        "seq": 298,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-07",
         "verdict": "in month"
       },
       {
-        "seq": 322,
-        "ts": "2026-12-08T16:32:53.015+00:00",
+        "seq": 299,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-05",
@@ -5549,8 +5519,8 @@
         "why": "Cost when received"
       },
       {
-        "seq": 549,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 526,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -5558,8 +5528,8 @@
         "path": "rules"
       },
       {
-        "seq": 550,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 527,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -5587,7 +5557,7 @@
     "trail": [
       {
         "seq": 66,
-        "ts": "2026-12-08T16:32:38.080+00:00",
+        "ts": "2026-12-08T16:36:35.851+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bills",
@@ -5603,7 +5573,7 @@
       },
       {
         "seq": 80,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "duplicate_of",
@@ -5612,7 +5582,7 @@
       },
       {
         "seq": 81,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "flag",
         "message": "duplicate of B-501: not booked; confirm with the vendor"
@@ -5626,7 +5596,7 @@
     "trail": [
       {
         "seq": 67,
-        "ts": "2026-12-08T16:32:38.080+00:00",
+        "ts": "2026-12-08T16:36:35.851+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bills",
@@ -5641,8 +5611,8 @@
         }
       },
       {
-        "seq": 196,
-        "ts": "2026-12-08T16:32:53.009+00:00",
+        "seq": 173,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "read",
         "step": "read",
         "by": "model",
@@ -5657,25 +5627,23 @@
           }
         ],
         "call": {
-          "cache": "miss",
+          "cache": "hit",
           "model": "claude-opus-5-5",
           "request_id": "req_011ChpaaneddS1r8ipjr9vYS",
-          "attempts": 1,
-          "problems": null,
           "answered": true
         }
       },
       {
-        "seq": 323,
-        "ts": "2026-12-08T16:32:53.015+00:00",
+        "seq": 300,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-12",
         "verdict": "in month"
       },
       {
-        "seq": 324,
-        "ts": "2026-12-08T16:32:53.015+00:00",
+        "seq": 301,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "C-09",
@@ -5683,8 +5651,8 @@
         "why": "Coffee Beans"
       },
       {
-        "seq": 552,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 529,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Correction",
@@ -5692,8 +5660,8 @@
         "path": "rules"
       },
       {
-        "seq": 553,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 530,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -5720,7 +5688,7 @@
     "trail": [
       {
         "seq": 68,
-        "ts": "2026-12-08T16:32:38.080+00:00",
+        "ts": "2026-12-08T16:36:35.851+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bills",
@@ -5735,8 +5703,8 @@
         }
       },
       {
-        "seq": 197,
-        "ts": "2026-12-08T16:32:53.010+00:00",
+        "seq": 174,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "read",
         "step": "read",
         "by": "model",
@@ -5756,25 +5724,23 @@
         ],
         "precedent": "B-405",
         "call": {
-          "cache": "miss",
+          "cache": "hit",
           "model": "claude-opus-5-5",
           "request_id": "req_011ChpaanedUrSG9aWCLDuw1",
-          "attempts": 1,
-          "problems": null,
           "answered": true
         }
       },
       {
-        "seq": 325,
-        "ts": "2026-12-08T16:32:53.015+00:00",
+        "seq": 302,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-14",
         "verdict": "in month"
       },
       {
-        "seq": 326,
-        "ts": "2026-12-08T16:32:53.015+00:00",
+        "seq": 303,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "C-03",
@@ -5782,8 +5748,8 @@
         "why": "Shipping and Fulfillment"
       },
       {
-        "seq": 555,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 532,
+        "ts": "2026-12-08T16:36:35.918+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Correction",
@@ -5791,8 +5757,8 @@
         "path": "rules"
       },
       {
-        "seq": 556,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 533,
+        "ts": "2026-12-08T16:36:35.918+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -5819,7 +5785,7 @@
     "trail": [
       {
         "seq": 69,
-        "ts": "2026-12-08T16:32:38.080+00:00",
+        "ts": "2026-12-08T16:36:35.851+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bills",
@@ -5835,7 +5801,7 @@
       },
       {
         "seq": 85,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "group",
@@ -5847,8 +5813,8 @@
         "total": 2590.0
       },
       {
-        "seq": 198,
-        "ts": "2026-12-08T16:32:53.010+00:00",
+        "seq": 175,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "read",
         "step": "read",
         "by": "model",
@@ -5872,25 +5838,23 @@
         ],
         "precedent": "B-411",
         "call": {
-          "cache": "miss",
+          "cache": "hit",
           "model": "claude-opus-5-5",
           "request_id": "req_011Chpaande1bBGMXE7uLd6h",
-          "attempts": 1,
-          "problems": null,
           "answered": true
         }
       },
       {
-        "seq": 327,
-        "ts": "2026-12-08T16:32:53.016+00:00",
+        "seq": 304,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-15",
         "verdict": "in month"
       },
       {
-        "seq": 328,
-        "ts": "2026-12-08T16:32:53.016+00:00",
+        "seq": 305,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-08",
@@ -5898,8 +5862,8 @@
         "why": "C-10 overrides it"
       },
       {
-        "seq": 329,
-        "ts": "2026-12-08T16:32:53.016+00:00",
+        "seq": 306,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "C-10",
@@ -5907,15 +5871,15 @@
         "why": "Equipment"
       },
       {
-        "seq": 558,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 535,
+        "ts": "2026-12-08T16:36:35.918+00:00",
         "stage": "compute",
         "step": "math",
         "formula": "ME-319 total 2,590.00 (2,350.00 + 240.00) vs threshold 2,500.00"
       },
       {
-        "seq": 559,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 536,
+        "ts": "2026-12-08T16:36:35.918+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Correction",
@@ -5923,8 +5887,8 @@
         "path": "rules"
       },
       {
-        "seq": 560,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 537,
+        "ts": "2026-12-08T16:36:35.918+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -5951,7 +5915,7 @@
     "trail": [
       {
         "seq": 70,
-        "ts": "2026-12-08T16:32:38.080+00:00",
+        "ts": "2026-12-08T16:36:35.851+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bills",
@@ -5967,7 +5931,7 @@
       },
       {
         "seq": 133,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settled_by",
@@ -5975,8 +5939,8 @@
         "ref": "BR-131"
       },
       {
-        "seq": 199,
-        "ts": "2026-12-08T16:32:53.010+00:00",
+        "seq": 176,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "read",
         "step": "read",
         "by": "model",
@@ -5992,25 +5956,23 @@
         ],
         "precedent": "B-406",
         "call": {
-          "cache": "miss",
+          "cache": "hit",
           "model": "claude-opus-5-5",
           "request_id": "req_011Chpaazp7dhGBMLtZzKCBX",
-          "attempts": 1,
-          "problems": null,
           "answered": true
         }
       },
       {
-        "seq": 330,
-        "ts": "2026-12-08T16:32:53.016+00:00",
+        "seq": 307,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-18",
         "verdict": "in month"
       },
       {
-        "seq": 331,
-        "ts": "2026-12-08T16:32:53.016+00:00",
+        "seq": 308,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "C-06",
@@ -6018,8 +5980,8 @@
         "why": "Repairs and Maintenance"
       },
       {
-        "seq": 562,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 539,
+        "ts": "2026-12-08T16:36:35.918+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Correction",
@@ -6027,8 +5989,8 @@
         "path": "rules"
       },
       {
-        "seq": 563,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 540,
+        "ts": "2026-12-08T16:36:35.918+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -6055,7 +6017,7 @@
     "trail": [
       {
         "seq": 71,
-        "ts": "2026-12-08T16:32:38.080+00:00",
+        "ts": "2026-12-08T16:36:35.851+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bills",
@@ -6070,8 +6032,8 @@
         }
       },
       {
-        "seq": 200,
-        "ts": "2026-12-08T16:32:53.010+00:00",
+        "seq": 177,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "read",
         "step": "read",
         "by": "model",
@@ -6086,25 +6048,23 @@
           }
         ],
         "call": {
-          "cache": "miss",
+          "cache": "hit",
           "model": "claude-opus-5-5",
           "request_id": "req_011Chpab1XnDW3eWUAYt6zA8",
-          "attempts": 1,
-          "problems": null,
           "answered": true
         }
       },
       {
-        "seq": 332,
-        "ts": "2026-12-08T16:32:53.016+00:00",
+        "seq": 309,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-19",
         "verdict": "in month"
       },
       {
-        "seq": 333,
-        "ts": "2026-12-08T16:32:53.016+00:00",
+        "seq": 310,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-07",
@@ -6112,8 +6072,8 @@
         "why": "Coffee Beans"
       },
       {
-        "seq": 565,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 542,
+        "ts": "2026-12-08T16:36:35.918+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Rule",
@@ -6121,8 +6081,8 @@
         "path": "rules"
       },
       {
-        "seq": 566,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 543,
+        "ts": "2026-12-08T16:36:35.918+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -6149,7 +6109,7 @@
     "trail": [
       {
         "seq": 72,
-        "ts": "2026-12-08T16:32:38.080+00:00",
+        "ts": "2026-12-08T16:36:35.851+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bills",
@@ -6164,8 +6124,8 @@
         }
       },
       {
-        "seq": 201,
-        "ts": "2026-12-08T16:32:53.010+00:00",
+        "seq": 178,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "read",
         "step": "read",
         "by": "model",
@@ -6185,25 +6145,23 @@
         ],
         "precedent": "B-409",
         "call": {
-          "cache": "miss",
+          "cache": "hit",
           "model": "claude-opus-5-5",
           "request_id": "req_011Chpab1rsKwMWZtbNdmxXV",
-          "attempts": 1,
-          "problems": null,
           "answered": true
         }
       },
       {
-        "seq": 334,
-        "ts": "2026-12-08T16:32:53.016+00:00",
+        "seq": 311,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-21",
         "verdict": "in month"
       },
       {
-        "seq": 335,
-        "ts": "2026-12-08T16:32:53.016+00:00",
+        "seq": 312,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-06",
@@ -6211,8 +6169,8 @@
         "why": "C-08 overrides it"
       },
       {
-        "seq": 336,
-        "ts": "2026-12-08T16:32:53.016+00:00",
+        "seq": 313,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "C-08",
@@ -6220,8 +6178,8 @@
         "why": "Packaging"
       },
       {
-        "seq": 568,
-        "ts": "2026-12-08T16:32:53.023+00:00",
+        "seq": 545,
+        "ts": "2026-12-08T16:36:35.918+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Correction",
@@ -6229,8 +6187,8 @@
         "path": "rules"
       },
       {
-        "seq": 569,
-        "ts": "2026-12-08T16:32:53.023+00:00",
+        "seq": 546,
+        "ts": "2026-12-08T16:36:35.918+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -6257,7 +6215,7 @@
     "trail": [
       {
         "seq": 73,
-        "ts": "2026-12-08T16:32:38.080+00:00",
+        "ts": "2026-12-08T16:36:35.851+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bills",
@@ -6272,8 +6230,8 @@
         }
       },
       {
-        "seq": 202,
-        "ts": "2026-12-08T16:32:53.010+00:00",
+        "seq": 179,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "read",
         "step": "read",
         "by": "model",
@@ -6300,25 +6258,23 @@
           }
         ],
         "call": {
-          "cache": "miss",
+          "cache": "hit",
           "model": "claude-opus-5-5",
           "request_id": "req_011Chpab2U5r5vUFVdCmnotg",
-          "attempts": 1,
-          "problems": null,
           "answered": true
         }
       },
       {
-        "seq": 337,
-        "ts": "2026-12-08T16:32:53.016+00:00",
+        "seq": 314,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-22",
         "verdict": "in month"
       },
       {
-        "seq": 338,
-        "ts": "2026-12-08T16:32:53.016+00:00",
+        "seq": 315,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "C-03",
@@ -6326,8 +6282,8 @@
         "why": "C-09 overrides it"
       },
       {
-        "seq": 339,
-        "ts": "2026-12-08T16:32:53.016+00:00",
+        "seq": 316,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "C-09",
@@ -6335,8 +6291,8 @@
         "why": "Coffee Beans"
       },
       {
-        "seq": 340,
-        "ts": "2026-12-08T16:32:53.016+00:00",
+        "seq": 317,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "consider",
         "part": "inbound_coffee_freight",
@@ -6345,8 +6301,8 @@
         "why": "C-09 overrides it"
       },
       {
-        "seq": 341,
-        "ts": "2026-12-08T16:32:53.016+00:00",
+        "seq": 318,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "consider",
         "part": "inbound_coffee_freight",
@@ -6355,8 +6311,8 @@
         "why": "Coffee Beans"
       },
       {
-        "seq": 342,
-        "ts": "2026-12-08T16:32:53.016+00:00",
+        "seq": 319,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "consider",
         "part": "outbound_freight",
@@ -6365,8 +6321,8 @@
         "why": "Shipping and Fulfillment"
       },
       {
-        "seq": 571,
-        "ts": "2026-12-08T16:32:53.023+00:00",
+        "seq": 548,
+        "ts": "2026-12-08T16:36:35.918+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Correction",
@@ -6374,8 +6330,8 @@
         "path": "rules"
       },
       {
-        "seq": 572,
-        "ts": "2026-12-08T16:32:53.023+00:00",
+        "seq": 549,
+        "ts": "2026-12-08T16:36:35.918+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -6408,7 +6364,7 @@
     "trail": [
       {
         "seq": 74,
-        "ts": "2026-12-08T16:32:38.080+00:00",
+        "ts": "2026-12-08T16:36:35.851+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bills",
@@ -6424,7 +6380,7 @@
       },
       {
         "seq": 86,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "group",
@@ -6436,8 +6392,8 @@
         "total": 2590.0
       },
       {
-        "seq": 203,
-        "ts": "2026-12-08T16:32:53.010+00:00",
+        "seq": 180,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "read",
         "step": "read",
         "by": "model",
@@ -6461,25 +6417,23 @@
         ],
         "precedent": "B-412",
         "call": {
-          "cache": "miss",
+          "cache": "hit",
           "model": "claude-opus-5-5",
           "request_id": "req_011ChpabAXWq9L7VirTj98g3",
-          "attempts": 1,
-          "problems": null,
           "answered": true
         }
       },
       {
-        "seq": 343,
-        "ts": "2026-12-08T16:32:53.016+00:00",
+        "seq": 320,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-22",
         "verdict": "in month"
       },
       {
-        "seq": 344,
-        "ts": "2026-12-08T16:32:53.016+00:00",
+        "seq": 321,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-08",
@@ -6487,8 +6441,8 @@
         "why": "C-10 overrides it"
       },
       {
-        "seq": 345,
-        "ts": "2026-12-08T16:32:53.016+00:00",
+        "seq": 322,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "C-10",
@@ -6496,15 +6450,15 @@
         "why": "Equipment"
       },
       {
-        "seq": 574,
-        "ts": "2026-12-08T16:32:53.023+00:00",
+        "seq": 551,
+        "ts": "2026-12-08T16:36:35.918+00:00",
         "stage": "compute",
         "step": "math",
         "formula": "ME-319 total 2,590.00 (2,350.00 + 240.00) vs threshold 2,500.00"
       },
       {
-        "seq": 575,
-        "ts": "2026-12-08T16:32:53.023+00:00",
+        "seq": 552,
+        "ts": "2026-12-08T16:36:35.918+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Correction",
@@ -6512,8 +6466,8 @@
         "path": "rules"
       },
       {
-        "seq": 576,
-        "ts": "2026-12-08T16:32:53.023+00:00",
+        "seq": 553,
+        "ts": "2026-12-08T16:36:35.918+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -6540,7 +6494,7 @@
     "trail": [
       {
         "seq": 75,
-        "ts": "2026-12-08T16:32:38.080+00:00",
+        "ts": "2026-12-08T16:36:35.851+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bills",
@@ -6555,8 +6509,8 @@
         }
       },
       {
-        "seq": 204,
-        "ts": "2026-12-08T16:32:53.010+00:00",
+        "seq": 181,
+        "ts": "2026-12-08T16:36:35.913+00:00",
         "stage": "read",
         "step": "read",
         "by": "alias",
@@ -6574,16 +6528,16 @@
         "why": "vendor alias V-alder_finch: ALDER & FINCH is professional_services (Accounting, legal or other professional services)"
       },
       {
-        "seq": 346,
-        "ts": "2026-12-08T16:32:53.016+00:00",
+        "seq": 323,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-26",
         "verdict": "in month"
       },
       {
-        "seq": 347,
-        "ts": "2026-12-08T16:32:53.016+00:00",
+        "seq": 324,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "T-professional_services",
@@ -6591,8 +6545,8 @@
         "why": "no rule or correction covers professional_services: standing default 6350 Professional Fees"
       },
       {
-        "seq": 578,
-        "ts": "2026-12-08T16:32:53.023+00:00",
+        "seq": 555,
+        "ts": "2026-12-08T16:36:35.918+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Tag",
@@ -6600,8 +6554,8 @@
         "path": "rules"
       },
       {
-        "seq": 579,
-        "ts": "2026-12-08T16:32:53.023+00:00",
+        "seq": 556,
+        "ts": "2026-12-08T16:36:35.918+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [
@@ -6630,7 +6584,7 @@
     "trail": [
       {
         "seq": 76,
-        "ts": "2026-12-08T16:32:38.080+00:00",
+        "ts": "2026-12-08T16:36:35.851+00:00",
         "stage": "load",
         "step": "input",
         "tab": "May Bills",
@@ -6645,8 +6599,8 @@
         }
       },
       {
-        "seq": 348,
-        "ts": "2026-12-08T16:32:53.016+00:00",
+        "seq": 325,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-06-02",
@@ -6654,8 +6608,8 @@
         "cite": "R-01"
       },
       {
-        "seq": 582,
-        "ts": "2026-12-08T16:32:53.023+00:00",
+        "seq": 559,
+        "ts": "2026-12-08T16:36:35.918+00:00",
         "stage": "compute",
         "step": "flag",
         "review": "deferred",
@@ -6670,7 +6624,7 @@
     "trail": [
       {
         "seq": 77,
-        "ts": "2026-12-08T16:32:38.080+00:00",
+        "ts": "2026-12-08T16:36:35.851+00:00",
         "stage": "load",
         "step": "input",
         "tab": "Apr Wholesale Invoices",
@@ -6686,7 +6640,7 @@
       },
       {
         "seq": 118,
-        "ts": "2026-12-08T16:32:38.081+00:00",
+        "ts": "2026-12-08T16:36:35.852+00:00",
         "stage": "match",
         "step": "match",
         "relation": "settled_by",
@@ -6694,16 +6648,16 @@
         "ref": "W-1050"
       },
       {
-        "seq": 312,
-        "ts": "2026-12-08T16:32:53.015+00:00",
+        "seq": 289,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "date",
         "date": "2026-05-02",
         "verdict": "in month"
       },
       {
-        "seq": 313,
-        "ts": "2026-12-08T16:32:53.015+00:00",
+        "seq": 290,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "C-12",
@@ -6711,8 +6665,8 @@
         "why": "Not April income"
       },
       {
-        "seq": 314,
-        "ts": "2026-12-08T16:32:53.015+00:00",
+        "seq": 291,
+        "ts": "2026-12-08T16:36:35.915+00:00",
         "stage": "resolve",
         "step": "consider",
         "id": "R-03",
@@ -6720,8 +6674,8 @@
         "why": "C-12 takes precedence (R-02)"
       },
       {
-        "seq": 536,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 513,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "decide",
         "decided_by": "Correction",
@@ -6729,8 +6683,8 @@
         "path": "rules"
       },
       {
-        "seq": 537,
-        "ts": "2026-12-08T16:32:53.022+00:00",
+        "seq": 514,
+        "ts": "2026-12-08T16:36:35.917+00:00",
         "stage": "compute",
         "step": "lines",
         "lines": [

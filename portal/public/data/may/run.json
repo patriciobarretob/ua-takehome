@@ -1,21 +1,16 @@
 {
   "schema": 1,
-  "run_id": "may-20261208T163238Z-3548",
+  "run_id": "may-20261208T163635Z-fd50",
   "month": "may",
-  "read_mode": "live",
+  "read_mode": "cache",
   "status": "passed",
-  "started_at": "2026-12-08T16:32:38.045+00:00",
-  "finished_at": "2026-12-08T16:32:53.035+00:00",
-  "duration_ms": 14989.3,
+  "started_at": "2026-12-08T16:36:35.817+00:00",
+  "finished_at": "2026-12-08T16:36:35.923+00:00",
+  "duration_ms": 106.2,
   "git": {
-    "commit": "a3165b5",
-    "dirty": true,
-    "dirty_paths": [
-      "engine/match.py",
-      "engine/readings.py",
-      "engine/reset_month.py",
-      "engine/run.py"
-    ]
+    "commit": "ba489d8",
+    "dirty": false,
+    "dirty_paths": []
   },
   "inputs": {
     "May_Bank.csv": "8872841d466bcf241c202338c537a9d9dd1b73659ab4c59dbdb8074b0a94f94b",
@@ -32,8 +27,8 @@
     {
       "name": "load",
       "status": "ok",
-      "started_at": "2026-12-08T16:32:38.077+00:00",
-      "ms": 3.4,
+      "started_at": "2026-12-08T16:36:35.848+00:00",
+      "ms": 3.7,
       "counts": {
         "bank": 26,
         "card": 20,
@@ -47,7 +42,7 @@
     {
       "name": "match",
       "status": "ok",
-      "started_at": "2026-12-08T16:32:38.081+00:00",
+      "started_at": "2026-12-08T16:36:35.852+00:00",
       "ms": 1.0,
       "counts": {
         "settlements": 18,
@@ -60,13 +55,13 @@
     {
       "name": "read",
       "status": "ok",
-      "started_at": "2026-12-08T16:32:38.082+00:00",
-      "ms": 14928.4,
+      "started_at": "2026-12-08T16:36:35.853+00:00",
+      "ms": 60.2,
       "counts": {
         "needed": 38,
         "read": 38,
         "by_alias": 15,
-        "by_live": 23,
+        "by_cache": 23,
         "missing": 0,
         "invalid": 0
       },
@@ -75,8 +70,8 @@
     {
       "name": "resolve",
       "status": "ok",
-      "started_at": "2026-12-08T16:32:53.010+00:00",
-      "ms": 6.4,
+      "started_at": "2026-12-08T16:36:35.913+00:00",
+      "ms": 2.2,
       "counts": {
         "rules": 51,
         "settlement": 18,
@@ -88,8 +83,8 @@
     {
       "name": "compute",
       "status": "ok",
-      "started_at": "2026-12-08T16:32:53.016+00:00",
-      "ms": 6.3,
+      "started_at": "2026-12-08T16:36:35.915+00:00",
+      "ms": 2.6,
       "counts": {
         "entries": 71,
         "review": 8
@@ -99,8 +94,8 @@
     {
       "name": "month_end",
       "status": "ok",
-      "started_at": "2026-12-08T16:32:53.023+00:00",
-      "ms": 0.4,
+      "started_at": "2026-12-08T16:36:35.918+00:00",
+      "ms": 0.2,
       "counts": {
         "entries": 3
       },
@@ -109,8 +104,8 @@
     {
       "name": "pnl",
       "status": "ok",
-      "started_at": "2026-12-08T16:32:53.023+00:00",
-      "ms": 0.6,
+      "started_at": "2026-12-08T16:36:35.918+00:00",
+      "ms": 0.3,
       "counts": {
         "lines": 166
       },
@@ -124,15 +119,15 @@
     "duplicate": 1
   },
   "model": {
-    "calls": 23,
-    "input_tokens": 25591,
-    "output_tokens": 5782,
-    "cache_read_tokens": 48496,
-    "cache_write_tokens": 20512,
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
     "retries": 0,
     "fallbacks": 0,
-    "cost_usd": 0.33026,
-    "latency_ms": 80596.0
+    "cost_usd": 0,
+    "latency_ms": 0
   },
   "warnings": [],
   "errors": [],
