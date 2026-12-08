@@ -1,0 +1,23 @@
+{
+  "key": "94f7c75374bf42435ad51d466603c7f2ea2c967817eaa3a80b048f13a1ed3f5e",
+  "prompt_version": "read-2026-12-07.3",
+  "model": "claude-opus-5-5",
+  "request_id": "req_011ChoYXaQrhtrRhCrWF8vap",
+  "source_id": "B-409",
+  "reading": {
+    "tag": "shipping_boxes",
+    "confidence": "high",
+    "why": "The bill from Boxline Packaging is described as shipping boxes, which are cartons used to ship orders out.",
+    "evidence": [
+      {
+        "source": "row",
+        "quote": "Shipping boxes"
+      },
+      {
+        "source": "row",
+        "quote": "Boxline Packaging"
+      }
+    ]
+  },
+  "problems": null
+}

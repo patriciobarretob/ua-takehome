@@ -1,0 +1,23 @@
+{
+  "key": "6c013fedcb2f87881ea3cea997435e9251e96942b9ff357298e830706df8a404",
+  "prompt_version": "read-2026-12-07.3",
+  "model": "claude-opus-5-5",
+  "request_id": "req_011ChoYXbCUsUobPkkqXcWhB",
+  "source_id": "B-412",
+  "reading": {
+    "tag": "new_equipment",
+    "confidence": "high",
+    "why": "This is the delivery and setup charge billed on the same Millstone invoice as the new packing table with scale, so it goes with the new equipment.",
+    "evidence": [
+      {
+        "source": "row",
+        "quote": "Delivery and setup"
+      },
+      {
+        "source": "M-403",
+        "quote": "New packing table is in. Millstone billed the delivery and setup on the same invoice."
+      }
+    ]
+  },
+  "problems": null
+}

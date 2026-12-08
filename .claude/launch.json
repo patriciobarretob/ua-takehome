@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "portal-preview",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "/Users/patriciobarreto/Desktop/Personal/TAKE_HOME/ua-takehome/portal", "run", "dev:preview", "--", "-p", "3100"],
+      "port": 3100
+    },
+    {
+      "name": "portal-preview-static",
+      "runtimeExecutable": "/bin/sh",
+      "runtimeArgs": ["-c", "cd /Users/patriciobarreto/Desktop/Personal/TAKE_HOME/ua-takehome/portal/out && exec /Users/patriciobarreto/Desktop/Personal/TAKE_HOME/ua-takehome/.venv/bin/python -m http.server 3101 --bind 127.0.0.1"],
+      "port": 3101
+    }
+  ]
+}

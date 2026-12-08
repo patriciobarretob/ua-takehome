@@ -1,0 +1,32 @@
+{
+  "field_guide": {
+    "purpose": "Your own expected books for May, written by hand from the May inputs and the rules (rules.json, Firm Rules, Apr Corrections) before the live May run, and committed first so git history shows the order. It is an independent second reading, not ground truth: eval.py --month may diffs the engine's published May against it (and stage_eval.py's may_expected check fails on any disagreement), and every disagreement is reviewed by going back to the rule or correction. Until a section holds a record, nothing is graded. The engine and the model never read this file (engine/tests/test_eval_may.py checks no pipeline module mentions it).",
+    "amounts": "Numbers in dollars with at most 2 decimals (175.65), never strings. Accounts are Chart of Accounts numbers (6150).",
+    "sources": "source id (K-508, CC-516, B-512, W-1056, S-0501, and W-1050 for the April invoice that ships in May) -> one record: what that row books in May. Sources you leave out are listed as not covered, not as disagreements.",
+    "sources.entries": "The journal lines for that source: [{\"account\": 6150, \"debit\": 175.65}, {\"account\": 1000, \"credit\": 760.00}]. One side per line. Compared per account (debits and credits summed), so line order does not matter. Your lines must balance.",
+    "sources.entries[].decided_by": "Optional, per line: the id that decides this line when it differs from the record's (B-512's Shipping part).",
+    "sources.date": "Optional: the entry date you expect (YYYY-MM-DD), e.g. a ship date or a payout date.",
+    "sources.decided_by": "The id the Reason must open with: a rule (R-11), a correction (C-02) or a tag default (T-software_subscription); or \"Ask Client\" for an R-14 line. The engine's Decided By label (Rule, Correction, Computation, Tag) follows from the id and is not graded.",
+    "sources.reason": "Your reason in your words. Shown next to the engine's in a disagreement; not graded.",
+    "sources.question": "Ask Client only: the question you would ask the client. The engine's line must carry a question; the wording is shown side by side, not graded.",
+    "sources.confidence": "\"sure\" or \"unsure\". Unsure records are listed for review even when the engine agrees.",
+    "sources.why_unsure": "Required when confidence is unsure: what you are not sure about.",
+    "non_entries": "source id -> a row that books nothing in May: {\"state\": \"deferred\" | \"duplicate\" | \"booked_earlier\", \"month\": \"2026-06\" (deferred only, optional), \"reason\", \"confidence\", \"why_unsure\"}. Keys are source ids, not bill numbers (HB-2231 is bill B-515).",
+    "flags": "[{\"source_id\": \"CC-508\", \"kind\": \"message_conflict\", \"message\": \"M-502\", \"reason\", \"confidence\"}]: things the accountant must see in the portal's review section. kind defaults to message_conflict; message (optional) is the client message id. Graded against review.json.",
+    "month_end": "[{\"description\", \"entries\": [lines as above], \"decided_by\", \"reason\", \"confidence\", \"why_unsure\"}]: entries with no source row (Source Tab \"Month end\"): prepaid releases, the electric true-up or estimate, anything else. Their amounts are pooled per account, as eval.py does for April, because the engine's ADJ-n ids are only a counter; the set of decided_by ids is compared too.",
+    "totals.pnl": "Optional, any subset: {\"4000\": 17170.00, \"Total Income\": ..., \"Net Income\": ...}. Account numbers as strings, or the P&L total labels (Total Income, Total Cost of Goods Sold, Gross Profit, Total Expenses, Net Income), in the workbook's sign convention (income and costs positive, 4900 Discounts and Refunds negative).",
+    "totals.balances": "Optional, any subset, balances at 5/31: checking, credit_card, accounts_payable, accounts_receivable, payouts_in_transit, and if you like loan, gift_cards, prepaid_expenses, accrued_expenses.",
+    "example": {
+      "K-508": {"entries": [{"account": 6150, "debit": 175.65}, {"account": 2500, "debit": 584.35}, {"account": 1000, "credit": 760.00}],
+                "decided_by": "C-02", "reason": "9% of 23,420 divided by 12", "confidence": "sure"},
+      "K-518": {"entries": [{"account": 1000, "debit": 1840.00}, {"account": 1900, "credit": 1840.00}],
+                "decided_by": "Ask Client", "question": "What is the $1,840 online transfer on May 21?", "confidence": "sure"}
+    }
+  },
+  "month": "may",
+  "sources": {},
+  "non_entries": {},
+  "flags": [],
+  "month_end": [],
+  "totals": {"pnl": {}, "balances": {}}
+}

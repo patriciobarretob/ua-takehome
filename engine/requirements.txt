@@ -1,2 +1,13 @@
-# Only needed to export the workbook to CSV (engine/export_csv.py). eval.py uses the standard library only.
+# Engine dependencies. Install into the repo's virtualenv (Python 3.11+, the Anthropic SDK needs >= 3.10):
+#   uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python -r engine/requirements.txt
+# openpyxl: only engine/export_csv.py, to turn the workbook into data/csv/. eval.py stays stdlib only.
 openpyxl>=3.1
+# anthropic: the model client used by engine/read.py for reading messy lines and messages
+# (2.x: messages.parse structured output, server-side fallbacks).
+anthropic>=1.0
+# pydantic: the typed Reading schema the model must answer in (validated before anything is booked).
+pydantic>=2.7
+# python-dotenv: loads ANTHROPIC_API_KEY from the gitignored .env file.
+python-dotenv>=1.0
+# pytest: the unit tests in engine/tests/ (run after every phase).
+pytest>=8.0

@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "run_id": "apr-20261208T041042Z-b25b",
+  "month": "apr",
+  "read_mode": "cache",
+  "status": "passed",
+  "started_at": "2026-12-08T04:10:42.495+00:00",
+  "finished_at": "2026-12-08T04:10:42.553+00:00",
+  "duration_ms": 58.2,
+  "git": {
+    "commit": "78c35fa",
+    "dirty": true
+  },
+  "inputs": {
+    "Apr_Bank.csv": "0b58aeaa30a773d7c29370682fb05ce9be3335a5b0f4772eb8cf4734373a3249",
+    "Apr_Card.csv": "d446b24a5f33133fe957ab681b1b3520296421747f3a67d2b16e2d9523b08451",
+    "Apr_Store_Payouts.csv": "9f6ad9f787b5215eeea2f744fa4e36a858a044c881d942cb8b41741ddd92c465",
+    "Apr_Wholesale_Invoices.csv": "334fcb4c82084fead650d3f1e0c76fde95602155e789b231cf1941adc003a014",
+    "Apr_Bills.csv": "30a6fdc616c934bd4babf56703f38e8e7430e44d0a2144e80e1e02644bfcb1b8",
+    "Apr_Messages.csv": "1dcc904c7d69888e30d01bf40b37f3ada8c4fce5ccda9f61d0db7d254add5deb",
+    "Apr_Open_Items.csv": "8bf9b41b38d0d6bb57f2e2201059ec84ac73808c0e52c9b3c46d94cffdabec17"
+  },
+  "stages": [
+    {
+      "name": "load",
+      "status": "ok",
+      "started_at": "2026-12-08T04:10:42.527+00:00",
+      "ms": 1.8,
+      "counts": {
+        "bank": 26,
+        "card": 17,
+        "payouts": 6,
+        "invoices": 7,
+        "bills": 12,
+        "quarantined": 0
+      },
+      "error": null
+    },
+    {
+      "name": "match",
+      "status": "ok",
+      "started_at": "2026-12-08T04:10:42.528+00:00",
+      "ms": 0.9,
+      "counts": {
+        "settlements": 19,
+        "duplicates": 0,
+        "groups": 1,
+        "flags": 0
+      },
+      "error": null
+    },
+    {
+      "name": "read",
+      "status": "ok",
+      "started_at": "2026-12-08T04:10:42.529+00:00",
+      "ms": 14.0,
+      "counts": {
+        "needed": 32,
+        "read": 32,
+        "by_alias": 20,
+        "by_cache": 12,
+        "missing": 0,
+        "invalid": 0
+      },
+      "error": null
+    },
+    {
+      "name": "resolve",
+      "status": "ok",
+      "started_at": "2026-12-08T04:10:42.543+00:00",
+      "ms": 1.9,
+      "counts": {
+        "rules": 47,
+        "settlement": 19,
+        "deferred": 1
+      },
+      "error": null
+    },
+    {
+      "name": "compute",
+      "status": "ok",
+      "started_at": "2026-12-08T04:10:42.545+00:00",
+      "ms": 2.2,
+      "counts": {
+        "entries": 66,
+        "review": 1
+      },
+      "error": null
+    },
+    {
+      "name": "month_end",
+      "status": "ok",
+      "started_at": "2026-12-08T04:10:42.547+00:00",
+      "ms": 0.1,
+      "counts": {
+        "entries": 3
+      },
+      "error": null
+    },
+    {
+      "name": "pnl",
+      "status": "ok",
+      "started_at": "2026-12-08T04:10:42.548+00:00",
+      "ms": 0.3,
+      "counts": {
+        "lines": 155
+      },
+      "error": null
+    }
+  ],
+  "coverage": {
+    "booked": 66,
+    "booked_earlier": 1,
+    "deferred": 1
+  },
+  "model": {
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "retries": 0,
+    "fallbacks": 0,
+    "cost_usd": 0,
+    "latency_ms": 0
+  },
+  "warnings": [],
+  "errors": [],
+  "checks": {
+    "hard": {
+      "ok": true,
+      "problems": []
+    },
+    "load": {
+      "ok": true,
+      "problems": []
+    },
+    "sources": {
+      "ok": true,
+      "problems": []
+    },
+    "duplicates": {
+      "ok": true,
+      "problems": []
+    },
+    "pnl": {
+      "ok": true,
+      "problems": []
+    },
+    "ledger": {
+      "ok": true,
+      "problems": []
+    },
+    "readings": {
+      "ok": true,
+      "problems": []
+    },
+    "review": {
+      "ok": true,
+      "problems": []
+    },
+    "eval_rules": {
+      "ok": true,
+      "problems": []
+    },
+    "eval_entries": {
+      "ok": true,
+      "problems": []
+    },
+    "eval_balance": {
+      "ok": true,
+      "problems": []
+    },
+    "eval_pnl": {
+      "ok": true,
+      "problems": []
+    },
+    "eval_contract": {
+      "ok": true,
+      "problems": []
+    },
+    "eval_reasons": {
+      "ok": true,
+      "problems": []
+    },
+    "rollforward": {
+      "ok": true,
+      "problems": []
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "lines": {
+    "4000": 17170.0,
+    "4100": 10285.0,
+    "4900": -936.0,
+    "5000": 9860.0,
+    "5100": 1224.0,
+    "5200": 1169.7,
+    "6000": 1690.0,
+    "6050": 0.0,
+    "6100": 500.0,
+    "6150": 180.0,
+    "6200": 103.2,
+    "6250": 151.58,
+    "6300": 508.08,
+    "6350": 650.0,
+    "6400": 3200.0,
+    "6450": 2772.0,
+    "6500": 484.0,
+    "6550": 425.0
+  },
+  "totals": {
+    "Total Income": 26519.0,
+    "Total Cost of Goods Sold": 12253.7,
+    "Gross Profit": 14265.3,
+    "Total Expenses": 10663.86,
+    "Net Income": 3601.44
+  },
+  "rows": [
+    {
+      "label": "Income"
+    },
+    {
+      "label": "4000 Online Sales",
+      "account": 4000,
+      "amount": 17170.0
+    },
+    {
+      "label": "4100 Wholesale Sales",
+      "account": 4100,
+      "amount": 10285.0
+    },
+    {
+      "label": "4900 Discounts and Refunds",
+      "account": 4900,
+      "amount": -936.0
+    },
+    {
+      "label": "Total Income",
+      "amount": 26519.0
+    },
+    {
+      "label": "Cost of Goods Sold"
+    },
+    {
+      "label": "5000 Coffee Beans",
+      "account": 5000,
+      "amount": 9860.0
+    },
+    {
+      "label": "5100 Packaging",
+      "account": 5100,
+      "amount": 1224.0
+    },
+    {
+      "label": "5200 Shipping and Fulfillment",
+      "account": 5200,
+      "amount": 1169.7
+    },
+    {
+      "label": "Total Cost of Goods Sold",
+      "amount": 12253.7
+    },
+    {
+      "label": "Gross Profit",
+      "amount": 14265.3
+    },
+    {
+      "label": "Expenses"
+    },
+    {
+      "label": "6000 Advertising",
+      "account": 6000,
+      "amount": 1690.0
+    },
+    {
+      "label": "6050 Contract Labor",
+      "account": 6050,
+      "amount": 0.0
+    },
+    {
+      "label": "6100 Insurance",
+      "account": 6100,
+      "amount": 500.0
+    },
+    {
+      "label": "6150 Interest",
+      "account": 6150,
+      "amount": 180.0
+    },
+    {
+      "label": "6200 Meals and Travel",
+      "account": 6200,
+      "amount": 103.2
+    },
+    {
+      "label": "6250 Office Supplies",
+      "account": 6250,
+      "amount": 151.58
+    },
+    {
+      "label": "6300 Payment and Bank Fees",
+      "account": 6300,
+      "amount": 508.08
+    },
+    {
+      "label": "6350 Professional Fees",
+      "account": 6350,
+      "amount": 650.0
+    },
+    {
+      "label": "6400 Rent",
+      "account": 6400,
+      "amount": 3200.0
+    },
+    {
+      "label": "6450 Repairs and Maintenance",
+      "account": 6450,
+      "amount": 2772.0
+    },
+    {
+      "label": "6500 Software",
+      "account": 6500,
+      "amount": 484.0
+    },
+    {
+      "label": "6550 Utilities",
+      "account": 6550,
+      "amount": 425.0
+    },
+    {
+      "label": "Total Expenses",
+      "amount": 10663.86
+    },
+    {
+      "label": "Net Income",
+      "amount": 3601.44
+    }
+  ]
+}

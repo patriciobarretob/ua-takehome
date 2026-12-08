@@ -1,0 +1,19 @@
+{
+  "key": "845b23bec721203e21bfeabe6582062c73fb8840a59bd02cf40a73682d064d82",
+  "prompt_version": "read-2026-12-07.3",
+  "model": "claude-opus-5-5",
+  "request_id": "req_011ChoYXPZ18CUW9uDMVFqeH",
+  "source_id": "B-405",
+  "reading": {
+    "tag": "outbound_freight",
+    "confidence": "high",
+    "why": "The Northway Freight bill describes freight for wholesale orders shipped from the roastery to customers, which is outbound freight.",
+    "evidence": [
+      {
+        "source": "row",
+        "quote": "Wholesale orders (roastery to customers)"
+      }
+    ]
+  },
+  "problems": null
+}

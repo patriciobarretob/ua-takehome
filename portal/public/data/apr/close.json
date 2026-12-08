@@ -1,0 +1,631 @@
+{
+  "schema": 1,
+  "month": "apr",
+  "period": {
+    "start": "2026-04-01",
+    "end": "2026-04-30"
+  },
+  "inputs": {
+    "bank": 26,
+    "card": 17,
+    "payouts": 6,
+    "invoices": 7,
+    "bills": 12,
+    "messages": 4
+  },
+  "messages": [
+    {
+      "id": "M-401",
+      "date": "2026-04-15",
+      "from": "Nadia Reyes (owner)",
+      "text": "The Toyland charge today was a birthday gift for my nephew. Wrong card, sorry."
+    },
+    {
+      "id": "M-402",
+      "date": "2026-04-23",
+      "from": "Nadia Reyes (owner)",
+      "text": "I moved $900 of my own money into checking to cover the Harbor bill."
+    },
+    {
+      "id": "M-403",
+      "date": "2026-04-28",
+      "from": "Theo (warehouse)",
+      "text": "New packing table is in. Millstone billed the delivery and setup on the same invoice."
+    },
+    {
+      "id": "M-404",
+      "date": "2026-04-30",
+      "from": "Theo (warehouse)",
+      "text": "Birch order W-1050 is invoiced, but the truck comes Saturday, May 2."
+    }
+  ],
+  "opening": {
+    "as_of": "2026-03-31",
+    "card_ending": "5512",
+    "open_bills": {
+      "HB-2198": {
+        "ref": "HB-2198",
+        "who": "Harbor Bean Imports",
+        "description": "Green coffee received in March",
+        "amount": 4120.0
+      },
+      "BX-7710": {
+        "ref": "BX-7710",
+        "who": "Boxline Packaging",
+        "description": "Retail bags received in March",
+        "amount": 612.0
+      }
+    },
+    "open_invoices": {
+      "W-1041": {
+        "ref": "W-1041",
+        "who": "Juniper Cafe",
+        "description": "Shipped in March",
+        "amount": 1480.0
+      },
+      "W-1043": {
+        "ref": "W-1043",
+        "who": "Marlow Grocers",
+        "description": "Shipped in March",
+        "amount": 2260.0
+      }
+    },
+    "payouts_in_transit": {
+      "S-0330": {
+        "ref": "S-0330",
+        "who": "Online store",
+        "description": "Sales Mar 30 to 31",
+        "amount": 1012.36
+      }
+    },
+    "accrued_electric": {
+      "CP-0326": {
+        "ref": "CP-0326",
+        "who": "Cascade Power",
+        "description": "March estimate, bill not received",
+        "amount": 395.0
+      }
+    },
+    "prepaids": {},
+    "loan": 24000.0,
+    "gift_cards": 640.0,
+    "card": 2431.18,
+    "checking": 18240.55
+  },
+  "closing": {
+    "as_of": "2026-04-30",
+    "problems": [],
+    "open_bills": {
+      "AF-0426": 650.0,
+      "BX-7790": 486.0,
+      "HB-2211": 4130.0,
+      "ME-302": 2620.0
+    },
+    "open_invoices": {
+      "W-1045": 2310.0,
+      "W-1048": 2180.0,
+      "W-1049": 1440.0
+    },
+    "payouts_in_transit": {
+      "S-0427": 2267.83
+    },
+    "accrued_electric": {
+      "CP-0426": 410.0
+    },
+    "prepaids": {
+      "CC-403": 1100.0,
+      "K-403": 5500.0
+    },
+    "prepaid_months_left": {
+      "CC-403": 11,
+      "K-403": 11
+    },
+    "loan": 23420.0,
+    "gift_cards": 900.0,
+    "card": 4321.98,
+    "checking": 13189.82
+  },
+  "coverage": {
+    "booked": [
+      "B-401",
+      "B-402",
+      "B-403",
+      "B-404",
+      "B-405",
+      "B-406",
+      "B-407",
+      "B-408",
+      "B-409",
+      "B-410",
+      "B-411",
+      "B-412",
+      "CC-401",
+      "CC-402",
+      "CC-403",
+      "CC-404",
+      "CC-405",
+      "CC-406",
+      "CC-407",
+      "CC-408",
+      "CC-409",
+      "CC-410",
+      "CC-411",
+      "CC-412",
+      "CC-413",
+      "CC-414",
+      "CC-415",
+      "CC-416",
+      "CC-417",
+      "K-401",
+      "K-402",
+      "K-403",
+      "K-404",
+      "K-405",
+      "K-406",
+      "K-407",
+      "K-408",
+      "K-409",
+      "K-410",
+      "K-411",
+      "K-412",
+      "K-413",
+      "K-414",
+      "K-415",
+      "K-416",
+      "K-417",
+      "K-418",
+      "K-419",
+      "K-420",
+      "K-421",
+      "K-422",
+      "K-423",
+      "K-424",
+      "K-425",
+      "K-426",
+      "S-0401",
+      "S-0406",
+      "S-0413",
+      "S-0420",
+      "S-0427",
+      "W-1044",
+      "W-1045",
+      "W-1046",
+      "W-1047",
+      "W-1048",
+      "W-1049"
+    ],
+    "booked_earlier": [
+      "S-0330"
+    ],
+    "deferred": [
+      "W-1050"
+    ]
+  },
+  "readings": {
+    "K-401": {
+      "by": "alias",
+      "tag": "rent",
+      "confidence": "high",
+      "why": "vendor alias V-harborview: HARBORVIEW PROPERTIES is rent (Rent for the roastery space)",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "HARBORVIEW PROPERTIES"
+        }
+      ],
+      "alias": "V-harborview"
+    },
+    "K-403": {
+      "by": "alias",
+      "tag": "insurance",
+      "confidence": "high",
+      "why": "vendor alias V-pacific_mutual: PACIFIC MUTUAL is insurance (An insurance policy or premium)",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "PACIFIC MUTUAL"
+        }
+      ],
+      "alias": "V-pacific_mutual"
+    },
+    "K-417": {
+      "by": "model",
+      "tag": "owner_money",
+      "confidence": "high",
+      "why": "The owner, Nadia Reyes, says $900 of personal money was moved into checking on the same day, which matches this $900 incoming online transfer.",
+      "evidence": [
+        {
+          "source": "M-402",
+          "quote": "I moved $900 of my own money into checking to cover the Harbor bill."
+        },
+        {
+          "source": "row",
+          "quote": "ONLINE TRANSFER REF 70418"
+        }
+      ]
+    },
+    "K-426": {
+      "by": "alias",
+      "tag": "bank_fee",
+      "confidence": "high",
+      "why": "vendor alias V-account_fee: MONTHLY ACCOUNT FEE is bank_fee (Bank account, card processing or payment service fees)",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "MONTHLY ACCOUNT FEE"
+        }
+      ],
+      "alias": "V-account_fee"
+    },
+    "CC-401": {
+      "by": "alias",
+      "tag": "outbound_freight",
+      "confidence": "high",
+      "why": "vendor alias V-shiplane: SHIPLANE is outbound_freight (Postage, couriers or freight that ship orders out to customers)",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "SHIPLANE"
+        }
+      ],
+      "alias": "V-shiplane"
+    },
+    "CC-402": {
+      "by": "alias",
+      "tag": "software_subscription",
+      "confidence": "high",
+      "why": "vendor alias V-pixelcart: PIXELCART is software_subscription (Software, apps, hosting, domains or online services billed as a plan)",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "PIXELCART"
+        }
+      ],
+      "alias": "V-pixelcart"
+    },
+    "CC-403": {
+      "by": "alias",
+      "tag": "software_subscription",
+      "confidence": "high",
+      "why": "vendor alias V-rooted_email: ROOTED EMAIL is software_subscription (Software, apps, hosting, domains or online services billed as a plan)",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "ROOTED EMAIL"
+        }
+      ],
+      "alias": "V-rooted_email"
+    },
+    "CC-404": {
+      "by": "alias",
+      "tag": "office_supplies",
+      "confidence": "high",
+      "why": "vendor alias V-meadow_market: MEADOW MARKET is office_supplies (Office and break-room supplies and small items for running the business)",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "MEADOW MARKET"
+        }
+      ],
+      "alias": "V-meadow_market"
+    },
+    "CC-405": {
+      "by": "alias",
+      "tag": "advertising",
+      "confidence": "high",
+      "why": "vendor alias V-socialreach: SOCIALREACH is advertising (Paid ads and marketing campaigns)",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "SOCIALREACH"
+        }
+      ],
+      "alias": "V-socialreach"
+    },
+    "CC-406": {
+      "by": "alias",
+      "tag": "outbound_freight",
+      "confidence": "high",
+      "why": "vendor alias V-shiplane: SHIPLANE is outbound_freight (Postage, couriers or freight that ship orders out to customers)",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "SHIPLANE"
+        }
+      ],
+      "alias": "V-shiplane"
+    },
+    "CC-407": {
+      "by": "alias",
+      "tag": "office_supplies",
+      "confidence": "high",
+      "why": "vendor alias V-pine_paper: PINE & PAPER is office_supplies (Office and break-room supplies and small items for running the business)",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "PINE & PAPER"
+        }
+      ],
+      "alias": "V-pine_paper"
+    },
+    "CC-408": {
+      "by": "model",
+      "tag": "personal_spend",
+      "confidence": "high",
+      "why": "The owner, Nadia Reyes, says the Toyland charge was a birthday gift for a nephew put on the wrong card, so it is a personal purchase paid with business money.",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "TOYLAND ONLINE"
+        },
+        {
+          "source": "M-401",
+          "quote": "The Toyland charge today was a birthday gift for my nephew. Wrong card, sorry."
+        }
+      ]
+    },
+    "CC-409": {
+      "by": "alias",
+      "tag": "meals_travel",
+      "confidence": "high",
+      "why": "vendor alias V-lakeside_diner: LAKESIDE DINER is meals_travel (Business meals, flights, lodging, fuel and other business travel)",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "LAKESIDE DINER"
+        }
+      ],
+      "alias": "V-lakeside_diner"
+    },
+    "CC-410": {
+      "by": "alias",
+      "tag": "outbound_freight",
+      "confidence": "high",
+      "why": "vendor alias V-shiplane: SHIPLANE is outbound_freight (Postage, couriers or freight that ship orders out to customers)",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "SHIPLANE"
+        }
+      ],
+      "alias": "V-shiplane"
+    },
+    "CC-411": {
+      "by": "alias",
+      "tag": "maintenance_supplies",
+      "confidence": "high",
+      "why": "vendor alias V-cleancup: CLEANCUP is maintenance_supplies (Routine upkeep supplies such as water filters and cleaning products (not a repair))",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "CLEANCUP"
+        }
+      ],
+      "alias": "V-cleancup"
+    },
+    "CC-412": {
+      "by": "alias",
+      "tag": "advertising",
+      "confidence": "high",
+      "why": "vendor alias V-socialreach: SOCIALREACH is advertising (Paid ads and marketing campaigns)",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "SOCIALREACH"
+        }
+      ],
+      "alias": "V-socialreach"
+    },
+    "CC-413": {
+      "by": "alias",
+      "tag": "outbound_freight",
+      "confidence": "high",
+      "why": "vendor alias V-shiplane: SHIPLANE is outbound_freight (Postage, couriers or freight that ship orders out to customers)",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "SHIPLANE"
+        }
+      ],
+      "alias": "V-shiplane"
+    },
+    "CC-414": {
+      "by": "alias",
+      "tag": "software_subscription",
+      "confidence": "high",
+      "why": "vendor alias V-domain_harbor: DOMAIN HARBOR is software_subscription (Software, apps, hosting, domains or online services billed as a plan)",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "DOMAIN HARBOR"
+        }
+      ],
+      "alias": "V-domain_harbor"
+    },
+    "CC-415": {
+      "by": "alias",
+      "tag": "software_subscription",
+      "confidence": "high",
+      "why": "vendor alias V-shelfsense: SHELFSENSE is software_subscription (Software, apps, hosting, domains or online services billed as a plan)",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "SHELFSENSE"
+        }
+      ],
+      "alias": "V-shelfsense"
+    },
+    "CC-416": {
+      "by": "alias",
+      "tag": "meals_travel",
+      "confidence": "high",
+      "why": "vendor alias V-fuelstop: FUELSTOP is meals_travel (Business meals, flights, lodging, fuel and other business travel)",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "FUELSTOP"
+        }
+      ],
+      "alias": "V-fuelstop"
+    },
+    "CC-417": {
+      "by": "alias",
+      "tag": "software_subscription",
+      "confidence": "high",
+      "why": "vendor alias V-pingmail: PINGMAIL is software_subscription (Software, apps, hosting, domains or online services billed as a plan)",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "PINGMAIL"
+        }
+      ],
+      "alias": "V-pingmail"
+    },
+    "B-401": {
+      "by": "model",
+      "tag": "coffee_purchase",
+      "confidence": "high",
+      "why": "The bill from Harbor Bean Imports is for 18 bags of green coffee, which is coffee bought to roast and sell.",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "Green coffee, 18 bags"
+        }
+      ]
+    },
+    "B-403": {
+      "by": "model",
+      "tag": "retail_packaging",
+      "confidence": "high",
+      "why": "The bill from Boxline Packaging is for retail bags and labels, which is packaging the coffee is sold in.",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "Retail bags and labels"
+        }
+      ]
+    },
+    "B-404": {
+      "by": "model",
+      "tag": "inbound_coffee_freight",
+      "confidence": "high",
+      "why": "The Northway Freight bill is for moving green coffee pallets from the port to the roastery, which is inbound coffee freight.",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "Green coffee pallets (port to roastery)"
+        }
+      ]
+    },
+    "B-405": {
+      "by": "model",
+      "tag": "outbound_freight",
+      "confidence": "high",
+      "why": "The Northway Freight bill describes freight for wholesale orders shipped from the roastery to customers, which is outbound freight.",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "Wholesale orders (roastery to customers)"
+        }
+      ]
+    },
+    "B-406": {
+      "by": "model",
+      "tag": "repair_existing_equipment",
+      "confidence": "high",
+      "why": "The bill from Brightline Roaster Service is for replacing worn drum bearings on the roaster the business already owns, which is a repair.",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "Replace worn drum bearings on existing roaster"
+        }
+      ]
+    },
+    "B-407": {
+      "by": "model",
+      "tag": "coffee_purchase",
+      "confidence": "high",
+      "why": "The bill from Harbor Bean Imports is for 14 bags of green coffee bought to roast and sell.",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "Green coffee (14 bags)"
+        }
+      ]
+    },
+    "B-408": {
+      "by": "model",
+      "tag": "coffee_samples",
+      "confidence": "high",
+      "why": "The bill from Harbor Bean Imports is for sample coffee for the Portland trade show booth, not green coffee to roast for sale.",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "Sample coffee for Portland trade show booth"
+        }
+      ]
+    },
+    "B-409": {
+      "by": "model",
+      "tag": "shipping_boxes",
+      "confidence": "high",
+      "why": "The bill from Boxline Packaging is described as shipping boxes, which are cartons used to ship orders out.",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "Shipping boxes"
+        },
+        {
+          "source": "row",
+          "quote": "Boxline Packaging"
+        }
+      ]
+    },
+    "B-410": {
+      "by": "alias",
+      "tag": "professional_services",
+      "confidence": "high",
+      "why": "vendor alias V-alder_finch: ALDER & FINCH is professional_services (Accounting, legal or other professional services)",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "Alder & Finch"
+        }
+      ],
+      "alias": "V-alder_finch"
+    },
+    "B-411": {
+      "by": "model",
+      "tag": "new_equipment",
+      "confidence": "high",
+      "why": "The bill from Millstone Equipment is for a new packing table with scale, which the warehouse confirmed arrived in April, so it is a new fixture for the roastery.",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "Packing table with scale"
+        },
+        {
+          "source": "M-403",
+          "quote": "New packing table is in."
+        }
+      ]
+    },
+    "B-412": {
+      "by": "model",
+      "tag": "new_equipment",
+      "confidence": "high",
+      "why": "This is the delivery and setup charge billed on the same Millstone invoice as the new packing table with scale, so it goes with the new equipment.",
+      "evidence": [
+        {
+          "source": "row",
+          "quote": "Delivery and setup"
+        },
+        {
+          "source": "M-403",
+          "quote": "New packing table is in. Millstone billed the delivery and setup on the same invoice."
+        }
+      ]
+    }
+  },
+  "quarantined": []
+}

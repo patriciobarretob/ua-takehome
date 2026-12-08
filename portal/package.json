@@ -1,0 +1,35 @@
+{
+  "//": [
+    "Tidewell close portal: a static Next.js site the accountant uses to review a month and sign off.",
+    "It reads only the JSON the engine publishes (public/data/{month}/) and keeps review decisions in the browser.",
+    "Scripts: dev = local server on the published data; dev:preview = the same on public/preview/ (engine/preview.py,",
+    "fixture readings, never deployed); build = static export to out/ (Vercel root directory: portal); test = vitest.",
+    "template = copy data/workbook.xlsx (read-only, never edited) to public/template.xlsx, the workbook Sign off fills;",
+    "books:baseline = the engine's unsigned books as that workbook, to deliverables/ (scripts/books.mjs, Node 23.6+;",
+    "pass -- --root preview for the preview, written to deliverables/preview/)."
+  ],
+  "name": "tidewell-close-portal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "dev:preview": "NEXT_PUBLIC_DATA_ROOT=preview next dev",
+    "build": "next build",
+    "test": "vitest run",
+    "template": "cp -f ../data/workbook.xlsx public/template.xlsx",
+    "books:baseline": "node scripts/books.mjs"
+  },
+  "dependencies": {
+    "exceljs": "4.4.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

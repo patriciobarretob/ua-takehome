@@ -1,0 +1,40 @@
+{
+  "field_guide": {
+    "purpose": "Hand-written readings for May: my reading of each row the model reads, for the accountant to review. Stands in for the model in tests and the default stage eval, and is the reference the model's readings are scored against (stage_eval.py --read cache|live). It is not ground truth. Reading fields are documented in engine/readings.py.",
+    "rows": "source_id -> reading. Only rows that reach the model: needs_reading() selects them and no vendor alias decides them (a message naming the row or its vendor, or a match flag, sends an aliased vendor to the model too: K-501, CC-506).",
+    "open_items": "Open Items reference -> reading, for an opening prepaid no alias names. Both prepaids open at 2026-04-30 (Pacific Mutual, Rooted Email) have an alias, so none are here.",
+    "no_answers": "A reading says what a row is (a tag from the vocabulary) and quotes the words that say so. It never names an account, a rule id or Decided By: resolve.py decides those from the tag.",
+    "precedent": "The April row (from the history shown to the reader) a reading follows. Reported, not graded.",
+    "evidence": "Every quote is checked by code against the row or the message it names (readings.reading_problems)."
+  },
+  "month": "may",
+  "rows": {
+    "K-501": {"tag": "rent", "confidence": "high", "evidence": [{"source": "row", "quote": "HARBORVIEW PROPERTIES MAY RENT"}], "precedent": "K-401", "why": "Harborview Properties is the landlord; the line says MAY RENT"},
+    "K-518": {"tag": "unknown", "confidence": "low", "evidence": [{"source": "row", "quote": "ONLINE TRANSFER REF 88213"}], "question": "$1,840.00 came into checking on May 21 as ONLINE TRANSFER REF 88213. Who sent it and what is it for: money you put in, a customer payment, a loan, or a refund?", "why": "An online transfer in with only a reference number; no message explains it"},
+    "K-523": {"tag": "customer_deposit", "confidence": "high", "evidence": [{"source": "row", "quote": "BIRCH HOTEL DEPOSIT JUNE EVENT ORDER"}], "why": "Birch Hotel paid a deposit for a June event order that has not shipped"},
+    "K-525": {"tag": "rent", "confidence": "high", "evidence": [{"source": "row", "quote": "HARBORVIEW PROPERTIES JUN RENT"}, {"source": "M-506", "quote": "Harborview wanted June early, so rent went out today. New rent is $3,350."}], "precedent": "K-401", "why": "June rent paid early at the new rate (M-506)"},
+
+    "CC-506": {"tag": "software_subscription", "confidence": "high", "evidence": [{"source": "row", "quote": "PINGMAIL SMS"}, {"source": "M-501", "quote": "Pingmail charged us twice on the 11th"}], "precedent": "CC-417", "why": "The first of two identical Pingmail charges on May 11: the SMS software plan"},
+    "CC-507": {"tag": "duplicate_charge_recoverable", "confidence": "high", "evidence": [{"source": "M-501", "quote": "Pingmail charged us twice on the 11th. They said the second $89 comes back in June."}], "why": "M-501: the second $89 Pingmail charge is a double charge the vendor will refund in June"},
+    "CC-508": {"tag": "personal_spend", "confidence": "high", "evidence": [{"source": "M-502", "quote": "It is for my daughter, she starts college in the fall."}, {"source": "row", "quote": "CIRCUITBAY LAPTOP"}], "client_says": {"message": "M-502", "quote": "Please book the CircuitBay laptop to office supplies.", "tag": "office_supplies"}, "why": "M-502: the laptop is for the owner's daughter, who starts college in the fall"},
+    "CC-509": {"tag": "meals_travel", "confidence": "high", "evidence": [{"source": "M-503", "quote": "Skyline is my flight today to the Denver roaster conference."}], "why": "M-503: the owner's flight to the Denver roaster conference"},
+    "CC-514": {"tag": "giveaway", "confidence": "high", "evidence": [{"source": "M-504", "quote": "Toyland today was prizes for the customer raffle on Saturday."}], "why": "M-504: prizes for Saturday's customer raffle (unlike April's Toyland charge, a personal gift)"},
+    "CC-516": {"tag": "unknown", "confidence": "low", "evidence": [{"source": "row", "quote": "SQ *MARKET ST 4471"}], "question": "$212.40 was charged on the company card on May 25 at SQ *MARKET ST 4471. What was bought, and was it for the business?", "why": "A card-reader payment to an unnamed merchant; no message explains it"},
+    "CC-520": {"tag": "software_subscription", "confidence": "high", "evidence": [{"source": "row", "quote": "WEBNEST HOSTING ANNUAL 05/30/26-05/29/27"}], "why": "Webnest website hosting, billed as an annual plan"},
+
+    "B-501": {"tag": "coffee_purchase", "confidence": "high", "evidence": [{"source": "row", "quote": "Green coffee (20 bags)"}], "precedent": "B-401", "why": "Green coffee bought to roast"},
+    "B-503": {"tag": "retail_packaging", "confidence": "high", "evidence": [{"source": "row", "quote": "Retail bags and labels (PO 611)"}], "precedent": "B-403", "why": "Retail bags and labels for PO 611"},
+    "B-504": {"tag": "retail_packaging", "confidence": "high", "evidence": [{"source": "row", "quote": "Retail bags and labels (PO 612)"}], "precedent": "B-403", "why": "Retail bags and labels for PO 612, a separate order from B-503"},
+    "B-506": {"tag": "inbound_coffee_freight", "confidence": "high", "evidence": [{"source": "row", "quote": "3 pallets green coffee (port to roastery)"}], "why": "Palletwise carried green coffee from the port to the roastery"},
+    "B-507": {"tag": "outbound_freight", "confidence": "high", "evidence": [{"source": "row", "quote": "Wholesale orders (roastery to customers)"}], "precedent": "B-405", "why": "Freight taking wholesale orders from the roastery to customers"},
+    "B-508": {"tag": "new_equipment", "confidence": "high", "evidence": [{"source": "row", "quote": "Bean grinder"}], "precedent": "B-411", "why": "A new bean grinder"},
+    "B-509": {"tag": "repair_existing_equipment", "confidence": "high", "evidence": [{"source": "row", "quote": "Replace failed burner on existing roaster"}], "precedent": "B-406", "why": "Replaces a failed burner on the roaster the business already owns"},
+    "B-510": {"tag": "coffee_samples", "confidence": "high", "evidence": [{"source": "row", "quote": "Sample coffee for new wholesale blend testing"}], "precedent": "B-408", "why": "Sample coffee for testing a new wholesale blend"},
+    "B-511": {"tag": "shipping_boxes", "confidence": "high", "evidence": [{"source": "row", "quote": "Shipping boxes"}], "precedent": "B-409", "why": "Cardboard boxes used to ship orders out"},
+    "B-512": {"tag": "inbound_coffee_freight", "confidence": "high", "evidence": [{"source": "row", "quote": "Mixed load: 2 pallets green coffee in ($260), 1 pallet wholesale orders out ($130)"}], "split": [{"tag": "inbound_coffee_freight", "amount": 260, "quote": "2 pallets green coffee in ($260)"}, {"tag": "outbound_freight", "amount": 130, "quote": "1 pallet wholesale orders out ($130)"}], "why": "Mixed load: green coffee in ($260) and wholesale orders out ($130)"},
+    "B-513": {"tag": "new_equipment", "confidence": "high", "evidence": [{"source": "row", "quote": "Delivery and installation"}], "precedent": "B-412", "why": "Delivery and installation of the new grinder, billed under the same number ME-319"},
+
+    "W-1056": {"tag": "wholesale_sale", "confidence": "high", "shipped_qty": 40, "evidence": [{"source": "M-505", "quote": "only 40 of the 60 bags went out today. The last 20 ship June 3."}], "why": "M-505: only 40 of the 60 bags went out on May 27; the last 20 ship June 3"}
+  },
+  "open_items": {}
+}

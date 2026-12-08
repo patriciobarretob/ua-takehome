@@ -1,0 +1,23 @@
+{
+  "key": "0f9f1de942233a037a177b47021ef8f6e2f4a139a4506288106acba6e19a3613",
+  "prompt_version": "read-2026-12-07.3",
+  "model": "claude-opus-5-5",
+  "request_id": "req_011ChoYXbWb51VTnqPbGZVzT",
+  "source_id": "CC-408",
+  "reading": {
+    "tag": "personal_spend",
+    "confidence": "high",
+    "why": "The owner, Nadia Reyes, says the Toyland charge was a birthday gift for a nephew put on the wrong card, so it is a personal purchase paid with business money.",
+    "evidence": [
+      {
+        "source": "row",
+        "quote": "TOYLAND ONLINE"
+      },
+      {
+        "source": "M-401",
+        "quote": "The Toyland charge today was a birthday gift for my nephew. Wrong card, sorry."
+      }
+    ]
+  },
+  "problems": null
+}

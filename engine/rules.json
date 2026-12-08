@@ -5,7 +5,7 @@
     "source": "data/workbook.xlsx, tabs 'Firm Rules' and 'Apr Corrections'",
     "notes": [
       "trigger, treatment, reason, issued, effective_from are verbatim from the workbook (rules: 'Set January 2026' read as 2026-01-01).",
-      "match and action are the engine-facing reading of each row. They are an interpretation, not workbook text. match.tag is a closed vocabulary the model assigns to a source line; rules decide what each tag costs.",
+      "match and action are the engine-facing reading of each row. They are an interpretation, not workbook text. match.tag is a closed vocabulary: a reading (the model, or a vendor alias in code) says what a source line is; rules and corrections decide what each tag costs, and tag_defaults cover the tags no rule names.",
       "A correction applies to a line only if the line's decisive date (ship date, sales period end, service period, received date, else transaction date) is on or after effective_from.",
       "overrides lists the ids this item supersedes where both match the same line (R-02: newest correction wins; corrections beat rules). Ties on issued date break by higher id."
     ]
@@ -13,7 +13,7 @@
   "field_guide": {
     "id": "R-nn = firm rule (tab 'Firm Rules'), C-nn = correction (tab 'Apr Corrections').",
     "kind": "'rule' or 'correction'. Corrections beat rules.",
-    "precedence": "Who decides a line, first match wins: correction (newest issued first), rule, model, ask_client. The first two values equal 'kind'.",
+    "precedence": "Who decides a line, first match wins: correction (newest issued first), rule, tag_default, ask_client. The first two values equal 'kind'. The model never picks an account: it only says what a line is (a tag). ask_client is reached through R-14 (tag unknown) or a reading below high confidence; any other tag that nothing above covers is a gap in this file, not a question for the client: the row is not booked and the publish gate blocks (engine/integrity.py, booked).",
     "issued": "Corrections only: the date the accountant made the correction. Decides 'newest wins' (R-02).",
     "trigger": "Workbook text: when the item applies (rules: 'Trigger Condition'; corrections: 'When to Apply').",
     "treatment": "Workbook text: what to do (rules: 'Treatment'; corrections: 'New Correction').",
@@ -21,11 +21,52 @@
     "scope": "kind 'every' = applies to all lines matching trigger; 'this_transaction' = only the listed source_ids. For 'every' corrections source_ids are the April examples, not a limit.",
     "effective_from": "Lines dated before this are not touched. Watch C-13 (2026-06-01): it does not apply to May.",
     "overrides": "Ids this item supersedes when both match the same line.",
-    "match": "Engine-facing: which lines trigger this item (tag from the model, vendor, counterparty, or exact source_id).",
-    "action": "Engine-facing: handler = the code function that does the work; other keys are its parameters (account numbers, thresholds, rates), kept here so numbers are data, not code."
+    "match": "Engine-facing: which lines trigger this item. tag: from a reading (model or vendor alias) or set by code; vendor: code (a bill's Vendor column, or a vendor named in a match block found in the description); annual: code (see match.annual); counterparty: code (match.py); source_id: exact row.",
+    "action": "Engine-facing: handler = the code function that does the work; other keys are its parameters (account numbers, thresholds, rates), kept here so numbers are data, not code.",
+    "decided_by_values": "The only Decided By labels the engine may write (CLAUDE.md). eval.py and engine/checks.py reject anything else. 'Tag' = a tag default (T-<tag>) decided the account.",
+    "human_decided_by": "The Decided By label the portal writes when the accountant changes a line at sign-off. Kept out of decided_by_values on purpose, so an engine line labelled 'Accountant' fails the checks.",
+    "tags": "Closed vocabulary of what a row is: {tag: {means, chosen_by}}. means is the one-line definition the model reads. chosen_by: 'reading' (the model or a vendor alias may assign it), 'invoice' (code tags every invoice; a reading of an invoice keeps it and only says what shipped), 'code' (structured rows and exact patterns only, never offered to the model). Every match.tag and every tag_defaults/vendor_aliases tag must be one of these. There is no catch-all: what fits none is 'unknown' (R-14).",
+    "tag_defaults": "Engine-facing standing practice, the bottom layer of precedence: the account for a tag no rule or correction covers. id T-<tag> is cited in Reason and Decided By is 'Tag'. Authored from the Chart of Accounts names, then compared with the April entries (april: the approved lines each default reproduces; a disagreement would be a finding). Also the expense an annual plan of that tag is spread into (R-09).",
+    "vendor_aliases": "Engine-facing: recurring vendors whose lines always mean the same tag, matched in code (case-insensitive whole words in a bank or card description, a bill's Vendor column, or an Open Items 'Who'), so the model is called only for vendors not listed. Authored from April. A row a client message names, or one match flagged, is still read by the model (the message may change what it is: CC-507). Vendors whose lines differ (Toyland, Harbor Bean, Boxline, Northway, Millstone) are deliberately absent.",
+    "match.annual": "Engine-facing: true when the row covers a 12-month service period, read by code from a fixed-format date range in the description ('ANNUAL 04/06/26-04/05/27'), or an Open Items prepaid (by definition spread). R-09 and C-01 match on it.",
+    "match.ships_after_invoice_month": "Engine-facing: true when an invoice ships in a later month than it was invoiced (W-1050: invoiced Apr 30, shipped May 2). C-12 restates R-03 for exactly these orders, so it decides only them."
   },
-  "precedence": ["correction", "rule", "model", "ask_client"],
-  "decided_by_values": ["Rule", "Correction", "Computation", "Model", "Ask Client"],
+  "tags": {
+    "coffee_purchase":              {"means": "Green (unroasted) coffee bought to roast and sell", "chosen_by": "reading"},
+    "retail_packaging":             {"means": "Retail bags, labels and other packaging the coffee is sold in", "chosen_by": "reading"},
+    "shipping_boxes":               {"means": "Cardboard boxes and cartons used to ship orders out", "chosen_by": "reading"},
+    "coffee_samples":               {"means": "Coffee bought as samples (trade shows, blend testing), not to roast for sale", "chosen_by": "reading"},
+    "new_equipment":                {"means": "A new machine or fixture for the roastery, or the delivery, installation or setup billed with it", "chosen_by": "reading"},
+    "repair_existing_equipment":    {"means": "Labor or parts to fix equipment the business already owns", "chosen_by": "reading"},
+    "inbound_coffee_freight":       {"means": "Freight that brings green coffee in (port or supplier to the roastery)", "chosen_by": "reading"},
+    "outbound_freight":             {"means": "Postage, couriers or freight that ship orders out to customers", "chosen_by": "reading"},
+    "rent":                         {"means": "Rent for the roastery space", "chosen_by": "reading"},
+    "owner_money":                  {"means": "Money the owner moved into or out of the business (not a customer, vendor or lender)", "chosen_by": "reading"},
+    "personal_spend":               {"means": "A purchase for the owner's or family's personal use, paid with business money", "chosen_by": "reading"},
+    "giveaway":                     {"means": "Prizes, gifts or freebies given to customers to promote the business", "chosen_by": "reading"},
+    "duplicate_charge_recoverable": {"means": "A second, identical charge the vendor has said it will refund", "chosen_by": "reading"},
+    "customer_deposit":             {"means": "Money a wholesale customer paid before their order shipped", "chosen_by": "reading"},
+    "software_subscription":        {"means": "Software, apps, hosting, domains or online services billed as a plan", "chosen_by": "reading"},
+    "advertising":                  {"means": "Paid ads and marketing campaigns", "chosen_by": "reading"},
+    "office_supplies":              {"means": "Office and break-room supplies and small items for running the business", "chosen_by": "reading"},
+    "meals_travel":                 {"means": "Business meals, flights, lodging, fuel and other business travel", "chosen_by": "reading"},
+    "maintenance_supplies":         {"means": "Routine upkeep supplies such as water filters and cleaning products (not a repair)", "chosen_by": "reading"},
+    "bank_fee":                     {"means": "Bank account, card processing or payment service fees", "chosen_by": "reading"},
+    "professional_services":        {"means": "Accounting, legal or other professional services", "chosen_by": "reading"},
+    "insurance":                    {"means": "An insurance policy or premium", "chosen_by": "reading"},
+    "contract_labor":               {"means": "Payments to contractors or temporary workers for labor", "chosen_by": "reading"},
+    "utilities":                    {"means": "Electricity, water, gas, internet or phone service", "chosen_by": "reading"},
+    "unknown":                      {"means": "Not enough evidence to say what it is: the client is asked (R-14)", "chosen_by": "reading"},
+    "wholesale_sale":               {"means": "A wholesale invoice (code tags every invoice; a reading of one only says what shipped)", "chosen_by": "invoice"},
+    "store_payout":                 {"means": "An online store payout (set by code from the payouts tab)", "chosen_by": "code"},
+    "gift_card_sale":               {"means": "Gift cards sold or used on a payout (set by code from the payouts tab)", "chosen_by": "code"},
+    "electric_bill":                {"means": "The electric bill (set by code when it trues up an accrual)", "chosen_by": "code"},
+    "card_payment":                 {"means": "Payment of the company card (set by code)", "chosen_by": "code"},
+    "loan_payment":                 {"means": "Equipment loan payment (set by code)", "chosen_by": "code"}
+  },
+  "precedence": ["correction", "rule", "tag_default", "ask_client"],
+  "decided_by_values": ["Rule", "Correction", "Computation", "Tag", "Ask Client"],
+  "human_decided_by": "Accountant",
   "accounts": {
     "checking": 1000, "store_payouts_in_transit": 1050, "accounts_receivable": 1100,
     "vendor_refunds_receivable": 1150, "prepaid_expenses": 1200, "equipment": 1500, "ask_client": 1900,
@@ -37,6 +78,37 @@
     "office_supplies": 6250, "bank_fees": 6300, "professional_fees": 6350, "rent": 6400,
     "repairs_maintenance": 6450, "software": 6500, "utilities": 6550
   },
+  "tag_defaults": [
+    {"id": "T-outbound_freight", "tag": "outbound_freight", "account": 5200, "account_name": "Shipping and Fulfillment", "april": ["CC-401", "CC-406", "CC-410", "CC-413"]},
+    {"id": "T-software_subscription", "tag": "software_subscription", "account": 6500, "account_name": "Software", "april": ["CC-402", "CC-415", "CC-417", "CC-414 (R-09, under $1,000)", "CC-403 (R-09 release)"]},
+    {"id": "T-advertising", "tag": "advertising", "account": 6000, "account_name": "Advertising", "april": ["CC-405", "CC-412"]},
+    {"id": "T-office_supplies", "tag": "office_supplies", "account": 6250, "account_name": "Office Supplies", "april": ["CC-404", "CC-407"]},
+    {"id": "T-meals_travel", "tag": "meals_travel", "account": 6200, "account_name": "Meals and Travel", "april": ["CC-409", "CC-416"]},
+    {"id": "T-maintenance_supplies", "tag": "maintenance_supplies", "account": 6450, "account_name": "Repairs and Maintenance", "april": ["CC-411"]},
+    {"id": "T-bank_fee", "tag": "bank_fee", "account": 6300, "account_name": "Payment and Bank Fees", "april": ["K-426"]},
+    {"id": "T-professional_services", "tag": "professional_services", "account": 6350, "account_name": "Professional Fees", "april": ["B-410"]},
+    {"id": "T-insurance", "tag": "insurance", "account": 6100, "account_name": "Insurance", "april": ["K-403 (C-01 release)"]},
+    {"id": "T-contract_labor", "tag": "contract_labor", "account": 6050, "account_name": "Contract Labor", "april": []},
+    {"id": "T-utilities", "tag": "utilities", "account": 6550, "account_name": "Utilities", "april": []}
+  ],
+  "vendor_aliases": [
+    {"id": "V-harborview", "text": "HARBORVIEW PROPERTIES", "tag": "rent", "april": ["K-401"]},
+    {"id": "V-pacific_mutual", "text": "PACIFIC MUTUAL", "tag": "insurance", "april": ["K-403", "Open Items K-403"]},
+    {"id": "V-account_fee", "text": "MONTHLY ACCOUNT FEE", "tag": "bank_fee", "april": ["K-426"]},
+    {"id": "V-shiplane", "text": "SHIPLANE", "tag": "outbound_freight", "april": ["CC-401", "CC-406", "CC-410", "CC-413"]},
+    {"id": "V-pixelcart", "text": "PIXELCART", "tag": "software_subscription", "april": ["CC-402"]},
+    {"id": "V-rooted_email", "text": "ROOTED EMAIL", "tag": "software_subscription", "april": ["CC-403", "Open Items CC-403"]},
+    {"id": "V-meadow_market", "text": "MEADOW MARKET", "tag": "office_supplies", "april": ["CC-404"]},
+    {"id": "V-socialreach", "text": "SOCIALREACH", "tag": "advertising", "april": ["CC-405", "CC-412"]},
+    {"id": "V-pine_paper", "text": "PINE & PAPER", "tag": "office_supplies", "april": ["CC-407"]},
+    {"id": "V-lakeside_diner", "text": "LAKESIDE DINER", "tag": "meals_travel", "april": ["CC-409"]},
+    {"id": "V-cleancup", "text": "CLEANCUP", "tag": "maintenance_supplies", "april": ["CC-411"]},
+    {"id": "V-domain_harbor", "text": "DOMAIN HARBOR", "tag": "software_subscription", "april": ["CC-414"]},
+    {"id": "V-shelfsense", "text": "SHELFSENSE", "tag": "software_subscription", "april": ["CC-415"]},
+    {"id": "V-fuelstop", "text": "FUELSTOP", "tag": "meals_travel", "april": ["CC-416"]},
+    {"id": "V-pingmail", "text": "PINGMAIL", "tag": "software_subscription", "april": ["CC-417"]},
+    {"id": "V-alder_finch", "text": "ALDER & FINCH", "tag": "professional_services", "april": ["B-410"]}
+  ],
   "rules": [
     {
       "id": "R-01", "kind": "rule",
@@ -62,7 +134,7 @@
       "treatment": "Income when shipped (money received before shipment goes to Customer Deposits)",
       "scope": {"kind": "every"},
       "effective_from": "2026-01-01", "overrides": [],
-      "match": {"tag": "wholesale_sale"},
+      "match": {"tag": ["wholesale_sale", "customer_deposit"]},
       "action": {"handler": "wholesale_revenue", "date_basis": "ship_date", "debit": 1100, "credit": 4100, "unshipped_cash_account": 2300, "partial_shipments": "recognise shipped quantity only"}
     },
     {
@@ -80,7 +152,7 @@
       "treatment": "Cost when received",
       "scope": {"kind": "every"},
       "effective_from": "2026-01-01", "overrides": [],
-      "match": {"tag": ["coffee_purchase", "packaging_purchase"]},
+      "match": {"tag": ["coffee_purchase", "retail_packaging"]},
       "action": {"handler": "cost_when_received", "date_basis": "received_date", "coffee": 5000, "packaging": 5100, "credit": 2000}
     },
     {
@@ -107,8 +179,8 @@
       "treatment": "New equipment of $2,500+ goes to Equipment (depreciation is recorded once a year)",
       "scope": {"kind": "every"},
       "effective_from": "2026-01-01", "overrides": [],
-      "match": {"tag": "equipment_purchase"},
-      "action": {"handler": "equipment_threshold", "threshold": 2500, "at_or_above": 1500, "below": null, "depreciation": "annual only, no monthly entry", "note": "Treatment below the threshold is not stated; route to model, then Ask Client."}
+      "match": {"tag": "new_equipment"},
+      "action": {"handler": "equipment_threshold", "threshold": 2500, "at_or_above": 1500, "below": null, "depreciation": "annual only, no monthly entry", "note": "Treatment below the threshold is not stated and there is no tag default for equipment: Ask Client."}
     },
     {
       "id": "R-09", "kind": "rule",
@@ -116,8 +188,8 @@
       "treatment": "Under $1,000: cost when paid. $1,000 or more: spread evenly over 12 months (if the plan starts by the 15th, that month counts as month one. If it starts later, next month is month one)",
       "scope": {"kind": "every"},
       "effective_from": "2026-01-01", "overrides": [],
-      "match": {"tag": "annual_plan"},
-      "action": {"handler": "prepaid_spread", "threshold": 1000, "months": 12, "month_one_if_start_day_lte": 15, "prepaid_account": 1200, "below_threshold": "expense when paid"}
+      "match": {"annual": true},
+      "action": {"handler": "prepaid_spread", "threshold": 1000, "months": 12, "month_one_if_start_day_lte": 15, "prepaid_account": 1200, "below_threshold": "expense when paid, to the tag default of what the plan is (T-<tag>)"}
     },
     {
       "id": "R-10", "kind": "rule",
@@ -183,7 +255,7 @@
       "reason": "Policy covers 12 months",
       "scope": {"kind": "every", "source_ids": ["K-403"]},
       "effective_from": "2026-04-01", "overrides": [],
-      "match": {"tag": "annual_plan", "category": "insurance"},
+      "match": {"tag": "insurance", "annual": true},
       "action": {"handler": "prepaid_spread", "prepaid_account": 1200, "expense": 6100, "months": 12, "note": "Restates R-09 for insurance; the first close had expensed it."}
     },
     {
@@ -238,7 +310,7 @@
       "reason": "Fixes something we already own. Any amount.",
       "scope": {"kind": "every", "source_ids": ["B-406"]},
       "effective_from": "2026-04-01", "overrides": ["R-08"],
-      "match": {"tag": "equipment_repair"},
+      "match": {"tag": "repair_existing_equipment"},
       "action": {"handler": "account", "account": 6450, "any_amount": true}
     },
     {
@@ -271,7 +343,7 @@
       "reason": "Freight to bring coffee in is part of what the coffee costs",
       "scope": {"kind": "every", "source_ids": ["B-404"]},
       "effective_from": "2026-04-01", "overrides": ["C-03"],
-      "match": {"tag": "freight_inbound_coffee"},
+      "match": {"tag": "inbound_coffee_freight"},
       "action": {"handler": "account", "account": 5000, "split_mixed_loads": true}
     },
     {
@@ -282,7 +354,7 @@
       "reason": "Test the $2,500 limit on the full invoice, with delivery and setup",
       "scope": {"kind": "every", "source_ids": ["B-411", "B-412"]},
       "effective_from": "2026-04-01", "overrides": ["R-08"],
-      "match": {"tag": "equipment_purchase"},
+      "match": {"tag": "new_equipment"},
       "action": {"handler": "equipment_threshold", "threshold": 2500, "group_by": ["vendor", "bill_number"], "test_on": "group total including delivery and setup", "at_or_above": 1500, "all_lines_in_group": true}
     },
     {
@@ -304,8 +376,8 @@
       "reason": "Shipped in May",
       "scope": {"kind": "every", "source_ids": ["W-1050"]},
       "effective_from": "2026-04-01", "overrides": [],
-      "match": {"tag": "wholesale_sale"},
-      "action": {"handler": "wholesale_revenue", "date_basis": "ship_date", "note": "Restates R-03: an order shipped after month end belongs to the month it ships."}
+      "match": {"tag": "wholesale_sale", "ships_after_invoice_month": true},
+      "action": {"handler": "wholesale_revenue", "date_basis": "ship_date", "debit": 1100, "credit": 4100, "note": "Restates R-03: an order shipped after month end belongs to the month it ships."}
     },
     {
       "id": "C-13", "kind": "correction", "issued": "2026-05-06",

@@ -1,10 +1,23 @@
-# Node / Next.js build output (portal/)
+# Node / Next.js build output (portal/): dependencies, the dev cache, the static export, TS build info
 node_modules/
 .next/
-# Secrets: never commit API keys
+portal/out/
+*.tsbuildinfo
+# The local May preview (engine/preview.py, read by the hand-written fixture): for building the portal only,
+# never deployed. The deployed portal reads portal/public/data/, which the engine publishes.
+portal/public/preview/
+# Closed books built from that preview (npm run books:baseline -- --root preview, or Sign off in dev:preview):
+# marked PREVIEW_, never submitted. The real closed books go in deliverables/ itself.
+deliverables/preview/
+# Secrets: never commit API keys (.env.example, with no key in it, is committed)
 .env
-# Python bytecode and the local virtualenv
+
+# Python bytecode, the local virtualenv, pytest's cache
 __pycache__/
 .venv/
+.pytest_cache/
+# Per-run observability records (engine/tracer.py). Local only: the published run summary the
+# portal shows is copied into portal/public/data/ by the engine, so nothing here needs committing.
+engine/runs/
 # macOS
 .DS_Store

@@ -1,0 +1,27 @@
+{
+  "field_guide": {
+    "purpose": "Hand-written readings for April: what a careful reader would say about each row the model reads. Stands in for the model in tests and the default stage eval, and is the reference the model's readings are scored against (stage_eval.py --read cache|live). Reading fields are documented in engine/readings.py.",
+    "rows": "source_id -> reading. Only rows that reach the model: needs_reading() selects them and no vendor alias (rules.json vendor_aliases) decides them. Recurring vendors (Shiplane, Pixelcart, ...) are tagged by their alias in code and are not here.",
+    "open_items": "Open Items reference -> reading, for an opening prepaid no alias names (none at 2026-03-31).",
+    "no_answers": "A reading says what a row is (a tag from the vocabulary) and quotes the words that say so. It never names an account, a rule id or Decided By: resolve.py decides those from the tag.",
+    "evidence": "Every quote is checked by code against the row or the message it names (readings.reading_problems)."
+  },
+  "month": "apr",
+  "rows": {
+    "K-417": {"tag": "owner_money", "confidence": "high", "evidence": [{"source": "M-402", "quote": "I moved $900 of my own money into checking"}], "why": "M-402, the same day: the owner moved $900 of personal money into checking"},
+
+    "CC-408": {"tag": "personal_spend", "confidence": "high", "evidence": [{"source": "M-401", "quote": "a birthday gift for my nephew. Wrong card, sorry."}, {"source": "row", "quote": "TOYLAND ONLINE"}], "why": "M-401: a birthday gift for the owner's nephew, bought on the wrong card"},
+
+    "B-401": {"tag": "coffee_purchase", "confidence": "high", "evidence": [{"source": "row", "quote": "Green coffee, 18 bags"}], "why": "Green coffee bought to roast"},
+    "B-403": {"tag": "retail_packaging", "confidence": "high", "evidence": [{"source": "row", "quote": "Retail bags and labels"}], "why": "Retail bags and labels the coffee is sold in"},
+    "B-404": {"tag": "inbound_coffee_freight", "confidence": "high", "evidence": [{"source": "row", "quote": "Green coffee pallets (port to roastery)"}], "why": "Freight bringing green coffee from the port to the roastery"},
+    "B-405": {"tag": "outbound_freight", "confidence": "high", "evidence": [{"source": "row", "quote": "Wholesale orders (roastery to customers)"}], "why": "Freight taking wholesale orders from the roastery to customers"},
+    "B-406": {"tag": "repair_existing_equipment", "confidence": "high", "evidence": [{"source": "row", "quote": "Replace worn drum bearings on existing roaster"}], "why": "Parts and labor to fix the roaster the business already owns"},
+    "B-407": {"tag": "coffee_purchase", "confidence": "high", "evidence": [{"source": "row", "quote": "Green coffee (14 bags)"}], "why": "Green coffee bought to roast"},
+    "B-408": {"tag": "coffee_samples", "confidence": "high", "evidence": [{"source": "row", "quote": "Sample coffee for Portland trade show booth"}], "why": "Sample coffee for a trade show, not coffee to roast for sale"},
+    "B-409": {"tag": "shipping_boxes", "confidence": "high", "evidence": [{"source": "row", "quote": "Shipping boxes"}], "why": "Cardboard boxes used to ship orders out"},
+    "B-411": {"tag": "new_equipment", "confidence": "high", "evidence": [{"source": "row", "quote": "Packing table with scale"}, {"source": "M-403", "quote": "New packing table is in."}], "why": "A new packing table with scale for the roastery; the warehouse confirms it arrived (M-403)"},
+    "B-412": {"tag": "new_equipment", "confidence": "high", "evidence": [{"source": "row", "quote": "Delivery and setup"}, {"source": "M-403", "quote": "Millstone billed the delivery and setup on the same invoice"}], "why": "Delivery and setup of the new packing table, billed under the same number ME-302 (M-403)"}
+  },
+  "open_items": {}
+}

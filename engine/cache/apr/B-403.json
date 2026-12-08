@@ -1,0 +1,19 @@
+{
+  "key": "cb60b1de9836132929fff1bd2461ca4ee9873921aa5025d6dfa696f5e7baa2c2",
+  "prompt_version": "read-2026-12-07.3",
+  "model": "claude-opus-5-5",
+  "request_id": "req_011ChoYXPWX22kgxqqnC3Kk4",
+  "source_id": "B-403",
+  "reading": {
+    "tag": "retail_packaging",
+    "confidence": "high",
+    "why": "The bill from Boxline Packaging is for retail bags and labels, which is packaging the coffee is sold in.",
+    "evidence": [
+      {
+        "source": "row",
+        "quote": "Retail bags and labels"
+      }
+    ]
+  },
+  "problems": null
+}

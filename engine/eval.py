@@ -14,87 +14,63 @@ Checks (every one must be clean for PASS):
   4. P&L:      every account line and total equals the 'Corrected' column of 'Apr P&L'.
   5. Contract: every generated line follows the CLAUDE.md output rules: one positive side, cents only,
                a valid Decided By, a Reason, and a Question on Ask Client lines (R-14).
+  6. Reasons:  every Rule, Correction and Computation line's Reason opens with the id that decided it,
+               of the right kind (Rule -> R-nn, Correction -> C-nn), and that id exists in rules.json.
+               Without this, a line could match April's numbers while claiming the wrong provenance.
 
 Generated files (written by the engine; paths overridable):
   portal/public/data/apr/entries.json  list of lines
       {"entry","source_tab","source_id","date","description","account","account_name",
-       "debit","credit","decided_by","reason","question", ...}
-      date, description and account_name are not graded here.
+       "debit","credit","decided_by","reason","question","read_by","tag", ...}
+      date, description, account_name, read_by and tag are not graded here.
   portal/public/data/apr/pnl.json
       {"lines": {"4000": 17170.0, ...}, "totals": {"Total Income": ..., "Gross Profit": ..., "Net Income": ...}}
       Sign convention is the workbook's: income credit-positive (4900 is negative), COGS and expenses debit-positive.
       Totals use the workbook labels: Total Income, Total Cost of Goods Sold, Gross Profit, Total Expenses, Net Income.
 
 Expected values come from data/csv/ (run engine/export_csv.py first) and engine/rules.json.
+Money helpers and CSV reading come from engine/common.py; the balance, contract and reasons checks
+are the engine's own hard checks (engine/checks.py), so the referee and the engine can never disagree
+on what "balanced", "valid line" or "cites its rule" means.
+
+May has no answer key in the workbook. --month may grades the published May against
+engine/may_expected.json, the accountant's own hand-written reading of May (engine/eval_may.py:
+disagreements, unsure records, Ask Client questions side by side, sources not covered).
 
 Usage:
-  python engine/eval.py [--entries PATH] [--pnl PATH]
+  python engine/eval.py [--entries PATH] [--pnl PATH]            # April (the default)
   python engine/eval.py --selftest      # proves each check catches what it should; needs no engine
-Exit code: 0 all clean, 1 problems found, 2 inputs missing.
+  python engine/eval.py --month may [--expected PATH] [--dir FOLDER]
+Exit code: 0 all clean, 1 problems found (May: disagreements), 2 inputs missing (May: or nothing expected yet).
 """
 import argparse
 import copy
-import csv
-import json
 import re
 import sys
 from collections import defaultdict
-from decimal import Decimal
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-CSV_DIR = ROOT / "data" / "csv"
-RULES = ROOT / "engine" / "rules.json"
+from checks import check_balance, check_contract, check_reasons
+from common import (CSV_DIR, MONTH_END, PUBLISH_DIR, RULES_PATH, account_names, cents, load_json, money,
+                    parse_date, read_table)
+
 # Where the engine is expected to write April. Override with --entries / --pnl.
-DEFAULT_ENTRIES = ROOT / "portal" / "public" / "data" / "apr" / "entries.json"
-DEFAULT_PNL = ROOT / "portal" / "public" / "data" / "apr" / "pnl.json"
+DEFAULT_ENTRIES = PUBLISH_DIR / "apr" / "entries.json"
+DEFAULT_PNL = PUBLISH_DIR / "apr" / "pnl.json"
 # Subtotal rows of the P&L, compared by label (they have no account number).
 TOTAL_LABELS = ["Total Income", "Total Cost of Goods Sold", "Gross Profit", "Total Expenses", "Net Income"]
-# Source Tab the workbook uses for entries with no source row (CLAUDE.md).
-MONTH_END = "Month end"
 # Order the report prints the checks in; also the keys of evaluate()'s result.
-CHECKS = ["rules", "entries", "balance", "pnl", "contract"]
-
-
-def cents(x):
-    """Money -> integer cents. Decimal(str(x)) avoids float noise (0.1 + 0.2 != 0.3)
-    so comparisons are exact; blank cells count as zero. Sub-cent values are rounded here,
-    which is why the contract check separately rejects amounts with more than 2 decimals."""
-    if x in (None, ""):
-        return 0
-    return int((Decimal(str(x)) * 100).to_integral_value())
-
-
-def money(c):
-    """Integer cents -> '1,234.56' for display."""
-    return f"{c / 100:,.2f}"
-
-
-def read_table(name, header_row=3):
-    """Read a workbook tab export as a list of dicts keyed by the header row.
-    Every tab has a 3-line title block (title, subtitle, blank), so the header is row 3 (0-based)."""
-    with (CSV_DIR / name).open(newline="", encoding="utf-8") as f:
-        rows = list(csv.reader(f))
-    header = rows[header_row]
-    return [dict(zip(header, r)) for r in rows[header_row + 1:] if any(r)]
-
-
-def account_names():
-    """account number -> name, from the Chart of Accounts (readable output and the rules check)."""
-    return {int(r["Account"]): r["Name"] for r in read_table("Chart_of_Accounts.csv")}
-
-
-def load_json(path):
-    """Read a JSON file (engine output or rules.json)."""
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+CHECKS = ["rules", "entries", "balance", "pnl", "contract", "reasons"]
 
 
 # ---------- the answer key ----------
 
 def expected_lines():
-    """Every journal line of 'Apr Entries' (one row per account per entry)."""
-    return [{"entry": r["Entry"], "source_tab": r["Source Tab"], "source_id": r["Source ID"],
-             "account": int(r["Account"]), "debit": r["Debit"], "credit": r["Credit"]}
+    """Every journal line of 'Apr Entries' (one row per account per entry).
+    date and correction (the tab's Correction column, e.g. 'C-03, C-09') are not graded; the selftest
+    uses them to give its golden copy the provenance the accountant recorded."""
+    return [{"entry": r["Entry"], "source_tab": r["Source Tab"], "source_id": r["Source ID"], "date": r["Date"],
+             "account": int(r["Account"]), "debit": r["Debit"], "credit": r["Credit"], "correction": r["Correction"]}
             for r in read_table("Apr_Entries.csv")]
 
 
@@ -208,17 +184,8 @@ def diff_entries(exp_lines, got_lines):
 
 
 # ---------- check 3: debits = credits ----------
-
-def check_balance(got_lines):
-    """Return {entry: [debits, credits]} for entries where they differ.
-    Groups by the 'entry' id when the engine provides it, else by source_id.
-    This checks the engine against accounting itself, not against April."""
-    tot = defaultdict(lambda: [0, 0])
-    for ln in got_lines:
-        k = ln.get("entry") or ln["source_id"]
-        tot[k][0] += cents(ln.get("debit"))
-        tot[k][1] += cents(ln.get("credit"))
-    return {k: v for k, v in tot.items() if v[0] != v[1]}
+# check_balance comes from engine/checks.py: it checks the engine against accounting itself,
+# not against April, so it is shared with the engine's own pre-publish checks.
 
 
 # ---------- check 4: P&L vs the Corrected column ----------
@@ -242,44 +209,14 @@ def diff_pnl(exp_lines, exp_totals, got):
 
 
 # ---------- check 5: CLAUDE.md output contract ----------
-
-def has_sub_cent(v):
-    """True if an amount has more than 2 decimals (175.64999999999998 from unrounded float math)."""
-    if v in (None, ""):
-        return False
-    d = Decimal(str(v))
-    return d != d.quantize(Decimal("0.01"))
+# check_contract comes from engine/checks.py (one positive side, cents only, a valid Decided By,
+# a Reason, a Question on Ask Client lines per R-14), shared with the engine's pre-publish checks.
 
 
-def check_contract(got_lines, rules):
-    """Rules every generated line must follow, whatever the month (CLAUDE.md):
-      - exactly one of debit / credit is a positive amount, as in the approved entries
-      - amounts carry at most 2 decimals: eval rounds to cents, the workbook must not need to
-      - decided_by is one of rules.json decided_by_values, and reason is filled in
-      - Ask Client lines (decided_by 'Ask Client' or the Ask Client account, R-14) carry a question
-    Returns {source_id: [problem, ...]}."""
-    allowed = rules["decided_by_values"]
-    ask_account = rules["accounts"]["ask_client"]
-    bad = defaultdict(list)
-    for ln in got_lines:
-        where = f"account {ln.get('account')}"
-        dr, cr = cents(ln.get("debit")), cents(ln.get("credit"))
-        probs = []
-        if not ((dr > 0 and cr == 0) or (cr > 0 and dr == 0)):
-            probs.append(f"{where}: needs exactly one positive side, got Dr {ln.get('debit')!r} Cr {ln.get('credit')!r}")
-        for v in (ln.get("debit"), ln.get("credit")):
-            if has_sub_cent(v):
-                probs.append(f"{where}: amount {v} has more than 2 decimals")
-        if ln.get("decided_by") not in allowed:
-            probs.append(f"{where}: decided_by {ln.get('decided_by')!r} is not one of {allowed}")
-        if not str(ln.get("reason") or "").strip():
-            probs.append(f"{where}: reason is empty")
-        is_ask = ln.get("decided_by") == "Ask Client" or int(ln.get("account", 0)) == ask_account
-        if is_ask and not str(ln.get("question") or "").strip():
-            probs.append(f"{where}: Ask Client line has no question (R-14)")
-        if probs:
-            bad[ln.get("source_id") or "?"].extend(probs)
-    return dict(bad)
+# ---------- check 6: Reason cites what decided the line ----------
+# check_reasons comes from engine/checks.py. The contract only asks for a non-empty Reason; this
+# asks that it name a real rule or correction of the kind Decided By claims, so the April gate
+# verifies provenance, not just amounts.
 
 
 # ---------- running and reporting ----------
@@ -294,6 +231,7 @@ def evaluate(got_lines, pnl_got, rules):
         "balance": check_balance(got_lines),
         "pnl": diff_pnl(exp_pl, exp_tot, pnl_got),
         "contract": check_contract(got_lines, rules),
+        "reasons": check_reasons(got_lines, rules),
     }
 
 
@@ -349,13 +287,19 @@ def report(res, got_lines, pnl_got, rules):
             print(f"  {sid}: {p}")
     print(f"  {'all ' + str(len(got_lines)) + ' lines comply' if not res['contract'] else str(len(res['contract'])) + ' sources break the contract'}")
 
+    print("REASONS (Reason opens with the rule or correction that decided the line)")
+    for sid in sorted(res["reasons"]):
+        for p in res["reasons"][sid]:
+            print(f"  {sid}: {p}")
+    print(f"  {'every Rule, Correction and Computation line cites a real id' if not res['reasons'] else str(len(res['reasons'])) + ' sources cite the wrong or no id'}")
+
     failed = [c for c in CHECKS if res[c]]
     print("PASS" if not failed else "FAIL: " + ", ".join(f"{c} ({len(res[c])})" for c in failed))
 
 
 def run(entries_path, pnl_path):
     """Evaluate the engine's April files and print the report. Returns the number of problems (0 = PASS)."""
-    rules = load_json(RULES)
+    rules = load_json(RULES_PATH)
     got_lines, pnl_got = load_json(entries_path), load_json(pnl_path)
     res = evaluate(got_lines, pnl_got, rules)
     report(res, got_lines, pnl_got, rules)
@@ -385,11 +329,36 @@ def golden_pnl(lines):
     return {"lines": {str(a): v / 100 for a, v in pl.items()}, "totals": {k: v / 100 for k, v in totals.items()}}
 
 
+def golden_provenance(ln, by_id):
+    """(decided_by, reason) for one Apr Entries line, from the accountant's Correction column.
+
+    The column can list several ids ('C-03, C-09' on B-404) and can name a correction that was
+    noted but not yet in force. Which one decided the line:
+      - drop corrections whose effective_from is after the line's date: C-13 is tagged on the April
+        Pingmail charge CC-417 but starts 2026-06-01, so it did not decide that line;
+      - drop corrections another listed id overrides (C-09 overrides C-03: inbound freight is coffee);
+      - of what is left, the last listed wins (the column lists oldest first; R-02 newest wins).
+    No live correction means the line follows the firm rules; R-01 (accrual basis, every entry)
+    stands in as the citation, since the column does not say which rule."""
+    ids = [i.strip() for i in ln.get("correction", "").split(",") if i.strip()]
+    live = [i for i in ids if parse_date(by_id[i]["effective_from"]) <= parse_date(ln["date"])]
+    overridden = {o for i in live for o in by_id[i]["overrides"]}
+    winners = [i for i in live if i not in overridden]
+    if not winners:
+        return "Rule", "R-01: golden copy of Apr Entries"
+    return "Correction", f"{winners[-1]}: golden copy of Apr Entries"
+
+
 def selftest():
     """Run the referee against golden and broken outputs. Returns 0 if every verdict is right."""
-    rules = load_json(RULES)
-    # The "perfect engine": Apr Entries, plus the metadata the contract requires.
-    base = [dict(ln, decided_by="Rule", reason="golden copy of Apr Entries", question="") for ln in expected_lines()]
+    rules = load_json(RULES_PATH)
+    by_id = {i["id"]: i for i in rules["rules"] + rules["corrections"]}
+    # The "perfect engine": Apr Entries, plus the metadata the contract requires and the provenance
+    # the accountant recorded, so the reasons check is exercised on realistic Rule and Correction lines.
+    base = []
+    for ln in expected_lines():
+        decided_by, reason = golden_provenance(ln, by_id)
+        base.append(dict(ln, decided_by=decided_by, reason=reason, question=""))
     pl = golden_pnl(base)
     exp_pl, exp_tot = expected_pnl()
     failures = []
@@ -451,6 +420,15 @@ def selftest():
     m = copy.deepcopy(base); line(m, "K-408", 6150)["debit"] = 180.004  # rounds to 180.00, so only the contract sees it
     check("amount with sub-cent noise -> contract only", fired(m) == {"contract"})
 
+    # Reasons: right numbers, wrong provenance. The contract is satisfied (the Reason is not empty),
+    # so only the reasons check can catch these.
+    m = copy.deepcopy(base); line(m, "K-401", 6400)["reason"] = "R-99: rent for April"
+    check("reason cites an id not in rules.json -> reasons only", fired(m) == {"reasons"})
+    m = copy.deepcopy(base); line(m, "K-408", 6150)["reason"] = "R-01: loan payment"  # K-408 is a C-02 line
+    check("Correction line citing a firm rule -> reasons only", fired(m) == {"reasons"})
+    m = copy.deepcopy(base); line(m, "K-401", 6400)["reason"] = "monthly rent"
+    check("Rule line whose reason names no id -> reasons only", fired(m) == {"reasons"})
+
     r = copy.deepcopy(rules); r["rules"][5]["treatment"] = "Packaging"  # someone "fixes" R-06 by hand
     check("rules.json text edited away from the sheet -> rules only", fired(base, rulebook=r) == {"rules"})
     r = copy.deepcopy(rules); r["corrections"][0]["overrides"] = ["R-99"]
@@ -461,10 +439,14 @@ def selftest():
 
 
 def main():
-    """CLI entry point: check inputs exist, then run the selftest or grade the engine's April output."""
+    """CLI entry point: check inputs exist, then run the selftest, grade the engine's April output, or
+    (--month may) grade the published May against engine/may_expected.json via eval_may.py."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--month", choices=("apr", "may"), default="apr")
     ap.add_argument("--entries", default=str(DEFAULT_ENTRIES))
     ap.add_argument("--pnl", default=str(DEFAULT_PNL))
+    ap.add_argument("--expected", help="--month may: the expectation file (default engine/may_expected.json)")
+    ap.add_argument("--dir", help="--month may: the folder holding May's files (default portal/public/data/may)")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     # Exit 2 (not 1) when inputs are missing, so "nothing to grade" is distinguishable from "wrong".
@@ -473,6 +455,11 @@ def main():
         sys.exit(2)
     if a.selftest:
         sys.exit(selftest())
+    if a.month == "may":
+        # Imported here, not at the top: eval_may imports this module (TOTAL_LABELS, aggregate).
+        import eval_may
+        sys.exit(eval_may.run_may(Path(a.expected) if a.expected else eval_may.EXPECTED_PATH,
+                                  Path(a.dir) if a.dir else eval_may.DEFAULT_DIR))
     for p in (a.entries, a.pnl):
         if not Path(p).exists():
             print(f"missing generated file: {p}\nrun the engine first (it writes April to portal/public/data/apr/)")
