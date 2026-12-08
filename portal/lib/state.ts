@@ -6,9 +6,13 @@ import type { Changes } from "./changes";
 import type { Resolution, ReviewState } from "./review";
 
 /** One edit. lineKeys on resolve/unresolve: every line of the item's source, so the resolution decides
- *  those lines as a whole (approve and wait put them back to what the engine booked). */
+ *  those lines as a whole (approve and wait put them back to what the engine booked). resolveMany: the same
+ *  resolution for several items at once (the "Approve all routine" button); each item still gets its own
+ *  resolution, exactly as if it had been resolved on its own card, so each has its own line in the
+ *  workbook's Sign-off tab and its own Undo. */
 export type Act =
   | { type: "resolve"; key: string; resolution: Resolution; lineKeys: string[]; changes: Changes }
+  | { type: "resolveMany"; items: { key: string; lineKeys: string[] }[]; resolution: Resolution }
   | { type: "unresolve"; key: string; lineKeys: string[] }
   | { type: "change"; lineKey: string; account: number; note: string }
   | { type: "unchange"; lineKey: string }
@@ -33,6 +37,11 @@ export function reduce(state: ReviewState, act: Act): ReviewState {
         resolutions: { ...state.resolutions, [act.key]: act.resolution },
         changes: { ...without(state.changes, act.lineKeys), ...act.changes },
       };
+    case "resolveMany":
+      return act.items.reduce(
+        (s, it) => reduce(s, { type: "resolve", key: it.key, resolution: { ...act.resolution }, lineKeys: it.lineKeys, changes: {} }),
+        state,
+      );
     case "unresolve": {
       const resolutions = { ...state.resolutions };
       delete resolutions[act.key];

@@ -1,6 +1,7 @@
-// The thin strip above the month: which engine run produced these books (run.json). Run id, time, how the
-// AI step was read (live, from cache, or fixture in the preview), the commit, each stage with its counts,
-// the checks the gate ran, and the model calls and cost. Only a passing run is ever shown (lib/load.ts).
+// Which engine run produced these books (run.json), shown in the status header's "How this was made"
+// dialog (components/StatusHeader.tsx): run id, time, how the AI step was read (live, from cache, or fixture
+// in the preview), the commit, each stage with its counts, the checks the gate ran, and the model calls and
+// cost. Only a passing run is ever shown (lib/load.ts).
 
 import { count, when } from "@/lib/format";
 import type { Run, Stage } from "@/lib/types";

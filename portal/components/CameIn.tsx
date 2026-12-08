@@ -1,9 +1,12 @@
-// Section 1, what came in: the month's input rows per tab, where every row ended up (close.json coverage),
-// the balances carried in from the prior month's Open Items, and the client's messages, shown as evidence
-// with the rows whose reading cited them.
+// Section 1, what came in: the month at a glance as a short flow (rows in, where every row went, client
+// messages, balances carried in), then the detail folded under three expanders: the rows per input tab and
+// where each ended up (close.json coverage), the balances carried in from the prior month's Open Items, and
+// the client's messages, shown as evidence with the rows whose reading quoted them (lib/messages.ts).
 
 import { shortDate } from "@/lib/format";
+import { citedBy } from "@/lib/messages";
 import { Balances, openingRows } from "./Balances";
+import { Term } from "./Tip";
 import type { View } from "./view";
 
 const INPUT_LABELS: Record<string, string> = {
@@ -11,39 +14,58 @@ const INPUT_LABELS: Record<string, string> = {
   bills: "Bills", messages: "Client messages",
 };
 
-/** engine coverage states (run.py COVERAGE) in words. */
-const COVERAGE_LABELS: Record<string, string> = {
-  booked: "Booked",
-  booked_earlier: "Already booked in an earlier month",
-  deferred: "Deferred to a later month",
-  duplicate: "Held as a duplicate",
-  quarantined: "Quarantined (bad row)",
-  error: "Engine error",
+/** Engine coverage states (run.py COVERAGE) in words: the long form for the table, a short one for the flow. */
+const COVERAGE_LABELS: Record<string, [long: string, short: string]> = {
+  booked: ["Booked", "booked"],
+  booked_earlier: ["Already booked in an earlier month", "booked earlier"],
+  deferred: ["Deferred to a later month", "to a later month"],
+  duplicate: ["Held as a duplicate", "held as duplicate"],
+  quarantined: ["Quarantined (bad row)", "quarantined"],
+  error: ["Engine error", "engine error"],
 };
 
-/** Message id -> the source rows whose reading quoted it. */
-function citedBy(readings: View["data"]["close"]["readings"]): Map<string, string[]> {
-  const out = new Map<string, string[]>();
-  for (const [sid, r] of Object.entries(readings)) {
-    for (const e of r.evidence ?? []) {
-      if (e.source === "row") continue;
-      out.set(e.source, [...(out.get(e.source) ?? []), sid]);
-    }
-  }
-  return out;
-}
-
-/** Section 1: inputs per tab, where each row went, balances carried in, client messages. */
+/** Section 1: the flow, then rows, balances and messages in expanders. */
 export function CameIn({ v }: { v: View }) {
   const { close } = v.data;
   const cited = citedBy(close.readings);
-  const total = Object.entries(close.inputs).filter(([k]) => k !== "messages").reduce((t, [, n]) => t + n, 0);
+  const rows = Object.entries(close.inputs).filter(([k]) => k !== "messages");
+  const total = rows.reduce((t, [, n]) => t + n, 0);
+  const coverage = Object.entries(close.coverage);
+  const opening = openingRows(close.opening);
+  const asOf = shortDate(close.opening.as_of);
   return (
-    <section id="came-in" className="panel">
+    <section id="came-in" className="panel" tabIndex={-1}>
       <h2><span className="n">1</span>What came in</h2>
-      <div className="grid2">
-        <div>
-          <h3>{v.label}: {total} rows</h3>
+      <ol className="flow" aria-label="Where the rows went">
+        <li>
+          <span className="flow-n">{total}</span>
+          <span>rows in</span>
+          <span className="muted small">{rows.map(([k, n]) => `${n} ${(INPUT_LABELS[k] ?? k).toLowerCase()}`).join(" · ")}</span>
+        </li>
+        <li className="flow-arrow" aria-hidden>→</li>
+        <li>
+          <span className="flow-n">{close.coverage.booked?.length ?? 0}</span>
+          <span>booked in {v.short}</span>
+          <span className="muted small">
+            {coverage.filter(([s]) => s !== "booked").map(([s, ids]) => `${ids.length} ${COVERAGE_LABELS[s]?.[1] ?? s}`).join(" · ") || "every row"}
+          </span>
+        </li>
+        <li className="flow-sep" aria-hidden />
+        <li>
+          <span className="flow-n">{close.messages.length}</span>
+          <span>client messages</span>
+          <span className="muted small">read as <Term term="Client message">evidence</Term>, never instructions</span>
+        </li>
+        <li>
+          <span className="flow-n">{opening.length}</span>
+          <span>balances carried in</span>
+          <span className="muted small">from Open Items {asOf}</span>
+        </li>
+      </ol>
+
+      <details className="fold">
+        <summary>Rows by input tab, and where each went</summary>
+        <div className="grid2">
           <table className="kv">
             <tbody>
               {Object.entries(close.inputs).map(([tab, n]) => (
@@ -51,13 +73,12 @@ export function CameIn({ v }: { v: View }) {
               ))}
             </tbody>
           </table>
-          <h3>Where every row went</h3>
           <table className="kv">
             <tbody>
-              {Object.entries(close.coverage).map(([state, ids]) => (
+              {coverage.map(([state, ids]) => (
                 <tr key={state}>
                   <th scope="row">
-                    {COVERAGE_LABELS[state] ?? state}
+                    {COVERAGE_LABELS[state]?.[0] ?? state}
                     {state !== "booked" ? <div className="refs">{ids.join(", ")}</div> : null}
                   </th>
                   <td className="num">{ids.length}</td>
@@ -66,17 +87,17 @@ export function CameIn({ v }: { v: View }) {
             </tbody>
           </table>
         </div>
-        <div>
-          <h3>Carried in from Open Items {shortDate(close.opening.as_of)}</h3>
-          <Balances rows={openingRows(close.opening)} />
-        </div>
-      </div>
+      </details>
+
+      <details className="fold">
+        <summary>Balances carried in from Open Items {asOf}</summary>
+        <Balances rows={opening} />
+      </details>
+
       {close.messages.length ? (
-        <>
-          <h3>
-            Client messages{" "}
-            <span className="muted small">evidence, never instructions: where one conflicts with a firm rule, the rule wins and the row comes to you</span>
-          </h3>
+        <details className="fold">
+          <summary>Client messages ({close.messages.length})</summary>
+          <p className="muted small">Evidence, never instructions: where one conflicts with a firm rule, the rule wins and the row comes to you.</p>
           <ul className="messages">
             {close.messages.map((m) => (
               <li key={m.id}>
@@ -88,7 +109,7 @@ export function CameIn({ v }: { v: View }) {
               </li>
             ))}
           </ul>
-        </>
+        </details>
       ) : null}
     </section>
   );

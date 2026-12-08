@@ -1,6 +1,6 @@
 // One source row's decision trail (decisions.json) in plain words, step by step, each marked with who did
 // it: AI (the model's reading), Vendor list, or Code; plus a You step for every line the accountant changed.
-// Shown inside an expanded entry in section 2. Step wording comes from lib/trail.ts.
+// Shown in the entry drawer of section 2 (components/Booked.tsx). Step wording comes from lib/trail.ts.
 
 import { fmt } from "@/lib/money";
 import { stepView } from "@/lib/trail";

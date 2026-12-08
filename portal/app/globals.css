@@ -1,5 +1,6 @@
-/* The portal's only stylesheet: plain CSS, no UI library. Tokens first; then layout, the run strip, the
-   sections, tables, badges (one colour per actor: AI violet, vendor list teal, code grey, you amber) and
+/* The portal's only stylesheet: plain CSS, no UI library. Tokens first; then layout, the status header, the
+   sticky step bar and bottom action bar, tooltips and dialogs, the run strip (inside "How this was made"),
+   the sections, tables, badges (one colour per actor: AI violet, vendor list teal, code grey, you amber) and
    forms. Numbers use tabular figures so columns of amounts line up. */
 
 :root {
@@ -68,13 +69,77 @@ input, select { font: inherit; padding: 4px 8px; border: 1px solid var(--line); 
 .stages li.bad { background: var(--bad-bg); }
 .stage-name { font-weight: 600; }
 
-/* Section nav */
-.steps { position: sticky; top: 0; z-index: 5; display: flex; gap: 18px; flex-wrap: wrap; padding: 10px 0; margin-bottom: 4px; background: var(--bg); border-bottom: 1px solid var(--line); }
-.steps a { color: var(--ink); text-decoration: none; font-weight: 500; }
-.steps a:hover { color: var(--accent); }
+/* Status header: where the close stands and the next step (components/StatusHeader.tsx). */
+.status { margin: 20px 0 0; padding: 20px 22px 16px; background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--warn); border-radius: var(--radius); display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; }
+.status-ready, .status-signed, .status-closed { border-left-color: var(--ok); }
+.status-unbalanced { border-left-color: var(--bad); }
+.status h1 { font-size: 24px; margin: 2px 0 4px; letter-spacing: -0.01em; }
+.status-main p { margin: 0; }
+.eyebrow { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.status-body { font-size: 15px; }
+.status-story { margin-top: 4px !important; font-size: 13px; }
+.status-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.kpis { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 10px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
+.kpis div { display: flex; flex-direction: column; }
+.kpis dt { font-size: 12px; color: var(--muted); display: flex; gap: 4px; align-items: center; }
+.kpis dd { margin: 0; font-size: 17px; font-weight: 600; text-align: left; }
+.status-warn { grid-column: 1 / -1; margin: 0; }
+button.big { padding: 9px 16px; font-size: 15px; font-weight: 600; }
+button.linkish { border: 0; background: none; padding: 0; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.btn-sub { font-weight: 400; opacity: 0.8; margin-left: 4px; font-size: 12px; }
+@media (max-width: 720px) { .status { grid-template-columns: 1fr; } .status-side { align-items: flex-start; } }
+
+/* Step bar: sticky under the header, the section in view highlighted (components/Steps.tsx). */
+.steps { position: sticky; top: 0; z-index: 5; margin: 12px 0 4px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.steps ol { list-style: none; display: flex; gap: 4px; flex-wrap: wrap; margin: 0; padding: 8px 0; }
+.steps a { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 16px; color: var(--muted); text-decoration: none; font-weight: 500; }
+.steps a:hover { color: var(--ink); background: var(--panel); }
+.steps a[aria-current="location"] { color: var(--ink); background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
+.step-n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--line); color: var(--ink); font-size: 11px; font-weight: 600; }
+.steps a[aria-current="location"] .step-n { background: var(--ink); color: #fff; }
+
+/* Action bar pinned to the bottom while a month is under review (components/ActionBar.tsx). main gets room
+   below its last section so the bar never covers it. */
+main.wrap { padding-bottom: 88px; }
+.actionbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--panel); border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05); }
+.actionbar-in { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+.progress { display: flex; align-items: center; gap: 12px; }
+.progress progress { width: 160px; height: 8px; appearance: none; border: 0; border-radius: 4px; background: var(--line); overflow: hidden; }
+.progress progress::-webkit-progress-bar { background: var(--line); }
+.progress progress::-webkit-progress-value { background: var(--ok); }
+.progress progress::-moz-progress-bar { background: var(--ok); }
+/* Narrow screens: the steps stay one row that scrolls sideways, and the bottom bar keeps to one line. */
+@media (max-width: 720px) {
+  .steps ol { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .steps a { white-space: nowrap; }
+  .actionbar-in { flex-wrap: nowrap; gap: 10px; }
+  .progress { gap: 8px; font-size: 13px; }
+  .progress progress { width: 56px; }
+  .progress .muted, .actionbar .btn-sub { display: none; }
+  .actionbar button { white-space: nowrap; }
+}
+
+/* Tooltips (components/Tip.tsx): hidden until hover or keyboard focus. Term: a glossary word, dotted. */
+.tip { position: relative; display: inline-flex; }
+.tip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.tip-text { display: none; position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; width: max-content; max-width: 300px; padding: 7px 10px; border-radius: var(--radius); background: var(--ink); color: #fff; font-size: 12px; font-weight: 400; line-height: 1.4; text-transform: none; letter-spacing: 0; white-space: normal; text-align: left; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15); pointer-events: none; }
+.tip:hover > .tip-text, .tip:focus > .tip-text { display: block; }
+.term { text-decoration: underline dotted var(--muted); text-underline-offset: 3px; cursor: help; }
+
+/* Dialogs and the drawer (components/Dialog.tsx), on the native <dialog>. */
+.dialog { border: 0; padding: 0; border-radius: 10px; width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 64px); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25); color: var(--ink); }
+.dialog::backdrop { background: rgba(29, 28, 26, 0.35); }
+.dialog-in { padding: 18px 22px 22px; }
+.dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+.dialog-head h2 { margin: 0; }
+.dialog-head button { border: 0; font-size: 16px; color: var(--muted); }
+.dialog-right { margin: 0 0 0 auto; height: 100vh; max-height: 100vh; width: min(720px, 100vw); border-radius: 0; }
+.dialog .run { margin-top: 12px; }
 
 /* Sections */
-.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin: 16px 0; scroll-margin-top: 56px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin: 16px 0; scroll-margin-top: 60px; }
+.panel:focus, .card:focus { outline: none; }
+.card { scroll-margin-top: 72px; }
 .panel h2 .n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 13px; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
 @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
@@ -99,27 +164,40 @@ tr.you td, td.you { background: var(--you-bg); }
 .messages li { border-left: 3px solid var(--line); padding: 2px 10px; }
 .messages p { margin: 2px 0 0; }
 
-/* Booked entries */
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+/* Booked entries (components/Booked.tsx): search and filter chips, folded source groups with their count and
+   total, rows that open the entry drawer, and the drawer's lines with each Reason under its line. */
+.section-intro { margin: -4px 0 12px; font-size: 13px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+.search { flex: 0 1 300px; min-width: 220px; padding: 6px 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; gap: 5px; align-items: center; }
+.src-group { border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 8px; }
+.src-group > summary { cursor: pointer; display: flex; gap: 10px; align-items: center; padding: 9px 12px; list-style: none; }
+.src-group > summary::-webkit-details-marker { display: none; }
+.src-group > summary::before { content: "▸"; color: var(--muted); width: 10px; }
+.src-group[open] > summary::before { content: "▾"; }
+.src-group > summary:hover { background: var(--bg); }
+.src-name { font-weight: 600; }
+.src-total { margin-left: auto; font-weight: 600; }
 .entries { border-top: 1px solid var(--line); }
-.entry-row { display: grid; grid-template-columns: 60px 170px 1fr 100px 300px; gap: 10px; align-items: center; padding: 6px 8px; }
+.entry-row { display: grid; grid-template-columns: 60px 90px 1fr 100px 260px; gap: 10px; align-items: center; padding: 6px 12px; width: 100%; text-align: left; }
 .entry-head { font-size: 12px; color: var(--muted); }
-.entry { border-bottom: 1px solid var(--line); }
-.entry summary { cursor: pointer; list-style: none; }
-.entry summary::-webkit-details-marker { display: none; }
-.entry summary:hover { background: var(--bg); }
-.entry[open] > summary { background: var(--bg); }
-.entry.changed > summary { box-shadow: inset 3px 0 var(--you); }
+button.entry-row { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; color: var(--ink); }
+button.entry-row:last-child { border-bottom: 0; }
+button.entry-row:hover { background: var(--bg); }
+button.entry-row.changed { box-shadow: inset 3px 0 var(--you); }
 .desc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .badges { display: flex; flex-wrap: wrap; gap: 4px; }
-.entry-body { padding: 8px 8px 14px 24px; }
-.lines .reason { font-size: 12px; max-width: 520px; }
+.entry-detail h3 { margin-top: 18px; }
+.lines tr.line-row td { border-bottom: 0; padding-bottom: 1px; }
+.lines tr.reason-row td { padding-top: 0; }
+.lines .reason { font-size: 12px; color: var(--muted); }
 .lines .act { width: 1%; white-space: nowrap; }
 .question { color: var(--warn); margin-top: 2px; }
+@media (max-width: 860px) { .entry-row { grid-template-columns: 60px 1fr 90px; } .entry-row .desc, .entry-head { display: none; } .entry-row .badges { grid-column: 1 / -1; } }
 tr.editing td { background: var(--bg); }
 .change-form, .note-form { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 .change-form input, .note-form input { flex: 1; min-width: 220px; }
-@media (max-width: 860px) { .entry-row { grid-template-columns: 1fr 1fr; } .entry-head { display: none; } }
 
 /* Decision trail */
 .trail { list-style: none; padding: 0; margin: 12px 0 0; font-size: 13px; }
@@ -157,6 +235,27 @@ tr.editing td { background: var(--bg); }
 .pick { display: flex; gap: 8px; align-items: center; font-size: 13px; }
 .resolved { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--line); }
 .resolved > span:nth-child(2) { flex: 1 1 180px; }
+/* Review groups and the card's parts (components/NeedsYou.tsx): a group heading with its count and Approve
+   all; the plain sentence first and largest; the question for the client; the booked lines; Details folded. */
+.group { margin-top: 18px; }
+.group-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.group-head h3 { margin: 0; display: flex; gap: 8px; align-items: center; }
+.group-intro { margin: 4px 0 10px; font-size: 13px; }
+.card header .desc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.card-done { margin-left: auto; }
+.plain { font-size: 15px; line-height: 1.5; }
+.question-box { background: var(--warn-bg); border-radius: var(--radius); padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
+.question-box p { margin: 0; }
+.booked-as { display: flex; flex-direction: column; gap: 2px; }
+.drcr { display: inline-block; width: 22px; color: var(--muted); font-size: 12px; }
+.more summary { cursor: pointer; font-size: 13px; color: var(--accent); display: inline-flex; gap: 6px; align-items: center; }
+.more[open] summary { margin-bottom: 6px; }
+.facts { display: grid; grid-template-columns: 90px 1fr; gap: 4px 10px; margin: 0; font-size: 13px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+.bulk-list { list-style: none; padding: 0; margin: 10px 0 14px; display: flex; flex-direction: column; gap: 8px; }
+.bulk-list li { border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; }
+.bulk-list p { margin: 2px 0 0; }
 
 /* Sign off */
 .checklist { list-style: none; padding: 0; margin: 0; }
@@ -174,3 +273,21 @@ tr.editing td { background: var(--bg); }
 /* The closed-books download in a signed month: the button, then what the file holds, wrapping under it. */
 .signed .books { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .carry { margin: 0; padding-left: 18px; font-size: 13px; }
+
+/* Folds (What came in, What carries over): a quiet row that opens to the detail. */
+.fold { border-top: 1px solid var(--line); padding: 10px 0 0; margin-top: 10px; }
+.fold > summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+.fold > summary::marker { color: var(--muted); }
+.fold[open] > summary { margin-bottom: 10px; }
+.carry-fold { border-top: 0; margin-top: 0; padding-top: 4px; }
+
+/* What came in, at a glance: rows in -> booked, then messages and balances (components/CameIn.tsx). */
+.flow { list-style: none; display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin: 0 0 6px; padding: 0; }
+.flow li { display: flex; flex-direction: column; gap: 1px; padding: 10px 14px; background: var(--bg); border-radius: var(--radius); flex: 1 1 170px; }
+.flow .flow-n { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.flow li.flow-arrow { flex: 0 0 auto; background: none; padding: 0; justify-content: center; color: var(--muted); font-size: 20px; }
+.flow li.flow-sep { flex: 0 0 12px; background: none; padding: 0; }
+
+/* P&L folds and the changed-only switch (components/PnlTable.tsx). */
+.fold-btn { border: 0; background: none; padding: 0; font-weight: 600; display: inline-flex; gap: 6px; align-items: baseline; }
+.check { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; }

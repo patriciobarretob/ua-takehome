@@ -1,6 +1,7 @@
-// Section 5, sign off: the checklist (every review item resolved, every entry balanced), what carries to
-// next month (the engine's closing balances, deferred and partly shipped items, lines still in Ask Client),
-// and the signature. Signing needs a name and a ready checklist. It writes the closed books first (the
+// Section 5, sign off: the checklist (every review item resolved, every entry balanced; an open item is a
+// link to the next one, not a repeat of the list in section 3), what carries to next month (folded: the
+// engine's closing balances, deferred and partly shipped items, lines still in Ask Client), and the
+// signature. Signing needs a name and a ready checklist. It writes the closed books first (the
 // workbook with the month filled in and a Sign-off tab, lib/closedBooks.ts) and downloads them; only if
 // that worked does it lock the month and record the time. A signed month can download them again; Reopen
 // unlocks it. A month the firm closed in the workbook (View closedIn) has no checklist or signature: it
@@ -9,10 +10,12 @@
 import { useState, type FormEvent } from "react";
 import { BooksError, booksFileName, buildClosedBooks } from "@/lib/closedBooks";
 import { DATA_ROOT, FIRM, TEMPLATE_URL } from "@/lib/config";
-import { monthLabel, when } from "@/lib/format";
+import { count, monthLabel, when } from "@/lib/format";
 import { fmt } from "@/lib/money";
-import { itemKey, stillAskClient, type SignOff as Signature, type SignOffStatus } from "@/lib/review";
+import { stillAskClient, type SignOff as Signature, type SignOffStatus } from "@/lib/review";
+import { cardId, nextOpen } from "@/lib/status";
 import { Balances, closingRows } from "./Balances";
+import { goTo } from "./scroll";
 import type { View } from "./view";
 
 /** The .xlsx media type, so the browser saves the file as a spreadsheet. */
@@ -71,20 +74,20 @@ export function SignOff({ v, status }: { v: View; status: SignOffStatus }) {
   }
 
   const review = v.data.review;
-  const sources = new Map(review.map((item, i) => [itemKey(item, i), item.source_id ?? "month"]));
+  const next = nextOpen(review, status);
   const later = review.filter((i) => i.kind === "deferred" || i.kind === "partial");
   const waiting = stillAskClient(v.lines, v.askClient);
   const changedCount = v.lines.filter((l) => l.was).length;
   const signed = v.state.signoff;
   return (
-    <section id="sign-off" className="panel">
+    <section id="sign-off" className="panel" tabIndex={-1}>
       <h2><span className="n">5</span>Sign off</h2>
       <div className="grid2">
         {v.closedIn ? (
           <div>
             <h3>Closed in the workbook</h3>
             <p>{FIRM} signed off {v.label} in the workbook: {v.closedIn} holds its final entries, so there is nothing to sign here.</p>
-            <p className="muted small">Shown as the reference month: its closing balances below are where {v.next} starts.</p>
+            <p className="muted small">Shown as the reference month: its closing balances, under What carries to {v.next}, are where {v.next} starts.</p>
           </div>
         ) : (
         <div>
@@ -92,8 +95,13 @@ export function SignOff({ v, status }: { v: View; status: SignOffStatus }) {
           <ul className="checklist">
             <li className={status.open.length ? "no" : "yes"}>
               Review items resolved: {status.resolved} of {status.total}
-              {status.open.length ? (
-                <ul>{status.open.map((o) => <li key={o.key}><a href="#needs-you">{sources.get(o.key)}</a>: {o.why}</li>)}</ul>
+              {next ? (
+                <>
+                  {" · "}
+                  <button type="button" className="linkish" onClick={() => goTo(cardId(next.key))}>
+                    {count(status.open.length, "left", "left")}: next is {next.source}
+                  </button>
+                </>
               ) : null}
             </li>
             <li className={status.unbalanced.length ? "no" : "yes"}>
@@ -120,13 +128,13 @@ export function SignOff({ v, status }: { v: View; status: SignOffStatus }) {
             <form className="sign-form" onSubmit={sign}>
               <label>
                 Your name
-                <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
+                <input id="sign-name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
               </label>
               <button type="submit" className="primary" disabled={!status.ready || !name.trim() || busy}>
                 {busy ? "Writing the workbook…" : `Sign off ${v.label}`}
               </button>
               {!status.ready ? (
-                <p className="muted small">Resolve every item in section 3 first.</p>
+                <p className="muted small">Resolve every item in What needs you first.</p>
               ) : v.books ? (
                 <p className="muted small">Signing downloads <code>{fileName}</code>: the workbook with {v.books.entries} and {v.books.pnl} filled in and a Sign-off tab.</p>
               ) : null}
@@ -135,8 +143,13 @@ export function SignOff({ v, status }: { v: View; status: SignOffStatus }) {
           {error ? <p className="bad-text small" role="alert">Not signed: {error}</p> : null}
         </div>
         )}
-        <div>
-          <h3>What carries to {v.next}</h3>
+        <details className="fold carry-fold">
+          <summary>
+            What carries to {v.next}
+            <span className="muted small">
+              {" "}closing balances{later.length ? ` · ${count(later.length, "item")} booked later` : ""}{waiting.length ? ` · ${count(waiting.length, "line")} in Ask Client` : ""}
+            </span>
+          </summary>
           <Balances rows={closingRows(v.data.close.closing)} />
           {later.length ? (
             <>
@@ -161,7 +174,7 @@ export function SignOff({ v, status }: { v: View; status: SignOffStatus }) {
               </ul>
             </>
           ) : null}
-        </div>
+        </details>
       </div>
     </section>
   );

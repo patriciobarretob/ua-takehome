@@ -1,6 +1,8 @@
 "use client";
-// The portal: one month's close as a single story, top to bottom. The run strip says which engine run made
-// the books; then 1 what came in, 2 what the system booked and why, 3 what needs you, 4 the P&L, 5 sign off.
+// The portal: one month's close as a single story, top to bottom. The status header says where the close
+// stands and what to do next (the engine run's details sit behind its "How this was made"); a sticky step
+// bar follows the reader through 1 what came in, 2 what was booked and why, 3 what needs you, 4 the P&L,
+// 5 sign off; and a bar pinned to the bottom keeps the review's progress and next step in reach.
 // Reads the engine's JSON through lib/load.ts (public/data/, or public/preview/ with npm run dev:preview);
 // keeps the accountant's review in localStorage (lib/storage.ts). A month the firm already closed in the
 // workbook (lib/config.ts MONTHS closedIn: April) is shown read-only, as the reference: no review state, no
@@ -21,8 +23,10 @@ import { Booked } from "./Booked";
 import { CameIn } from "./CameIn";
 import { NeedsYou } from "./NeedsYou";
 import { PnlTable } from "./PnlTable";
-import { RunStrip } from "./RunStrip";
 import { SignOff } from "./SignOff";
+import { StatusHeader, type OpenMonth } from "./StatusHeader";
+import { Steps } from "./Steps";
+import { ActionBar } from "./ActionBar";
 import type { View } from "./view";
 
 type MonthMeta = (typeof MONTHS)[number];
@@ -54,6 +58,11 @@ export default function Portal() {
   const priorRes = meta?.prior && results ? results[meta.prior] : null;
   const priorMeta = MONTHS.find((m) => m.key === meta?.prior);
   const prior = priorRes?.ok && priorMeta ? { short: priorMeta.short, pnl: priorRes.data.pnl } : null;
+  // From a closed month, the header offers the month that follows it and is open for review (May from April).
+  const following = MONTHS.find((m) => m.prior === month && m.closedIn == null && results?.[m.key]?.ok);
+  const reviewNext: OpenMonth = following
+    ? { label: following.label, open: () => { setMonth(following.key); window.scrollTo({ top: 0 }); } }
+    : null;
 
   return (
     <>
@@ -82,7 +91,7 @@ export default function Portal() {
         {!results || !res || !meta ? (
           <p className="muted state">Loading…</p>
         ) : res.ok ? (
-          <MonthView key={`${res.data.month}:${res.data.run.run_id}`} data={res.data} meta={meta} prior={prior} />
+          <MonthView key={`${res.data.month}:${res.data.run.run_id}`} data={res.data} meta={meta} prior={prior} reviewNext={reviewNext} />
         ) : res.missing ? (
           <div className="state">
             <h2>{meta.label} is not published yet</h2>
@@ -110,8 +119,14 @@ function MonthNote({ res, closed }: { res: LoadResult; closed: boolean }) {
     : <span className="bad-text small"> cannot be shown</span>;
 }
 
-/** One published month: the review state, the lines with changes, the live P&L, and the five sections. */
-function MonthView({ data, meta, prior }: { data: MonthData; meta: MonthMeta; prior: { short: string; pnl: Pnl } | null }) {
+/** One published month: the review state, the lines with changes, the live P&L, the status header, step bar
+ *  and action bar, and the five sections. reviewNext: the month to open from a closed one's header. */
+function MonthView({ data, meta, prior, reviewNext }: {
+  data: MonthData;
+  meta: MonthMeta;
+  prior: { short: string; pnl: Pnl } | null;
+  reviewNext: OpenMonth;
+}) {
   const key = storageKey(data.month, data.run.run_id);
   const closed = meta.closedIn != null;
   // Lazy init from localStorage is safe here: this view only renders after the fetch, in the browser.
@@ -150,28 +165,17 @@ function MonthView({ data, meta, prior }: { data: MonthData; meta: MonthMeta; pr
     books: meta.books,
   };
   const status = closed ? closedMonthStatus(data.review, lines) : signOffStatus(data.review, state, lines, v.askClient);
-  // Section pills: a closed month shows "closed" in both, never "open" or "ready".
-  const closedPill = <span className="pill ok">closed</span>;
 
   return (
     <>
-      <RunStrip run={data.run} />
-      <nav className="steps" aria-label="Sections">
-        <a href="#came-in">1 Came in</a>
-        <a href="#booked">2 Booked</a>
-        <a href="#needs-you">
-          3 Needs you {closed ? closedPill : status.open.length ? <span className="pill warn">{status.open.length} open</span> : <span className="pill ok">done</span>}
-        </a>
-        <a href="#pnl">4 P&amp;L</a>
-        <a href="#sign-off">
-          5 Sign off {closed ? closedPill : state.signoff ? <span className="pill ok">signed</span> : status.ready ? <span className="pill ok">ready</span> : null}
-        </a>
-      </nav>
+      <StatusHeader v={v} status={status} netIncome={pnl.totals["Net Income"] ?? 0} reviewNext={reviewNext} />
+      <Steps v={v} status={status} />
       <CameIn v={v} />
       <Booked v={v} />
       <NeedsYou v={v} status={status} />
       <PnlTable v={v} pnl={pnl} prior={prior} />
       <SignOff v={v} status={status} />
+      <ActionBar v={v} status={status} />
     </>
   );
 }

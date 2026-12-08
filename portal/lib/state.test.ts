@@ -68,3 +68,31 @@ describe("saved review state", () => {
     expect(loadState("bad", store)).toEqual(EMPTY_STATE);
   });
 });
+
+describe("approving several items at once", () => {
+  const items = [{ key: "3:partial:W-1", lineKeys: ["E-1#0", "E-1#1"] }, { key: "6:match:B-5", lineKeys: [] }];
+  const resolution = { action: "approve" as const, note: "checked dates", at: AT };
+
+  it("gives each item its own approval, and puts their lines back to what the engine booked", () => {
+    let s = reduce(EMPTY_STATE, { type: "change", lineKey: "E-1#1", account: 4000, note: "x" });
+    s = reduce(s, { type: "change", lineKey: "E-9#0", account: 6200, note: "lunch" });
+    s = reduce(s, { type: "resolveMany", items, resolution });
+    expect(s.resolutions).toEqual({ "3:partial:W-1": resolution, "6:match:B-5": resolution });
+    expect(s.resolutions["3:partial:W-1"]).not.toBe(s.resolutions["6:match:B-5"]);
+    expect(Object.keys(s.changes)).toEqual(["E-9#0"]);
+  });
+
+  it("is the same as resolving each one on its card, and each can be undone alone", () => {
+    const many = reduce(EMPTY_STATE, { type: "resolveMany", items, resolution });
+    const one = items.reduce((s, it) => reduce(s, { type: "resolve", key: it.key, resolution, lineKeys: it.lineKeys, changes: {} }), EMPTY_STATE);
+    expect(many).toEqual(one);
+    const undone = reduce(many, { type: "unresolve", key: items[0].key, lineKeys: items[0].lineKeys });
+    expect(Object.keys(undone.resolutions)).toEqual(["6:match:B-5"]);
+  });
+
+  it("a signed-off month ignores it", () => {
+    const signed = reduce(EMPTY_STATE, { type: "signoff", name: "Dana Finch", at: AT });
+    expect(reduce(signed, { type: "resolveMany", items, resolution })).toBe(signed);
+  });
+});
+
