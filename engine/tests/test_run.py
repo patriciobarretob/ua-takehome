@@ -306,6 +306,12 @@ def test_dirty_refusal_depends_on_the_kind_of_run(read, publish_it, paths, refus
     assert message is None if says is None else says in message
 
 
+def test_allow_dirty_runs_a_refused_run_with_a_warning():
+    """--allow-dirty: a live, published run on a dirty tree goes ahead, but still says it is dirty."""
+    refuse, message = run.dirty_refusal("live", True, ["engine/match.py"], allow_dirty=True)
+    assert not refuse and "--allow-dirty" in message and "engine/match.py" in message
+
+
 def test_a_dirty_tree_stops_main_before_any_work(monkeypatch, capsys):
     """run.py --month apr (a publish) exits 4 without running a stage; --no-publish runs with a warning."""
     calls = []

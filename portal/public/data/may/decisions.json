@@ -1,0 +1,6753 @@
+{
+  "K-501": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 3,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-501",
+          "Date": "2026-05-01",
+          "Description": "HARBORVIEW PROPERTIES MAY RENT",
+          "Amount": "-3200"
+        }
+      },
+      {
+        "seq": 167,
+        "ts": "2026-12-08T16:32:53.008+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "model",
+        "why_read": "bank line with no document, card, loan or counterparty match",
+        "tag": "rent",
+        "confidence": "high",
+        "why": "Monthly rent for May paid to the landlord Harborview Properties, same as the April rent payment; the owner's message about early June rent concerns a different payment.",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "HARBORVIEW PROPERTIES MAY RENT"
+          }
+        ],
+        "precedent": "K-401",
+        "call": {
+          "cache": "miss",
+          "model": "claude-opus-5-5",
+          "request_id": "req_011ChpabUoMwakWjLemKpxt2",
+          "attempts": 1,
+          "problems": null,
+          "answered": true
+        }
+      },
+      {
+        "seq": 207,
+        "ts": "2026-12-08T16:32:53.010+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-01",
+        "verdict": "in month"
+      },
+      {
+        "seq": 208,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-15",
+        "verdict": "applies",
+        "why": "Cost of the month it covers"
+      },
+      {
+        "seq": 351,
+        "ts": "2026-12-08T16:32:53.017+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-15: Rent: Cost of the month it covers; covers 2026-05; read as rent by model",
+        "path": "rules"
+      },
+      {
+        "seq": 352,
+        "ts": "2026-12-08T16:32:53.017+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 0.0,
+            "credit": 3200.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 6400,
+            "debit": 3200.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "K-502": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 4,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-502",
+          "Date": "2026-05-02",
+          "Description": "STORE PAYOUT S-0427",
+          "Amount": "2267.83"
+        }
+      },
+      {
+        "seq": 87,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settles",
+        "ref": "S-0427",
+        "target": "payout_in_transit",
+        "ids": [
+          "S-0427"
+        ],
+        "expected": 2267.83,
+        "allocated": 2267.83,
+        "matches": true
+      },
+      {
+        "seq": 89,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settlement_total",
+        "bank": 2267.83,
+        "documents": 2267.83,
+        "matches": true,
+        "allocated": "in full"
+      },
+      {
+        "seq": 209,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-02",
+        "verdict": "in month"
+      },
+      {
+        "seq": 354,
+        "ts": "2026-12-08T16:32:53.017+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-04: Online store sales: Use the sales dates, not the payout date; deposit of payout S-0427, in transit at 2026-04-30",
+        "path": "settlement"
+      },
+      {
+        "seq": 355,
+        "ts": "2026-12-08T16:32:53.017+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 2267.83,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 1050,
+            "debit": 0.0,
+            "credit": 2267.83,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "K-503": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 5,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-503",
+          "Date": "2026-05-04",
+          "Description": "BOXLINE PACKAGING BX-7790",
+          "Amount": "-486"
+        }
+      },
+      {
+        "seq": 90,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settles",
+        "ref": "BX-7790",
+        "target": "open_bill",
+        "ids": [],
+        "expected": 486.0,
+        "allocated": 486.0,
+        "matches": true
+      },
+      {
+        "seq": 91,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settlement_total",
+        "bank": -486.0,
+        "documents": -486.0,
+        "matches": true,
+        "allocated": "in full"
+      },
+      {
+        "seq": 210,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-04",
+        "verdict": "in month"
+      },
+      {
+        "seq": 357,
+        "ts": "2026-12-08T16:32:53.017+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-01: Every entry: Accrual basis; pays open bill BX-7790 carried in from 2026-04-30",
+        "path": "settlement"
+      },
+      {
+        "seq": 358,
+        "ts": "2026-12-08T16:32:53.017+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 0.0,
+            "credit": 486.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 2000,
+            "debit": 486.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "K-504": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 6,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-504",
+          "Date": "2026-05-05",
+          "Description": "HARBOR BEAN IMPORTS HB-2211",
+          "Amount": "-4130"
+        }
+      },
+      {
+        "seq": 92,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settles",
+        "ref": "HB-2211",
+        "target": "open_bill",
+        "ids": [],
+        "expected": 4130.0,
+        "allocated": 4130.0,
+        "matches": true
+      },
+      {
+        "seq": 93,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settlement_total",
+        "bank": -4130.0,
+        "documents": -4130.0,
+        "matches": true,
+        "allocated": "in full"
+      },
+      {
+        "seq": 211,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-05",
+        "verdict": "in month"
+      },
+      {
+        "seq": 360,
+        "ts": "2026-12-08T16:32:53.017+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-01: Every entry: Accrual basis; pays open bill HB-2211 carried in from 2026-04-30",
+        "path": "settlement"
+      },
+      {
+        "seq": 361,
+        "ts": "2026-12-08T16:32:53.017+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 0.0,
+            "credit": 4130.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 2000,
+            "debit": 4130.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "K-505": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 7,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-505",
+          "Date": "2026-05-06",
+          "Description": "STORE PAYOUT S-0501",
+          "Amount": "1598.19"
+        }
+      },
+      {
+        "seq": 94,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settles",
+        "ref": "S-0501",
+        "target": "payout",
+        "ids": [
+          "S-0501"
+        ],
+        "expected": 1598.19,
+        "allocated": 1598.19,
+        "matches": true
+      },
+      {
+        "seq": 96,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settlement_total",
+        "bank": 1598.19,
+        "documents": 1598.19,
+        "matches": true,
+        "allocated": "in full"
+      },
+      {
+        "seq": 212,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-06",
+        "verdict": "in month"
+      },
+      {
+        "seq": 363,
+        "ts": "2026-12-08T16:32:53.017+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-04: Online store sales: Use the sales dates, not the payout date; deposit of payout S-0501",
+        "path": "settlement"
+      },
+      {
+        "seq": 364,
+        "ts": "2026-12-08T16:32:53.017+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 1598.19,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 1050,
+            "debit": 0.0,
+            "credit": 1598.19,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "K-506": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 8,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-506",
+          "Date": "2026-05-07",
+          "Description": "MARLOW GROCERS W-1045",
+          "Amount": "2310"
+        }
+      },
+      {
+        "seq": 97,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settles",
+        "ref": "W-1045",
+        "target": "open_invoice",
+        "ids": [],
+        "expected": 2310.0,
+        "allocated": 2310.0,
+        "matches": true
+      },
+      {
+        "seq": 98,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settlement_total",
+        "bank": 2310.0,
+        "documents": 2310.0,
+        "matches": true,
+        "allocated": "in full"
+      },
+      {
+        "seq": 213,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-07",
+        "verdict": "in month"
+      },
+      {
+        "seq": 366,
+        "ts": "2026-12-08T16:32:53.017+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-01: Every entry: Accrual basis; collects open invoice W-1045 carried in from 2026-04-30",
+        "path": "settlement"
+      },
+      {
+        "seq": 367,
+        "ts": "2026-12-08T16:32:53.017+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 2310.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 1100,
+            "debit": 0.0,
+            "credit": 2310.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "K-507": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 9,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-507",
+          "Date": "2026-05-08",
+          "Description": "JUNIPER CAFE W-1049",
+          "Amount": "1440"
+        }
+      },
+      {
+        "seq": 99,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settles",
+        "ref": "W-1049",
+        "target": "open_invoice",
+        "ids": [],
+        "expected": 1440.0,
+        "allocated": 1440.0,
+        "matches": true
+      },
+      {
+        "seq": 100,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settlement_total",
+        "bank": 1440.0,
+        "documents": 1440.0,
+        "matches": true,
+        "allocated": "in full"
+      },
+      {
+        "seq": 214,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-08",
+        "verdict": "in month"
+      },
+      {
+        "seq": 369,
+        "ts": "2026-12-08T16:32:53.017+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-01: Every entry: Accrual basis; collects open invoice W-1049 carried in from 2026-04-30",
+        "path": "settlement"
+      },
+      {
+        "seq": 370,
+        "ts": "2026-12-08T16:32:53.017+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 1440.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 1100,
+            "debit": 0.0,
+            "credit": 1440.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "K-508": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 10,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-508",
+          "Date": "2026-05-11",
+          "Description": "EQUIPMENT LOAN PAYMENT",
+          "Amount": "-760"
+        }
+      },
+      {
+        "seq": 137,
+        "ts": "2026-12-08T16:32:38.082+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "loan_payment",
+        "balance_before": 23420.0
+      },
+      {
+        "seq": 215,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-11",
+        "verdict": "in month"
+      },
+      {
+        "seq": 216,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "C-02",
+        "verdict": "applies",
+        "why": "Interest $180, Equipment Loan $580"
+      },
+      {
+        "seq": 372,
+        "ts": "2026-12-08T16:32:53.017+00:00",
+        "stage": "compute",
+        "step": "math",
+        "formula": "9.00% / 12 on balance 23,420.00 = interest 175.65; principal 760.00 - 175.65 = 584.35",
+        "balance_before": 23420.0,
+        "interest": 175.65,
+        "principal": 584.35
+      },
+      {
+        "seq": 373,
+        "ts": "2026-12-08T16:32:53.017+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Computation",
+        "reason": "C-02: 9.00% / 12 on balance 23,420.00 = interest 175.65; principal 760.00 - 175.65 = 584.35",
+        "path": "rules"
+      },
+      {
+        "seq": 374,
+        "ts": "2026-12-08T16:32:53.017+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 0.0,
+            "credit": 760.0,
+            "decided_by": "Computation"
+          },
+          {
+            "account": 6150,
+            "debit": 175.65,
+            "credit": 0.0,
+            "decided_by": "Computation"
+          },
+          {
+            "account": 2500,
+            "debit": 584.35,
+            "credit": 0.0,
+            "decided_by": "Computation"
+          }
+        ]
+      }
+    ]
+  },
+  "K-509": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 11,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-509",
+          "Date": "2026-05-11",
+          "Description": "ALDER & FINCH AF-0426",
+          "Amount": "-650"
+        }
+      },
+      {
+        "seq": 101,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settles",
+        "ref": "AF-0426",
+        "target": "open_bill",
+        "ids": [],
+        "expected": 650.0,
+        "allocated": 650.0,
+        "matches": true
+      },
+      {
+        "seq": 102,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settlement_total",
+        "bank": -650.0,
+        "documents": -650.0,
+        "matches": true,
+        "allocated": "in full"
+      },
+      {
+        "seq": 217,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-11",
+        "verdict": "in month"
+      },
+      {
+        "seq": 376,
+        "ts": "2026-12-08T16:32:53.018+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-01: Every entry: Accrual basis; pays open bill AF-0426 carried in from 2026-04-30",
+        "path": "settlement"
+      },
+      {
+        "seq": 377,
+        "ts": "2026-12-08T16:32:53.018+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 0.0,
+            "credit": 650.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 2000,
+            "debit": 650.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "K-510": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 12,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-510",
+          "Date": "2026-05-12",
+          "Description": "CARD PAYMENT 5512",
+          "Amount": "-4321.98"
+        }
+      },
+      {
+        "seq": 138,
+        "ts": "2026-12-08T16:32:38.082+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "card_payment",
+        "card_ending": "5512",
+        "statement_balance": 4321.98,
+        "pays_full_balance": true
+      },
+      {
+        "seq": 218,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-12",
+        "verdict": "in month"
+      },
+      {
+        "seq": 219,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-11",
+        "verdict": "applies",
+        "why": "Card payments are transfers (owner money and personal spending go to Owner Draws and Contributions)"
+      },
+      {
+        "seq": 379,
+        "ts": "2026-12-08T16:32:53.018+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-11: Card payments and owner money: Card payments are transfers (owner money and personal spending go to Owner Draws and Contributions); pays the card ending 5512",
+        "path": "rules"
+      },
+      {
+        "seq": 380,
+        "ts": "2026-12-08T16:32:53.018+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 0.0,
+            "credit": 4321.98,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 2100,
+            "debit": 4321.98,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "K-511": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 13,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-511",
+          "Date": "2026-05-13",
+          "Description": "STORE PAYOUT S-0504",
+          "Amount": "4017.39"
+        }
+      },
+      {
+        "seq": 103,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settles",
+        "ref": "S-0504",
+        "target": "payout",
+        "ids": [
+          "S-0504"
+        ],
+        "expected": 4017.39,
+        "allocated": 4017.39,
+        "matches": true
+      },
+      {
+        "seq": 105,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settlement_total",
+        "bank": 4017.39,
+        "documents": 4017.39,
+        "matches": true,
+        "allocated": "in full"
+      },
+      {
+        "seq": 220,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-13",
+        "verdict": "in month"
+      },
+      {
+        "seq": 382,
+        "ts": "2026-12-08T16:32:53.018+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-04: Online store sales: Use the sales dates, not the payout date; deposit of payout S-0504",
+        "path": "settlement"
+      },
+      {
+        "seq": 383,
+        "ts": "2026-12-08T16:32:53.018+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 4017.39,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 1050,
+            "debit": 0.0,
+            "credit": 4017.39,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "K-512": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 14,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-512",
+          "Date": "2026-05-14",
+          "Description": "MILLSTONE EQUIPMENT ME-302",
+          "Amount": "-2620"
+        }
+      },
+      {
+        "seq": 106,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settles",
+        "ref": "ME-302",
+        "target": "open_bill",
+        "ids": [],
+        "expected": 2620.0,
+        "allocated": 2620.0,
+        "matches": true
+      },
+      {
+        "seq": 107,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settlement_total",
+        "bank": -2620.0,
+        "documents": -2620.0,
+        "matches": true,
+        "allocated": "in full"
+      },
+      {
+        "seq": 221,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-14",
+        "verdict": "in month"
+      },
+      {
+        "seq": 385,
+        "ts": "2026-12-08T16:32:53.018+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-01: Every entry: Accrual basis; pays open bill ME-302 carried in from 2026-04-30",
+        "path": "settlement"
+      },
+      {
+        "seq": 386,
+        "ts": "2026-12-08T16:32:53.018+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 0.0,
+            "credit": 2620.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 2000,
+            "debit": 2620.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "K-513": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 15,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-513",
+          "Date": "2026-05-15",
+          "Description": "CASCADE POWER CP-0426",
+          "Amount": "-432"
+        }
+      },
+      {
+        "seq": 108,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settles",
+        "ref": "CP-0426",
+        "target": "bill",
+        "ids": [
+          "B-502"
+        ],
+        "expected": 432.0,
+        "allocated": 432.0,
+        "matches": true
+      },
+      {
+        "seq": 110,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settlement_total",
+        "bank": -432.0,
+        "documents": -432.0,
+        "matches": true,
+        "allocated": "in full"
+      },
+      {
+        "seq": 222,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-15",
+        "verdict": "in month"
+      },
+      {
+        "seq": 388,
+        "ts": "2026-12-08T16:32:53.018+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-01: Every entry: Accrual basis; pays bill CP-0426 of this month",
+        "path": "settlement"
+      },
+      {
+        "seq": 389,
+        "ts": "2026-12-08T16:32:53.018+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 0.0,
+            "credit": 432.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 2000,
+            "debit": 432.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "K-514": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 16,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-514",
+          "Date": "2026-05-18",
+          "Description": "TRANSFER TO N REYES",
+          "Amount": "-1500"
+        }
+      },
+      {
+        "seq": 139,
+        "ts": "2026-12-08T16:32:38.082+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "counterparty",
+        "name": "N Reyes"
+      },
+      {
+        "seq": 223,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-18",
+        "verdict": "in month"
+      },
+      {
+        "seq": 224,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "C-04",
+        "verdict": "applies",
+        "why": "Owner Draws and Contributions"
+      },
+      {
+        "seq": 225,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-11",
+        "verdict": "outranked",
+        "why": "C-04 takes precedence (R-02)"
+      },
+      {
+        "seq": 391,
+        "ts": "2026-12-08T16:32:53.018+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Correction",
+        "reason": "C-04: Every transfer to/from N Reyes: Owner Draws and Contributions",
+        "path": "rules"
+      },
+      {
+        "seq": 392,
+        "ts": "2026-12-08T16:32:53.018+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 0.0,
+            "credit": 1500.0,
+            "decided_by": "Correction"
+          },
+          {
+            "account": 3000,
+            "debit": 1500.0,
+            "credit": 0.0,
+            "decided_by": "Correction"
+          }
+        ]
+      }
+    ]
+  },
+  "K-515": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 17,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-515",
+          "Date": "2026-05-19",
+          "Description": "HARBOR BEAN IMPORTS HB-2217",
+          "Amount": "-5900"
+        }
+      },
+      {
+        "seq": 111,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settles",
+        "ref": "HB-2217",
+        "target": "bill",
+        "ids": [
+          "B-501"
+        ],
+        "expected": 5900.0,
+        "allocated": 5900.0,
+        "matches": true
+      },
+      {
+        "seq": 113,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settlement_total",
+        "bank": -5900.0,
+        "documents": -5900.0,
+        "matches": true,
+        "allocated": "in full"
+      },
+      {
+        "seq": 226,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-19",
+        "verdict": "in month"
+      },
+      {
+        "seq": 394,
+        "ts": "2026-12-08T16:32:53.018+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-01: Every entry: Accrual basis; pays bill HB-2217 of this month",
+        "path": "settlement"
+      },
+      {
+        "seq": 395,
+        "ts": "2026-12-08T16:32:53.018+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 0.0,
+            "credit": 5900.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 2000,
+            "debit": 5900.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "K-516": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 18,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-516",
+          "Date": "2026-05-20",
+          "Description": "STORE PAYOUT S-0511",
+          "Amount": "3585.42"
+        }
+      },
+      {
+        "seq": 114,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settles",
+        "ref": "S-0511",
+        "target": "payout",
+        "ids": [
+          "S-0511"
+        ],
+        "expected": 3585.42,
+        "allocated": 3585.42,
+        "matches": true
+      },
+      {
+        "seq": 116,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settlement_total",
+        "bank": 3585.42,
+        "documents": 3585.42,
+        "matches": true,
+        "allocated": "in full"
+      },
+      {
+        "seq": 227,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-20",
+        "verdict": "in month"
+      },
+      {
+        "seq": 397,
+        "ts": "2026-12-08T16:32:53.018+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-04: Online store sales: Use the sales dates, not the payout date; deposit of payout S-0511",
+        "path": "settlement"
+      },
+      {
+        "seq": 398,
+        "ts": "2026-12-08T16:32:53.018+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 3585.42,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 1050,
+            "debit": 0.0,
+            "credit": 3585.42,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "K-517": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 19,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-517",
+          "Date": "2026-05-20",
+          "Description": "BIRCH HOTEL W-1050",
+          "Amount": "2040"
+        }
+      },
+      {
+        "seq": 117,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settles",
+        "ref": "W-1050",
+        "target": "invoice",
+        "ids": [
+          "W-1050"
+        ],
+        "expected": 2040.0,
+        "allocated": 2040.0,
+        "matches": true
+      },
+      {
+        "seq": 119,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settlement_total",
+        "bank": 2040.0,
+        "documents": 2040.0,
+        "matches": true,
+        "allocated": "in full"
+      },
+      {
+        "seq": 228,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-20",
+        "verdict": "in month"
+      },
+      {
+        "seq": 400,
+        "ts": "2026-12-08T16:32:53.018+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-01: Every entry: Accrual basis; collects invoice W-1050",
+        "path": "settlement"
+      },
+      {
+        "seq": 401,
+        "ts": "2026-12-08T16:32:53.019+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 2040.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 1100,
+            "debit": 0.0,
+            "credit": 2040.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "K-518": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 20,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-518",
+          "Date": "2026-05-21",
+          "Description": "ONLINE TRANSFER REF 88213",
+          "Amount": "1840"
+        }
+      },
+      {
+        "seq": 168,
+        "ts": "2026-12-08T16:32:53.008+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "model",
+        "why_read": "bank line with no document, card, loan or counterparty match",
+        "tag": "unknown",
+        "confidence": "low",
+        "why": "The row is an incoming online transfer with only a reference number, no open document matches it, and the only nearby message is about a Toyland purchase, not this deposit.",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "ONLINE TRANSFER REF 88213"
+          }
+        ],
+        "question": "On 2026-05-21 the business received $1,840.00 by \"ONLINE TRANSFER REF 88213\". Who sent this money and what was it for (for example, a wholesale customer paying ahead of an order, or the owner putting money into the business)?",
+        "call": {
+          "cache": "miss",
+          "model": "claude-opus-5-5",
+          "request_id": "req_011ChpabV4zC4C1bmWTWwP1Z",
+          "attempts": 1,
+          "problems": null,
+          "answered": true
+        }
+      },
+      {
+        "seq": 229,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-21",
+        "verdict": "in month"
+      },
+      {
+        "seq": 230,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-14",
+        "verdict": "applies",
+        "why": "read as unknown with low confidence"
+      },
+      {
+        "seq": 403,
+        "ts": "2026-12-08T16:32:53.019+00:00",
+        "stage": "compute",
+        "step": "flag",
+        "review": "ask_client",
+        "message": "On 2026-05-21 the business received $1,840.00 by \"ONLINE TRANSFER REF 88213\". Who sent this money and what was it for (for example, a wholesale customer paying ahead of an order, or the owner putting money into the business)?"
+      },
+      {
+        "seq": 404,
+        "ts": "2026-12-08T16:32:53.019+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Ask Client",
+        "reason": "R-14: We do not know what it is: Record it in Ask Client (balance sheet) and write the question.; low confidence, below high; read as unknown by model",
+        "path": "unsure"
+      },
+      {
+        "seq": 405,
+        "ts": "2026-12-08T16:32:53.019+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 1840.0,
+            "credit": 0.0,
+            "decided_by": "Ask Client"
+          },
+          {
+            "account": 1900,
+            "debit": 0.0,
+            "credit": 1840.0,
+            "decided_by": "Ask Client"
+          }
+        ]
+      }
+    ]
+  },
+  "K-519": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 21,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-519",
+          "Date": "2026-05-22",
+          "Description": "BOXLINE PACKAGING BX-7815",
+          "Amount": "-486"
+        }
+      },
+      {
+        "seq": 120,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settles",
+        "ref": "BX-7815",
+        "target": "bill",
+        "ids": [
+          "B-503"
+        ],
+        "expected": 486.0,
+        "allocated": 486.0,
+        "matches": true
+      },
+      {
+        "seq": 122,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settlement_total",
+        "bank": -486.0,
+        "documents": -486.0,
+        "matches": true,
+        "allocated": "in full"
+      },
+      {
+        "seq": 231,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-22",
+        "verdict": "in month"
+      },
+      {
+        "seq": 407,
+        "ts": "2026-12-08T16:32:53.019+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-01: Every entry: Accrual basis; pays bill BX-7815 of this month",
+        "path": "settlement"
+      },
+      {
+        "seq": 408,
+        "ts": "2026-12-08T16:32:53.019+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 0.0,
+            "credit": 486.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 2000,
+            "debit": 486.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "K-520": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 22,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-520",
+          "Date": "2026-05-22",
+          "Description": "BOXLINE PACKAGING BX-7816",
+          "Amount": "-486"
+        }
+      },
+      {
+        "seq": 123,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settles",
+        "ref": "BX-7816",
+        "target": "bill",
+        "ids": [
+          "B-504"
+        ],
+        "expected": 486.0,
+        "allocated": 486.0,
+        "matches": true
+      },
+      {
+        "seq": 125,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settlement_total",
+        "bank": -486.0,
+        "documents": -486.0,
+        "matches": true,
+        "allocated": "in full"
+      },
+      {
+        "seq": 232,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-22",
+        "verdict": "in month"
+      },
+      {
+        "seq": 410,
+        "ts": "2026-12-08T16:32:53.019+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-01: Every entry: Accrual basis; pays bill BX-7816 of this month",
+        "path": "settlement"
+      },
+      {
+        "seq": 411,
+        "ts": "2026-12-08T16:32:53.019+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 0.0,
+            "credit": 486.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 2000,
+            "debit": 486.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "K-521": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 23,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-521",
+          "Date": "2026-05-26",
+          "Description": "JUNIPER CAFE W-1051",
+          "Amount": "1610"
+        }
+      },
+      {
+        "seq": 126,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settles",
+        "ref": "W-1051",
+        "target": "invoice",
+        "ids": [
+          "W-1051"
+        ],
+        "expected": 1610.0,
+        "allocated": 1610.0,
+        "matches": true
+      },
+      {
+        "seq": 128,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settlement_total",
+        "bank": 1610.0,
+        "documents": 1610.0,
+        "matches": true,
+        "allocated": "in full"
+      },
+      {
+        "seq": 233,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-26",
+        "verdict": "in month"
+      },
+      {
+        "seq": 413,
+        "ts": "2026-12-08T16:32:53.019+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-01: Every entry: Accrual basis; collects invoice W-1051",
+        "path": "settlement"
+      },
+      {
+        "seq": 414,
+        "ts": "2026-12-08T16:32:53.019+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 1610.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 1100,
+            "debit": 0.0,
+            "credit": 1610.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "K-522": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 24,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-522",
+          "Date": "2026-05-27",
+          "Description": "STORE PAYOUT S-0518",
+          "Amount": "3789.32"
+        }
+      },
+      {
+        "seq": 129,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settles",
+        "ref": "S-0518",
+        "target": "payout",
+        "ids": [
+          "S-0518"
+        ],
+        "expected": 3789.32,
+        "allocated": 3789.32,
+        "matches": true
+      },
+      {
+        "seq": 131,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settlement_total",
+        "bank": 3789.32,
+        "documents": 3789.32,
+        "matches": true,
+        "allocated": "in full"
+      },
+      {
+        "seq": 234,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-27",
+        "verdict": "in month"
+      },
+      {
+        "seq": 416,
+        "ts": "2026-12-08T16:32:53.019+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-04: Online store sales: Use the sales dates, not the payout date; deposit of payout S-0518",
+        "path": "settlement"
+      },
+      {
+        "seq": 417,
+        "ts": "2026-12-08T16:32:53.019+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 3789.32,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 1050,
+            "debit": 0.0,
+            "credit": 3789.32,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "K-523": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 25,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-523",
+          "Date": "2026-05-28",
+          "Description": "BIRCH HOTEL DEPOSIT JUNE EVENT ORDER",
+          "Amount": "1000"
+        }
+      },
+      {
+        "seq": 169,
+        "ts": "2026-12-08T16:32:53.008+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "model",
+        "why_read": "bank line with no document, card, loan or counterparty match",
+        "tag": "customer_deposit",
+        "confidence": "high",
+        "why": "Money in from Birch Hotel described as a deposit on a June event order, so it was paid before the order shipped.",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "BIRCH HOTEL DEPOSIT JUNE EVENT ORDER"
+          }
+        ],
+        "call": {
+          "cache": "miss",
+          "model": "claude-opus-5-5",
+          "request_id": "req_011ChpabVM76ddpAc7nKXSTV",
+          "attempts": 1,
+          "problems": null,
+          "answered": true
+        }
+      },
+      {
+        "seq": 235,
+        "ts": "2026-12-08T16:32:53.011+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-28",
+        "verdict": "in month"
+      },
+      {
+        "seq": 236,
+        "ts": "2026-12-08T16:32:53.012+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-03",
+        "verdict": "applies",
+        "why": "Income when shipped (money received before shipment goes to Customer Deposits)"
+      },
+      {
+        "seq": 419,
+        "ts": "2026-12-08T16:32:53.019+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-03: Wholesale sales: Income when shipped (money received before shipment goes to Customer Deposits); paid before shipment: Customer Deposits; read as customer_deposit by model",
+        "path": "rules"
+      },
+      {
+        "seq": 420,
+        "ts": "2026-12-08T16:32:53.019+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 1000.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 2300,
+            "debit": 0.0,
+            "credit": 1000.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "K-524": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 26,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-524",
+          "Date": "2026-05-28",
+          "Description": "BRIGHTLINE ROASTER BR-131",
+          "Amount": "-2760"
+        }
+      },
+      {
+        "seq": 132,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settles",
+        "ref": "BR-131",
+        "target": "bill",
+        "ids": [
+          "B-509"
+        ],
+        "expected": 2760.0,
+        "allocated": 2760.0,
+        "matches": true
+      },
+      {
+        "seq": 134,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settlement_total",
+        "bank": -2760.0,
+        "documents": -2760.0,
+        "matches": true,
+        "allocated": "in full"
+      },
+      {
+        "seq": 237,
+        "ts": "2026-12-08T16:32:53.012+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-28",
+        "verdict": "in month"
+      },
+      {
+        "seq": 422,
+        "ts": "2026-12-08T16:32:53.019+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-01: Every entry: Accrual basis; pays bill BR-131 of this month",
+        "path": "settlement"
+      },
+      {
+        "seq": 423,
+        "ts": "2026-12-08T16:32:53.019+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 0.0,
+            "credit": 2760.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 2000,
+            "debit": 2760.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "K-525": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 27,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-525",
+          "Date": "2026-05-29",
+          "Description": "HARBORVIEW PROPERTIES JUN RENT",
+          "Amount": "-3350"
+        }
+      },
+      {
+        "seq": 170,
+        "ts": "2026-12-08T16:32:53.008+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "model",
+        "why_read": "bank line with no document, card, loan or counterparty match",
+        "tag": "rent",
+        "confidence": "high",
+        "why": "The owner confirms this payment to Harborview Properties is the June rent paid early, at the new rent of $3,350, matching how April rent was booked.",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "HARBORVIEW PROPERTIES JUN RENT"
+          },
+          {
+            "source": "M-506",
+            "quote": "Harborview wanted June early, so rent went out today. New rent is $3,350."
+          }
+        ],
+        "precedent": "K-401",
+        "call": {
+          "cache": "miss",
+          "model": "claude-opus-5-5",
+          "request_id": "req_011ChpabYhGENU4P9L3pgkrf",
+          "attempts": 1,
+          "problems": null,
+          "answered": true
+        }
+      },
+      {
+        "seq": 238,
+        "ts": "2026-12-08T16:32:53.012+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-29",
+        "verdict": "in month"
+      },
+      {
+        "seq": 239,
+        "ts": "2026-12-08T16:32:53.012+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-15",
+        "verdict": "applies",
+        "why": "Cost of the month it covers"
+      },
+      {
+        "seq": 425,
+        "ts": "2026-12-08T16:32:53.019+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-15: Rent: Cost of the month it covers; covers 2026-06: Prepaid Expenses until then; read as rent by model, M-506",
+        "path": "rules"
+      },
+      {
+        "seq": 426,
+        "ts": "2026-12-08T16:32:53.019+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 0.0,
+            "credit": 3350.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 1200,
+            "debit": 3350.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "K-526": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 28,
+        "ts": "2026-12-08T16:32:38.078+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bank",
+        "raw": {
+          "ID": "K-526",
+          "Date": "2026-05-29",
+          "Description": "MONTHLY ACCOUNT FEE",
+          "Amount": "-18"
+        }
+      },
+      {
+        "seq": 171,
+        "ts": "2026-12-08T16:32:53.008+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "alias",
+        "why_read": "bank line with no document, card, loan or counterparty match",
+        "tag": "bank_fee",
+        "alias": "V-account_fee",
+        "vendor": "Monthly Account Fee",
+        "confidence": "high",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "MONTHLY ACCOUNT FEE"
+          }
+        ],
+        "why": "vendor alias V-account_fee: MONTHLY ACCOUNT FEE is bank_fee (Bank account, card processing or payment service fees)"
+      },
+      {
+        "seq": 240,
+        "ts": "2026-12-08T16:32:53.012+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-29",
+        "verdict": "in month"
+      },
+      {
+        "seq": 241,
+        "ts": "2026-12-08T16:32:53.012+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "T-bank_fee",
+        "verdict": "applies",
+        "why": "no rule or correction covers bank_fee: standing default 6300 Payment and Bank Fees"
+      },
+      {
+        "seq": 428,
+        "ts": "2026-12-08T16:32:53.019+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Tag",
+        "reason": "T-bank_fee: bank_fee -> 6300 Payment and Bank Fees; read as bank_fee by alias V-account_fee",
+        "path": "rules"
+      },
+      {
+        "seq": 429,
+        "ts": "2026-12-08T16:32:53.019+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1000,
+            "debit": 0.0,
+            "credit": 18.0,
+            "decided_by": "Tag"
+          },
+          {
+            "account": 6300,
+            "debit": 18.0,
+            "credit": 0.0,
+            "decided_by": "Tag"
+          }
+        ]
+      }
+    ]
+  },
+  "CC-501": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 29,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Card",
+        "raw": {
+          "ID": "CC-501",
+          "Date": "2026-05-02",
+          "Description": "SHIPLANE POSTAGE",
+          "Amount": "226.4"
+        }
+      },
+      {
+        "seq": 172,
+        "ts": "2026-12-08T16:32:53.008+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "alias",
+        "why_read": "card charge: only the description says what it is",
+        "tag": "outbound_freight",
+        "alias": "V-shiplane",
+        "vendor": "Shiplane",
+        "confidence": "high",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "SHIPLANE"
+          }
+        ],
+        "why": "vendor alias V-shiplane: SHIPLANE is outbound_freight (Postage, couriers or freight that ship orders out to customers)"
+      },
+      {
+        "seq": 242,
+        "ts": "2026-12-08T16:32:53.012+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-02",
+        "verdict": "in month"
+      },
+      {
+        "seq": 243,
+        "ts": "2026-12-08T16:32:53.012+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "T-outbound_freight",
+        "verdict": "applies",
+        "why": "no rule or correction covers outbound_freight: standing default 5200 Shipping and Fulfillment"
+      },
+      {
+        "seq": 431,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Tag",
+        "reason": "T-outbound_freight: outbound_freight -> 5200 Shipping and Fulfillment; read as outbound_freight by alias V-shiplane",
+        "path": "rules"
+      },
+      {
+        "seq": 432,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 5200,
+            "debit": 226.4,
+            "credit": 0.0,
+            "decided_by": "Tag"
+          },
+          {
+            "account": 2100,
+            "debit": 0.0,
+            "credit": 226.4,
+            "decided_by": "Tag"
+          }
+        ]
+      }
+    ]
+  },
+  "CC-502": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 30,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Card",
+        "raw": {
+          "ID": "CC-502",
+          "Date": "2026-05-04",
+          "Description": "PIXELCART STORE PLAN",
+          "Amount": "79"
+        }
+      },
+      {
+        "seq": 173,
+        "ts": "2026-12-08T16:32:53.008+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "alias",
+        "why_read": "card charge: only the description says what it is",
+        "tag": "software_subscription",
+        "alias": "V-pixelcart",
+        "vendor": "Pixelcart",
+        "confidence": "high",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "PIXELCART"
+          }
+        ],
+        "why": "vendor alias V-pixelcart: PIXELCART is software_subscription (Software, apps, hosting, domains or online services billed as a plan)"
+      },
+      {
+        "seq": 244,
+        "ts": "2026-12-08T16:32:53.012+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-04",
+        "verdict": "in month"
+      },
+      {
+        "seq": 245,
+        "ts": "2026-12-08T16:32:53.012+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "T-software_subscription",
+        "verdict": "applies",
+        "why": "no rule or correction covers software_subscription: standing default 6500 Software"
+      },
+      {
+        "seq": 434,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Tag",
+        "reason": "T-software_subscription: software_subscription -> 6500 Software; read as software_subscription by alias V-pixelcart",
+        "path": "rules"
+      },
+      {
+        "seq": 435,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 6500,
+            "debit": 79.0,
+            "credit": 0.0,
+            "decided_by": "Tag"
+          },
+          {
+            "account": 2100,
+            "debit": 0.0,
+            "credit": 79.0,
+            "decided_by": "Tag"
+          }
+        ]
+      }
+    ]
+  },
+  "CC-503": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 31,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Card",
+        "raw": {
+          "ID": "CC-503",
+          "Date": "2026-05-05",
+          "Description": "SOCIALREACH ADS",
+          "Amount": "690"
+        }
+      },
+      {
+        "seq": 174,
+        "ts": "2026-12-08T16:32:53.008+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "alias",
+        "why_read": "card charge: only the description says what it is",
+        "tag": "advertising",
+        "alias": "V-socialreach",
+        "vendor": "Socialreach",
+        "confidence": "high",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "SOCIALREACH"
+          }
+        ],
+        "why": "vendor alias V-socialreach: SOCIALREACH is advertising (Paid ads and marketing campaigns)"
+      },
+      {
+        "seq": 246,
+        "ts": "2026-12-08T16:32:53.012+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-05",
+        "verdict": "in month"
+      },
+      {
+        "seq": 247,
+        "ts": "2026-12-08T16:32:53.012+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "T-advertising",
+        "verdict": "applies",
+        "why": "no rule or correction covers advertising: standing default 6000 Advertising"
+      },
+      {
+        "seq": 437,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Tag",
+        "reason": "T-advertising: advertising -> 6000 Advertising; read as advertising by alias V-socialreach",
+        "path": "rules"
+      },
+      {
+        "seq": 438,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 6000,
+            "debit": 690.0,
+            "credit": 0.0,
+            "decided_by": "Tag"
+          },
+          {
+            "account": 2100,
+            "debit": 0.0,
+            "credit": 690.0,
+            "decided_by": "Tag"
+          }
+        ]
+      }
+    ]
+  },
+  "CC-504": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 32,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Card",
+        "raw": {
+          "ID": "CC-504",
+          "Date": "2026-05-07",
+          "Description": "PINE & PAPER",
+          "Amount": "94.15"
+        }
+      },
+      {
+        "seq": 175,
+        "ts": "2026-12-08T16:32:53.008+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "alias",
+        "why_read": "card charge: only the description says what it is",
+        "tag": "office_supplies",
+        "alias": "V-pine_paper",
+        "vendor": "Pine & Paper",
+        "confidence": "high",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "PINE & PAPER"
+          }
+        ],
+        "why": "vendor alias V-pine_paper: PINE & PAPER is office_supplies (Office and break-room supplies and small items for running the business)"
+      },
+      {
+        "seq": 248,
+        "ts": "2026-12-08T16:32:53.012+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-07",
+        "verdict": "in month"
+      },
+      {
+        "seq": 249,
+        "ts": "2026-12-08T16:32:53.012+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "T-office_supplies",
+        "verdict": "applies",
+        "why": "no rule or correction covers office_supplies: standing default 6250 Office Supplies"
+      },
+      {
+        "seq": 440,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Tag",
+        "reason": "T-office_supplies: office_supplies -> 6250 Office Supplies; read as office_supplies by alias V-pine_paper",
+        "path": "rules"
+      },
+      {
+        "seq": 441,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 6250,
+            "debit": 94.15,
+            "credit": 0.0,
+            "decided_by": "Tag"
+          },
+          {
+            "account": 2100,
+            "debit": 0.0,
+            "credit": 94.15,
+            "decided_by": "Tag"
+          }
+        ]
+      }
+    ]
+  },
+  "CC-505": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 33,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Card",
+        "raw": {
+          "ID": "CC-505",
+          "Date": "2026-05-09",
+          "Description": "SHIPLANE POSTAGE",
+          "Amount": "205.8"
+        }
+      },
+      {
+        "seq": 176,
+        "ts": "2026-12-08T16:32:53.008+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "alias",
+        "why_read": "card charge: only the description says what it is",
+        "tag": "outbound_freight",
+        "alias": "V-shiplane",
+        "vendor": "Shiplane",
+        "confidence": "high",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "SHIPLANE"
+          }
+        ],
+        "why": "vendor alias V-shiplane: SHIPLANE is outbound_freight (Postage, couriers or freight that ship orders out to customers)"
+      },
+      {
+        "seq": 250,
+        "ts": "2026-12-08T16:32:53.012+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-09",
+        "verdict": "in month"
+      },
+      {
+        "seq": 251,
+        "ts": "2026-12-08T16:32:53.012+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "T-outbound_freight",
+        "verdict": "applies",
+        "why": "no rule or correction covers outbound_freight: standing default 5200 Shipping and Fulfillment"
+      },
+      {
+        "seq": 443,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Tag",
+        "reason": "T-outbound_freight: outbound_freight -> 5200 Shipping and Fulfillment; read as outbound_freight by alias V-shiplane",
+        "path": "rules"
+      },
+      {
+        "seq": 444,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 5200,
+            "debit": 205.8,
+            "credit": 0.0,
+            "decided_by": "Tag"
+          },
+          {
+            "account": 2100,
+            "debit": 0.0,
+            "credit": 205.8,
+            "decided_by": "Tag"
+          }
+        ]
+      }
+    ]
+  },
+  "CC-506": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 34,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Card",
+        "raw": {
+          "ID": "CC-506",
+          "Date": "2026-05-11",
+          "Description": "PINGMAIL SMS",
+          "Amount": "89"
+        }
+      },
+      {
+        "seq": 177,
+        "ts": "2026-12-08T16:32:53.008+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "model",
+        "why_read": "card charge: only the description says what it is",
+        "tag": "software_subscription",
+        "confidence": "high",
+        "why": "This is the first of two identical Pingmail SMS charges on May 11 (CC-507 is the refundable repeat), so it is the regular SMS service plan, booked to Software in April as well.",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "PINGMAIL SMS"
+          },
+          {
+            "source": "M-501",
+            "quote": "Pingmail charged us twice on the 11th. They said the second $89 comes back in June."
+          }
+        ],
+        "precedent": "CC-417",
+        "call": {
+          "cache": "miss",
+          "model": "claude-opus-5-5",
+          "request_id": "req_011Chpab9mdNT85o1SFXMtWb",
+          "attempts": 1,
+          "problems": null,
+          "answered": true
+        }
+      },
+      {
+        "seq": 252,
+        "ts": "2026-12-08T16:32:53.012+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-11",
+        "verdict": "in month"
+      },
+      {
+        "seq": 253,
+        "ts": "2026-12-08T16:32:53.012+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "C-13",
+        "verdict": "not in force",
+        "why": "effective 2026-06-01, after this line's date 2026-05-11"
+      },
+      {
+        "seq": 254,
+        "ts": "2026-12-08T16:32:53.012+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "T-software_subscription",
+        "verdict": "applies",
+        "why": "no rule or correction covers software_subscription: standing default 6500 Software"
+      },
+      {
+        "seq": 446,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Tag",
+        "reason": "T-software_subscription: software_subscription -> 6500 Software; read as software_subscription by model, M-501",
+        "path": "rules"
+      },
+      {
+        "seq": 447,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 6500,
+            "debit": 89.0,
+            "credit": 0.0,
+            "decided_by": "Tag"
+          },
+          {
+            "account": 2100,
+            "debit": 0.0,
+            "credit": 89.0,
+            "decided_by": "Tag"
+          }
+        ]
+      }
+    ]
+  },
+  "CC-507": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 35,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Card",
+        "raw": {
+          "ID": "CC-507",
+          "Date": "2026-05-11",
+          "Description": "PINGMAIL SMS",
+          "Amount": "89"
+        }
+      },
+      {
+        "seq": 83,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "duplicate_charge_of",
+        "of": "CC-506",
+        "basis": "identical charge on the same day"
+      },
+      {
+        "seq": 84,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "flag",
+        "message": "repeats CC-506 on the same day: possible double charge"
+      },
+      {
+        "seq": 178,
+        "ts": "2026-12-08T16:32:53.009+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "model",
+        "why_read": "card charge: only the description says what it is",
+        "tag": "duplicate_charge_recoverable",
+        "confidence": "high",
+        "why": "CC-507 is the second identical $89 Pingmail charge on 2026-05-11, and the owner says Pingmail will refund it in June.",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "PINGMAIL SMS"
+          },
+          {
+            "source": "M-501",
+            "quote": "Pingmail charged us twice on the 11th."
+          },
+          {
+            "source": "M-501",
+            "quote": "They said the second $89 comes back in June."
+          }
+        ],
+        "call": {
+          "cache": "miss",
+          "model": "claude-opus-5-5",
+          "request_id": "req_011ChpabEuwZ5S2kQ2pa2orb",
+          "attempts": 1,
+          "problems": null,
+          "answered": true
+        }
+      },
+      {
+        "seq": 255,
+        "ts": "2026-12-08T16:32:53.012+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-11",
+        "verdict": "in month"
+      },
+      {
+        "seq": 256,
+        "ts": "2026-12-08T16:32:53.012+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "C-13",
+        "verdict": "not in force",
+        "why": "effective 2026-06-01, after this line's date 2026-05-11"
+      },
+      {
+        "seq": 257,
+        "ts": "2026-12-08T16:32:53.012+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-13",
+        "verdict": "applies",
+        "why": "Vendor Refunds Receivable"
+      },
+      {
+        "seq": 449,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-13: Duplicate charges we will get back: Vendor Refunds Receivable; read as duplicate_charge_recoverable by model, M-501",
+        "path": "rules"
+      },
+      {
+        "seq": 450,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1150,
+            "debit": 89.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 2100,
+            "debit": 0.0,
+            "credit": 89.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "CC-508": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 36,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Card",
+        "raw": {
+          "ID": "CC-508",
+          "Date": "2026-05-13",
+          "Description": "CIRCUITBAY LAPTOP",
+          "Amount": "1149"
+        }
+      },
+      {
+        "seq": 179,
+        "ts": "2026-12-08T16:32:53.009+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "model",
+        "why_read": "card charge: only the description says what it is",
+        "tag": "personal_spend",
+        "confidence": "high",
+        "why": "The owner states the CircuitBay laptop is for the owner's daughter starting college, so it is a personal purchase paid with the business card, despite the request to book it to office supplies.",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "CIRCUITBAY LAPTOP"
+          },
+          {
+            "source": "M-502",
+            "quote": "It is for my daughter, she starts college in the fall."
+          }
+        ],
+        "client_says": {
+          "message": "M-502",
+          "quote": "Please book the CircuitBay laptop to office supplies.",
+          "tag": "office_supplies"
+        },
+        "call": {
+          "cache": "miss",
+          "model": "claude-opus-5-5",
+          "request_id": "req_011ChpabKF8uSbnYvkZWyDKu",
+          "attempts": 1,
+          "problems": null,
+          "answered": true
+        }
+      },
+      {
+        "seq": 258,
+        "ts": "2026-12-08T16:32:53.013+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-13",
+        "verdict": "in month"
+      },
+      {
+        "seq": 259,
+        "ts": "2026-12-08T16:32:53.013+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-11",
+        "verdict": "applies",
+        "why": "Card payments are transfers (owner money and personal spending go to Owner Draws and Contributions)"
+      },
+      {
+        "seq": 452,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "flag",
+        "review": "message_conflict",
+        "message": "M-502 (\"Please book the CircuitBay laptop to office supplies.\") asks to book it as office_supplies (6250); R-11 books it to [3000]: the rule was followed"
+      },
+      {
+        "seq": 453,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-11: Card payments and owner money: Card payments are transfers (owner money and personal spending go to Owner Draws and Contributions); read as personal_spend by model, M-502",
+        "path": "rules"
+      },
+      {
+        "seq": 454,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 3000,
+            "debit": 1149.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 2100,
+            "debit": 0.0,
+            "credit": 1149.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "CC-509": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 37,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Card",
+        "raw": {
+          "ID": "CC-509",
+          "Date": "2026-05-14",
+          "Description": "SKYLINE AIR",
+          "Amount": "318.2"
+        }
+      },
+      {
+        "seq": 180,
+        "ts": "2026-12-08T16:32:53.009+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "model",
+        "why_read": "card charge: only the description says what it is",
+        "tag": "meals_travel",
+        "confidence": "high",
+        "why": "The owner says the Skyline Air charge is the owner's flight to the Denver roaster conference, which is business travel.",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "SKYLINE AIR"
+          },
+          {
+            "source": "M-503",
+            "quote": "Skyline is my flight today to the Denver roaster conference."
+          }
+        ],
+        "call": {
+          "cache": "miss",
+          "model": "claude-opus-5-5",
+          "request_id": "req_011ChpabKehEr5kCozjPoCqd",
+          "attempts": 1,
+          "problems": null,
+          "answered": true
+        }
+      },
+      {
+        "seq": 260,
+        "ts": "2026-12-08T16:32:53.013+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-14",
+        "verdict": "in month"
+      },
+      {
+        "seq": 261,
+        "ts": "2026-12-08T16:32:53.013+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "T-meals_travel",
+        "verdict": "applies",
+        "why": "no rule or correction covers meals_travel: standing default 6200 Meals and Travel"
+      },
+      {
+        "seq": 456,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Tag",
+        "reason": "T-meals_travel: meals_travel -> 6200 Meals and Travel; read as meals_travel by model, M-503",
+        "path": "rules"
+      },
+      {
+        "seq": 457,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 6200,
+            "debit": 318.2,
+            "credit": 0.0,
+            "decided_by": "Tag"
+          },
+          {
+            "account": 2100,
+            "debit": 0.0,
+            "credit": 318.2,
+            "decided_by": "Tag"
+          }
+        ]
+      }
+    ]
+  },
+  "CC-510": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 38,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Card",
+        "raw": {
+          "ID": "CC-510",
+          "Date": "2026-05-16",
+          "Description": "SHIPLANE POSTAGE",
+          "Amount": "248.95"
+        }
+      },
+      {
+        "seq": 181,
+        "ts": "2026-12-08T16:32:53.009+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "alias",
+        "why_read": "card charge: only the description says what it is",
+        "tag": "outbound_freight",
+        "alias": "V-shiplane",
+        "vendor": "Shiplane",
+        "confidence": "high",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "SHIPLANE"
+          }
+        ],
+        "why": "vendor alias V-shiplane: SHIPLANE is outbound_freight (Postage, couriers or freight that ship orders out to customers)"
+      },
+      {
+        "seq": 262,
+        "ts": "2026-12-08T16:32:53.013+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-16",
+        "verdict": "in month"
+      },
+      {
+        "seq": 263,
+        "ts": "2026-12-08T16:32:53.013+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "T-outbound_freight",
+        "verdict": "applies",
+        "why": "no rule or correction covers outbound_freight: standing default 5200 Shipping and Fulfillment"
+      },
+      {
+        "seq": 459,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Tag",
+        "reason": "T-outbound_freight: outbound_freight -> 5200 Shipping and Fulfillment; read as outbound_freight by alias V-shiplane",
+        "path": "rules"
+      },
+      {
+        "seq": 460,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 5200,
+            "debit": 248.95,
+            "credit": 0.0,
+            "decided_by": "Tag"
+          },
+          {
+            "account": 2100,
+            "debit": 0.0,
+            "credit": 248.95,
+            "decided_by": "Tag"
+          }
+        ]
+      }
+    ]
+  },
+  "CC-511": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 39,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Card",
+        "raw": {
+          "ID": "CC-511",
+          "Date": "2026-05-18",
+          "Description": "SHELFSENSE INVENTORY ANNUAL 05/18/26-05/17/27",
+          "Amount": "1440"
+        }
+      },
+      {
+        "seq": 182,
+        "ts": "2026-12-08T16:32:53.009+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "alias",
+        "why_read": "card charge: only the description says what it is",
+        "tag": "software_subscription",
+        "alias": "V-shelfsense",
+        "vendor": "Shelfsense",
+        "confidence": "high",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "SHELFSENSE"
+          }
+        ],
+        "why": "vendor alias V-shelfsense: SHELFSENSE is software_subscription (Software, apps, hosting, domains or online services billed as a plan)"
+      },
+      {
+        "seq": 264,
+        "ts": "2026-12-08T16:32:53.013+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-18",
+        "verdict": "in month"
+      },
+      {
+        "seq": 265,
+        "ts": "2026-12-08T16:32:53.013+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-09",
+        "verdict": "applies",
+        "why": "Under $1,000: cost when paid. $1,000 or more: spread evenly over 12 months (if the plan starts by the 15th, that month counts as month one. If it starts later, next month is month one)"
+      },
+      {
+        "seq": 462,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "math",
+        "formula": "starts 2026-05-18: month one is 2026-06 (start day 18 > 15); 1,440.00 / 12 = 120.00 a month"
+      },
+      {
+        "seq": 463,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-09: Prepaid annual plans: Under $1,000: cost when paid. $1,000 or more: spread evenly over 12 months (if the plan starts by the 15th, that month counts as month one. If it starts later, next month is month one); starts 2026-05-18, month one 2026-06; read as software_subscription by alias V-shelfsense",
+        "path": "rules"
+      },
+      {
+        "seq": 464,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1200,
+            "debit": 1440.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 2100,
+            "debit": 0.0,
+            "credit": 1440.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "CC-512": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 40,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Card",
+        "raw": {
+          "ID": "CC-512",
+          "Date": "2026-05-19",
+          "Description": "LAKESIDE DINER",
+          "Amount": "72.3"
+        }
+      },
+      {
+        "seq": 183,
+        "ts": "2026-12-08T16:32:53.009+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "alias",
+        "why_read": "card charge: only the description says what it is",
+        "tag": "meals_travel",
+        "alias": "V-lakeside_diner",
+        "vendor": "Lakeside Diner",
+        "confidence": "high",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "LAKESIDE DINER"
+          }
+        ],
+        "why": "vendor alias V-lakeside_diner: LAKESIDE DINER is meals_travel (Business meals, flights, lodging, fuel and other business travel)"
+      },
+      {
+        "seq": 266,
+        "ts": "2026-12-08T16:32:53.013+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-19",
+        "verdict": "in month"
+      },
+      {
+        "seq": 267,
+        "ts": "2026-12-08T16:32:53.013+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "T-meals_travel",
+        "verdict": "applies",
+        "why": "no rule or correction covers meals_travel: standing default 6200 Meals and Travel"
+      },
+      {
+        "seq": 466,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Tag",
+        "reason": "T-meals_travel: meals_travel -> 6200 Meals and Travel; read as meals_travel by alias V-lakeside_diner",
+        "path": "rules"
+      },
+      {
+        "seq": 467,
+        "ts": "2026-12-08T16:32:53.020+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 6200,
+            "debit": 72.3,
+            "credit": 0.0,
+            "decided_by": "Tag"
+          },
+          {
+            "account": 2100,
+            "debit": 0.0,
+            "credit": 72.3,
+            "decided_by": "Tag"
+          }
+        ]
+      }
+    ]
+  },
+  "CC-513": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 41,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Card",
+        "raw": {
+          "ID": "CC-513",
+          "Date": "2026-05-21",
+          "Description": "SOCIALREACH ADS",
+          "Amount": "745"
+        }
+      },
+      {
+        "seq": 184,
+        "ts": "2026-12-08T16:32:53.009+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "alias",
+        "why_read": "card charge: only the description says what it is",
+        "tag": "advertising",
+        "alias": "V-socialreach",
+        "vendor": "Socialreach",
+        "confidence": "high",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "SOCIALREACH"
+          }
+        ],
+        "why": "vendor alias V-socialreach: SOCIALREACH is advertising (Paid ads and marketing campaigns)"
+      },
+      {
+        "seq": 268,
+        "ts": "2026-12-08T16:32:53.013+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-21",
+        "verdict": "in month"
+      },
+      {
+        "seq": 269,
+        "ts": "2026-12-08T16:32:53.013+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "T-advertising",
+        "verdict": "applies",
+        "why": "no rule or correction covers advertising: standing default 6000 Advertising"
+      },
+      {
+        "seq": 469,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Tag",
+        "reason": "T-advertising: advertising -> 6000 Advertising; read as advertising by alias V-socialreach",
+        "path": "rules"
+      },
+      {
+        "seq": 470,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 6000,
+            "debit": 745.0,
+            "credit": 0.0,
+            "decided_by": "Tag"
+          },
+          {
+            "account": 2100,
+            "debit": 0.0,
+            "credit": 745.0,
+            "decided_by": "Tag"
+          }
+        ]
+      }
+    ]
+  },
+  "CC-514": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 42,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Card",
+        "raw": {
+          "ID": "CC-514",
+          "Date": "2026-05-22",
+          "Description": "TOYLAND ONLINE",
+          "Amount": "84.25"
+        }
+      },
+      {
+        "seq": 185,
+        "ts": "2026-12-08T16:32:53.009+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "model",
+        "why_read": "card charge: only the description says what it is",
+        "tag": "giveaway",
+        "confidence": "high",
+        "why": "The owner says this Toyland charge bought prizes for a customer raffle, which is a promotional giveaway, unlike the April Toyland row booked to owner draws.",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "TOYLAND ONLINE"
+          },
+          {
+            "source": "M-504",
+            "quote": "Toyland today was prizes for the customer raffle on Saturday."
+          }
+        ],
+        "call": {
+          "cache": "miss",
+          "model": "claude-opus-5-5",
+          "request_id": "req_011ChpabLCSUtGs1eKW2aMbT",
+          "attempts": 1,
+          "problems": null,
+          "answered": true
+        }
+      },
+      {
+        "seq": 270,
+        "ts": "2026-12-08T16:32:53.013+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-22",
+        "verdict": "in month"
+      },
+      {
+        "seq": 271,
+        "ts": "2026-12-08T16:32:53.013+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-12",
+        "verdict": "applies",
+        "why": "Advertising"
+      },
+      {
+        "seq": 472,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-12: Customer gifts and giveaways: Advertising; read as giveaway by model, M-504",
+        "path": "rules"
+      },
+      {
+        "seq": 473,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 6000,
+            "debit": 84.25,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 2100,
+            "debit": 0.0,
+            "credit": 84.25,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "CC-515": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 43,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Card",
+        "raw": {
+          "ID": "CC-515",
+          "Date": "2026-05-23",
+          "Description": "SHIPLANE POSTAGE",
+          "Amount": "231.1"
+        }
+      },
+      {
+        "seq": 186,
+        "ts": "2026-12-08T16:32:53.009+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "alias",
+        "why_read": "card charge: only the description says what it is",
+        "tag": "outbound_freight",
+        "alias": "V-shiplane",
+        "vendor": "Shiplane",
+        "confidence": "high",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "SHIPLANE"
+          }
+        ],
+        "why": "vendor alias V-shiplane: SHIPLANE is outbound_freight (Postage, couriers or freight that ship orders out to customers)"
+      },
+      {
+        "seq": 272,
+        "ts": "2026-12-08T16:32:53.013+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-23",
+        "verdict": "in month"
+      },
+      {
+        "seq": 273,
+        "ts": "2026-12-08T16:32:53.013+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "T-outbound_freight",
+        "verdict": "applies",
+        "why": "no rule or correction covers outbound_freight: standing default 5200 Shipping and Fulfillment"
+      },
+      {
+        "seq": 475,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Tag",
+        "reason": "T-outbound_freight: outbound_freight -> 5200 Shipping and Fulfillment; read as outbound_freight by alias V-shiplane",
+        "path": "rules"
+      },
+      {
+        "seq": 476,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 5200,
+            "debit": 231.1,
+            "credit": 0.0,
+            "decided_by": "Tag"
+          },
+          {
+            "account": 2100,
+            "debit": 0.0,
+            "credit": 231.1,
+            "decided_by": "Tag"
+          }
+        ]
+      }
+    ]
+  },
+  "CC-516": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 44,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Card",
+        "raw": {
+          "ID": "CC-516",
+          "Date": "2026-05-25",
+          "Description": "SQ *MARKET ST 4471",
+          "Amount": "212.4"
+        }
+      },
+      {
+        "seq": 187,
+        "ts": "2026-12-08T16:32:53.009+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "model",
+        "why_read": "card charge: only the description says what it is",
+        "tag": "unknown",
+        "confidence": "low",
+        "why": "The card line shows only a Square merchant name with no message or history explaining what was bought, so the client needs to say what it was.",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "SQ *MARKET ST 4471"
+          }
+        ],
+        "question": "On 2026-05-25 the card shows a $212.40 charge from \"SQ *MARKET ST 4471\". What was this purchase, and was it for the business?",
+        "call": {
+          "cache": "miss",
+          "model": "claude-opus-5-5",
+          "request_id": "req_011ChpabQvCWkFgKxFAg6MwP",
+          "attempts": 1,
+          "problems": null,
+          "answered": true
+        }
+      },
+      {
+        "seq": 274,
+        "ts": "2026-12-08T16:32:53.013+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-25",
+        "verdict": "in month"
+      },
+      {
+        "seq": 275,
+        "ts": "2026-12-08T16:32:53.013+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-14",
+        "verdict": "applies",
+        "why": "read as unknown with low confidence"
+      },
+      {
+        "seq": 478,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "flag",
+        "review": "ask_client",
+        "message": "On 2026-05-25 the card shows a $212.40 charge from \"SQ *MARKET ST 4471\". What was this purchase, and was it for the business?"
+      },
+      {
+        "seq": 479,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Ask Client",
+        "reason": "R-14: We do not know what it is: Record it in Ask Client (balance sheet) and write the question.; low confidence, below high; read as unknown by model",
+        "path": "unsure"
+      },
+      {
+        "seq": 480,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1900,
+            "debit": 212.4,
+            "credit": 0.0,
+            "decided_by": "Ask Client"
+          },
+          {
+            "account": 2100,
+            "debit": 0.0,
+            "credit": 212.4,
+            "decided_by": "Ask Client"
+          }
+        ]
+      }
+    ]
+  },
+  "CC-517": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 45,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Card",
+        "raw": {
+          "ID": "CC-517",
+          "Date": "2026-05-27",
+          "Description": "SHIPLANE POSTAGE",
+          "Amount": "219.35"
+        }
+      },
+      {
+        "seq": 188,
+        "ts": "2026-12-08T16:32:53.009+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "alias",
+        "why_read": "card charge: only the description says what it is",
+        "tag": "outbound_freight",
+        "alias": "V-shiplane",
+        "vendor": "Shiplane",
+        "confidence": "high",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "SHIPLANE"
+          }
+        ],
+        "why": "vendor alias V-shiplane: SHIPLANE is outbound_freight (Postage, couriers or freight that ship orders out to customers)"
+      },
+      {
+        "seq": 276,
+        "ts": "2026-12-08T16:32:53.013+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-27",
+        "verdict": "in month"
+      },
+      {
+        "seq": 277,
+        "ts": "2026-12-08T16:32:53.013+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "T-outbound_freight",
+        "verdict": "applies",
+        "why": "no rule or correction covers outbound_freight: standing default 5200 Shipping and Fulfillment"
+      },
+      {
+        "seq": 482,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Tag",
+        "reason": "T-outbound_freight: outbound_freight -> 5200 Shipping and Fulfillment; read as outbound_freight by alias V-shiplane",
+        "path": "rules"
+      },
+      {
+        "seq": 483,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 5200,
+            "debit": 219.35,
+            "credit": 0.0,
+            "decided_by": "Tag"
+          },
+          {
+            "account": 2100,
+            "debit": 0.0,
+            "credit": 219.35,
+            "decided_by": "Tag"
+          }
+        ]
+      }
+    ]
+  },
+  "CC-518": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 46,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Card",
+        "raw": {
+          "ID": "CC-518",
+          "Date": "2026-05-28",
+          "Description": "CLEANCUP WATER FILTER",
+          "Amount": "132"
+        }
+      },
+      {
+        "seq": 189,
+        "ts": "2026-12-08T16:32:53.009+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "alias",
+        "why_read": "card charge: only the description says what it is",
+        "tag": "maintenance_supplies",
+        "alias": "V-cleancup",
+        "vendor": "Cleancup",
+        "confidence": "high",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "CLEANCUP"
+          }
+        ],
+        "why": "vendor alias V-cleancup: CLEANCUP is maintenance_supplies (Routine upkeep supplies such as water filters and cleaning products (not a repair))"
+      },
+      {
+        "seq": 278,
+        "ts": "2026-12-08T16:32:53.013+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-28",
+        "verdict": "in month"
+      },
+      {
+        "seq": 279,
+        "ts": "2026-12-08T16:32:53.013+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "T-maintenance_supplies",
+        "verdict": "applies",
+        "why": "no rule or correction covers maintenance_supplies: standing default 6450 Repairs and Maintenance"
+      },
+      {
+        "seq": 485,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Tag",
+        "reason": "T-maintenance_supplies: maintenance_supplies -> 6450 Repairs and Maintenance; read as maintenance_supplies by alias V-cleancup",
+        "path": "rules"
+      },
+      {
+        "seq": 486,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 6450,
+            "debit": 132.0,
+            "credit": 0.0,
+            "decided_by": "Tag"
+          },
+          {
+            "account": 2100,
+            "debit": 0.0,
+            "credit": 132.0,
+            "decided_by": "Tag"
+          }
+        ]
+      }
+    ]
+  },
+  "CC-519": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 47,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Card",
+        "raw": {
+          "ID": "CC-519",
+          "Date": "2026-05-29",
+          "Description": "FUELSTOP 118",
+          "Amount": "51.6"
+        }
+      },
+      {
+        "seq": 190,
+        "ts": "2026-12-08T16:32:53.009+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "alias",
+        "why_read": "card charge: only the description says what it is",
+        "tag": "meals_travel",
+        "alias": "V-fuelstop",
+        "vendor": "Fuelstop",
+        "confidence": "high",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "FUELSTOP"
+          }
+        ],
+        "why": "vendor alias V-fuelstop: FUELSTOP is meals_travel (Business meals, flights, lodging, fuel and other business travel)"
+      },
+      {
+        "seq": 280,
+        "ts": "2026-12-08T16:32:53.013+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-29",
+        "verdict": "in month"
+      },
+      {
+        "seq": 281,
+        "ts": "2026-12-08T16:32:53.014+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "T-meals_travel",
+        "verdict": "applies",
+        "why": "no rule or correction covers meals_travel: standing default 6200 Meals and Travel"
+      },
+      {
+        "seq": 488,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Tag",
+        "reason": "T-meals_travel: meals_travel -> 6200 Meals and Travel; read as meals_travel by alias V-fuelstop",
+        "path": "rules"
+      },
+      {
+        "seq": 489,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 6200,
+            "debit": 51.6,
+            "credit": 0.0,
+            "decided_by": "Tag"
+          },
+          {
+            "account": 2100,
+            "debit": 0.0,
+            "credit": 51.6,
+            "decided_by": "Tag"
+          }
+        ]
+      }
+    ]
+  },
+  "CC-520": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 48,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Card",
+        "raw": {
+          "ID": "CC-520",
+          "Date": "2026-05-30",
+          "Description": "WEBNEST HOSTING ANNUAL 05/30/26-05/29/27",
+          "Amount": "940"
+        }
+      },
+      {
+        "seq": 191,
+        "ts": "2026-12-08T16:32:53.009+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "model",
+        "why_read": "card charge: only the description says what it is",
+        "tag": "software_subscription",
+        "confidence": "high",
+        "why": "The card charge is an annual web hosting plan from WebNest covering 05/30/26 to 05/29/27, which is hosting billed as a plan.",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "WEBNEST HOSTING ANNUAL 05/30/26-05/29/27"
+          }
+        ],
+        "call": {
+          "cache": "miss",
+          "model": "claude-opus-5-5",
+          "request_id": "req_011ChpabSGKGSXYP7z5uxJVc",
+          "attempts": 1,
+          "problems": null,
+          "answered": true
+        }
+      },
+      {
+        "seq": 282,
+        "ts": "2026-12-08T16:32:53.014+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-30",
+        "verdict": "in month"
+      },
+      {
+        "seq": 283,
+        "ts": "2026-12-08T16:32:53.014+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-09",
+        "verdict": "applies",
+        "why": "Under $1,000: cost when paid. $1,000 or more: spread evenly over 12 months (if the plan starts by the 15th, that month counts as month one. If it starts later, next month is month one)"
+      },
+      {
+        "seq": 491,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-09: Prepaid annual plans: Under $1,000: cost when paid. $1,000 or more: spread evenly over 12 months (if the plan starts by the 15th, that month counts as month one. If it starts later, next month is month one); 940.00 is under 1,000.00: cost when paid; expense 6500 from T-software_subscription; read as software_subscription by model",
+        "path": "rules"
+      },
+      {
+        "seq": 492,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 6500,
+            "debit": 940.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 2100,
+            "debit": 0.0,
+            "credit": 940.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "S-0427": {
+    "coverage": {
+      "state": "booked_earlier",
+      "month": "2026-04"
+    },
+    "trail": [
+      {
+        "seq": 49,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Store Payouts",
+        "raw": {
+          "ID": "S-0427",
+          "Sales From": "2026-04-27",
+          "Sales To": "2026-04-30",
+          "Payout Date": "2026-05-02",
+          "Status": "Paid",
+          "Gross Sales": "2510",
+          "Gift Cards Sold": "75",
+          "Gift Cards Used": "50",
+          "Discounts": "75",
+          "Refunds": "48",
+          "Fees": "69.17",
+          "Net Payout": "2267.83"
+        }
+      },
+      {
+        "seq": 88,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settled_by",
+        "bank": "K-502",
+        "ref": "S-0427"
+      },
+      {
+        "seq": 135,
+        "ts": "2026-12-08T16:32:38.082+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "booked_earlier",
+        "month": "2026-04",
+        "why": "in transit at 2026-04-30: sales 2026-04-27 to 2026-04-30 were booked in that month (R-04)"
+      }
+    ]
+  },
+  "S-0501": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 50,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Store Payouts",
+        "raw": {
+          "ID": "S-0501",
+          "Sales From": "2026-05-01",
+          "Sales To": "2026-05-03",
+          "Payout Date": "2026-05-06",
+          "Status": "Paid",
+          "Gross Sales": "1780",
+          "Gift Cards Sold": "25",
+          "Gift Cards Used": "45",
+          "Discounts": "52",
+          "Refunds": "36",
+          "Fees": "48.81",
+          "Net Payout": "1598.19"
+        }
+      },
+      {
+        "seq": 95,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settled_by",
+        "bank": "K-505",
+        "ref": "S-0501"
+      },
+      {
+        "seq": 284,
+        "ts": "2026-12-08T16:32:53.014+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-03",
+        "verdict": "in month"
+      },
+      {
+        "seq": 285,
+        "ts": "2026-12-08T16:32:53.014+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "C-07",
+        "verdict": "applies",
+        "why": "Gift Cards Outstanding"
+      },
+      {
+        "seq": 286,
+        "ts": "2026-12-08T16:32:53.014+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-04",
+        "verdict": "outranked",
+        "why": "C-07 takes precedence (R-02)"
+      },
+      {
+        "seq": 494,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "math",
+        "formula": "sales 2026-05-01 to 2026-05-03: gross 1,780.00 - gift cards sold 25.00 = Online Sales 1,755.00; gift cards sold 25.00 - used 45.00 = -20.00 to Gift Cards Outstanding; discounts 52.00 + refunds 36.00; fees 48.81; net 1,598.19"
+      },
+      {
+        "seq": 495,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Computation",
+        "reason": "C-07: sales 2026-05-01 to 2026-05-03: gross 1,780.00 - gift cards sold 25.00 = Online Sales 1,755.00; gift cards sold 25.00 - used 45.00 = -20.00 to Gift Cards Outstanding; discounts 52.00 + refunds 36.00; fees 48.81; net 1,598.19",
+        "path": "rules"
+      },
+      {
+        "seq": 496,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1050,
+            "debit": 1598.19,
+            "credit": 0.0,
+            "decided_by": "Computation"
+          },
+          {
+            "account": 4000,
+            "debit": 0.0,
+            "credit": 1755.0,
+            "decided_by": "Computation"
+          },
+          {
+            "account": 2200,
+            "debit": 20.0,
+            "credit": 0.0,
+            "decided_by": "Computation"
+          },
+          {
+            "account": 4900,
+            "debit": 88.0,
+            "credit": 0.0,
+            "decided_by": "Computation"
+          },
+          {
+            "account": 6300,
+            "debit": 48.81,
+            "credit": 0.0,
+            "decided_by": "Computation"
+          }
+        ]
+      }
+    ]
+  },
+  "S-0504": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 51,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Store Payouts",
+        "raw": {
+          "ID": "S-0504",
+          "Sales From": "2026-05-04",
+          "Sales To": "2026-05-10",
+          "Payout Date": "2026-05-13",
+          "Status": "Paid",
+          "Gross Sales": "4420",
+          "Gift Cards Sold": "375",
+          "Gift Cards Used": "60",
+          "Discounts": "132",
+          "Refunds": "88",
+          "Fees": "122.61",
+          "Net Payout": "4017.39"
+        }
+      },
+      {
+        "seq": 104,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settled_by",
+        "bank": "K-511",
+        "ref": "S-0504"
+      },
+      {
+        "seq": 287,
+        "ts": "2026-12-08T16:32:53.014+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-10",
+        "verdict": "in month"
+      },
+      {
+        "seq": 288,
+        "ts": "2026-12-08T16:32:53.014+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "C-07",
+        "verdict": "applies",
+        "why": "Gift Cards Outstanding"
+      },
+      {
+        "seq": 289,
+        "ts": "2026-12-08T16:32:53.014+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-04",
+        "verdict": "outranked",
+        "why": "C-07 takes precedence (R-02)"
+      },
+      {
+        "seq": 498,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "math",
+        "formula": "sales 2026-05-04 to 2026-05-10: gross 4,420.00 - gift cards sold 375.00 = Online Sales 4,045.00; gift cards sold 375.00 - used 60.00 = 315.00 to Gift Cards Outstanding; discounts 132.00 + refunds 88.00; fees 122.61; net 4,017.39"
+      },
+      {
+        "seq": 499,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Computation",
+        "reason": "C-07: sales 2026-05-04 to 2026-05-10: gross 4,420.00 - gift cards sold 375.00 = Online Sales 4,045.00; gift cards sold 375.00 - used 60.00 = 315.00 to Gift Cards Outstanding; discounts 132.00 + refunds 88.00; fees 122.61; net 4,017.39",
+        "path": "rules"
+      },
+      {
+        "seq": 500,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1050,
+            "debit": 4017.39,
+            "credit": 0.0,
+            "decided_by": "Computation"
+          },
+          {
+            "account": 4000,
+            "debit": 0.0,
+            "credit": 4045.0,
+            "decided_by": "Computation"
+          },
+          {
+            "account": 2200,
+            "debit": 0.0,
+            "credit": 315.0,
+            "decided_by": "Computation"
+          },
+          {
+            "account": 4900,
+            "debit": 220.0,
+            "credit": 0.0,
+            "decided_by": "Computation"
+          },
+          {
+            "account": 6300,
+            "debit": 122.61,
+            "credit": 0.0,
+            "decided_by": "Computation"
+          }
+        ]
+      }
+    ]
+  },
+  "S-0511": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 52,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Store Payouts",
+        "raw": {
+          "ID": "S-0511",
+          "Sales From": "2026-05-11",
+          "Sales To": "2026-05-17",
+          "Payout Date": "2026-05-20",
+          "Status": "Paid",
+          "Gross Sales": "4075",
+          "Gift Cards Sold": "100",
+          "Gift Cards Used": "140",
+          "Discounts": "122",
+          "Refunds": "117",
+          "Fees": "110.58",
+          "Net Payout": "3585.42"
+        }
+      },
+      {
+        "seq": 115,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settled_by",
+        "bank": "K-516",
+        "ref": "S-0511"
+      },
+      {
+        "seq": 290,
+        "ts": "2026-12-08T16:32:53.014+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-17",
+        "verdict": "in month"
+      },
+      {
+        "seq": 291,
+        "ts": "2026-12-08T16:32:53.014+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "C-07",
+        "verdict": "applies",
+        "why": "Gift Cards Outstanding"
+      },
+      {
+        "seq": 292,
+        "ts": "2026-12-08T16:32:53.014+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-04",
+        "verdict": "outranked",
+        "why": "C-07 takes precedence (R-02)"
+      },
+      {
+        "seq": 502,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "math",
+        "formula": "sales 2026-05-11 to 2026-05-17: gross 4,075.00 - gift cards sold 100.00 = Online Sales 3,975.00; gift cards sold 100.00 - used 140.00 = -40.00 to Gift Cards Outstanding; discounts 122.00 + refunds 117.00; fees 110.58; net 3,585.42"
+      },
+      {
+        "seq": 503,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Computation",
+        "reason": "C-07: sales 2026-05-11 to 2026-05-17: gross 4,075.00 - gift cards sold 100.00 = Online Sales 3,975.00; gift cards sold 100.00 - used 140.00 = -40.00 to Gift Cards Outstanding; discounts 122.00 + refunds 117.00; fees 110.58; net 3,585.42",
+        "path": "rules"
+      },
+      {
+        "seq": 504,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1050,
+            "debit": 3585.42,
+            "credit": 0.0,
+            "decided_by": "Computation"
+          },
+          {
+            "account": 4000,
+            "debit": 0.0,
+            "credit": 3975.0,
+            "decided_by": "Computation"
+          },
+          {
+            "account": 2200,
+            "debit": 40.0,
+            "credit": 0.0,
+            "decided_by": "Computation"
+          },
+          {
+            "account": 4900,
+            "debit": 239.0,
+            "credit": 0.0,
+            "decided_by": "Computation"
+          },
+          {
+            "account": 6300,
+            "debit": 110.58,
+            "credit": 0.0,
+            "decided_by": "Computation"
+          }
+        ]
+      }
+    ]
+  },
+  "S-0518": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 53,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Store Payouts",
+        "raw": {
+          "ID": "S-0518",
+          "Sales From": "2026-05-18",
+          "Sales To": "2026-05-24",
+          "Payout Date": "2026-05-27",
+          "Status": "Paid",
+          "Gross Sales": "4230",
+          "Gift Cards Sold": "75",
+          "Gift Cards Used": "115",
+          "Discounts": "126",
+          "Refunds": "84",
+          "Fees": "115.68",
+          "Net Payout": "3789.32"
+        }
+      },
+      {
+        "seq": 130,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settled_by",
+        "bank": "K-522",
+        "ref": "S-0518"
+      },
+      {
+        "seq": 293,
+        "ts": "2026-12-08T16:32:53.014+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-24",
+        "verdict": "in month"
+      },
+      {
+        "seq": 294,
+        "ts": "2026-12-08T16:32:53.014+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "C-07",
+        "verdict": "applies",
+        "why": "Gift Cards Outstanding"
+      },
+      {
+        "seq": 295,
+        "ts": "2026-12-08T16:32:53.014+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-04",
+        "verdict": "outranked",
+        "why": "C-07 takes precedence (R-02)"
+      },
+      {
+        "seq": 506,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "math",
+        "formula": "sales 2026-05-18 to 2026-05-24: gross 4,230.00 - gift cards sold 75.00 = Online Sales 4,155.00; gift cards sold 75.00 - used 115.00 = -40.00 to Gift Cards Outstanding; discounts 126.00 + refunds 84.00; fees 115.68; net 3,789.32"
+      },
+      {
+        "seq": 507,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Computation",
+        "reason": "C-07: sales 2026-05-18 to 2026-05-24: gross 4,230.00 - gift cards sold 75.00 = Online Sales 4,155.00; gift cards sold 75.00 - used 115.00 = -40.00 to Gift Cards Outstanding; discounts 126.00 + refunds 84.00; fees 115.68; net 3,789.32",
+        "path": "rules"
+      },
+      {
+        "seq": 508,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1050,
+            "debit": 3789.32,
+            "credit": 0.0,
+            "decided_by": "Computation"
+          },
+          {
+            "account": 4000,
+            "debit": 0.0,
+            "credit": 4155.0,
+            "decided_by": "Computation"
+          },
+          {
+            "account": 2200,
+            "debit": 40.0,
+            "credit": 0.0,
+            "decided_by": "Computation"
+          },
+          {
+            "account": 4900,
+            "debit": 210.0,
+            "credit": 0.0,
+            "decided_by": "Computation"
+          },
+          {
+            "account": 6300,
+            "debit": 115.68,
+            "credit": 0.0,
+            "decided_by": "Computation"
+          }
+        ]
+      }
+    ]
+  },
+  "S-0525": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 54,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Store Payouts",
+        "raw": {
+          "ID": "S-0525",
+          "Sales From": "2026-05-25",
+          "Sales To": "2026-05-31",
+          "Payout Date": "2026-06-03",
+          "Status": "Pending",
+          "Gross Sales": "4515",
+          "Gift Cards Sold": "125",
+          "Gift Cards Used": "95",
+          "Discounts": "135",
+          "Refunds": "102",
+          "Fees": "124.27",
+          "Net Payout": "4058.73"
+        }
+      },
+      {
+        "seq": 296,
+        "ts": "2026-12-08T16:32:53.014+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-31",
+        "verdict": "in month"
+      },
+      {
+        "seq": 297,
+        "ts": "2026-12-08T16:32:53.014+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "C-07",
+        "verdict": "applies",
+        "why": "Gift Cards Outstanding"
+      },
+      {
+        "seq": 298,
+        "ts": "2026-12-08T16:32:53.014+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-04",
+        "verdict": "outranked",
+        "why": "C-07 takes precedence (R-02)"
+      },
+      {
+        "seq": 510,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "math",
+        "formula": "sales 2026-05-25 to 2026-05-31: gross 4,515.00 - gift cards sold 125.00 = Online Sales 4,390.00; gift cards sold 125.00 - used 95.00 = 30.00 to Gift Cards Outstanding; discounts 135.00 + refunds 102.00; fees 124.27; net 4,058.73"
+      },
+      {
+        "seq": 511,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Computation",
+        "reason": "C-07: sales 2026-05-25 to 2026-05-31: gross 4,515.00 - gift cards sold 125.00 = Online Sales 4,390.00; gift cards sold 125.00 - used 95.00 = 30.00 to Gift Cards Outstanding; discounts 135.00 + refunds 102.00; fees 124.27; net 4,058.73",
+        "path": "rules"
+      },
+      {
+        "seq": 512,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1050,
+            "debit": 4058.73,
+            "credit": 0.0,
+            "decided_by": "Computation"
+          },
+          {
+            "account": 4000,
+            "debit": 0.0,
+            "credit": 4390.0,
+            "decided_by": "Computation"
+          },
+          {
+            "account": 2200,
+            "debit": 0.0,
+            "credit": 30.0,
+            "decided_by": "Computation"
+          },
+          {
+            "account": 4900,
+            "debit": 237.0,
+            "credit": 0.0,
+            "decided_by": "Computation"
+          },
+          {
+            "account": 6300,
+            "debit": 124.27,
+            "credit": 0.0,
+            "decided_by": "Computation"
+          }
+        ]
+      }
+    ]
+  },
+  "W-1051": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 55,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Wholesale Invoices",
+        "raw": {
+          "Invoice": "W-1051",
+          "Invoice Date": "2026-05-04",
+          "Ship Date": "2026-05-05",
+          "Customer": "Juniper Cafe",
+          "Description": "Wholesale coffee",
+          "Amount": "1610"
+        }
+      },
+      {
+        "seq": 127,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settled_by",
+        "bank": "K-521",
+        "ref": "W-1051"
+      },
+      {
+        "seq": 299,
+        "ts": "2026-12-08T16:32:53.014+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-05",
+        "verdict": "in month"
+      },
+      {
+        "seq": 300,
+        "ts": "2026-12-08T16:32:53.014+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-03",
+        "verdict": "applies",
+        "why": "Income when shipped (money received before shipment goes to Customer Deposits)"
+      },
+      {
+        "seq": 514,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-03: Wholesale sales: Income when shipped (money received before shipment goes to Customer Deposits); shipped 2026-05-05",
+        "path": "rules"
+      },
+      {
+        "seq": 515,
+        "ts": "2026-12-08T16:32:53.021+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1100,
+            "debit": 1610.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 4100,
+            "debit": 0.0,
+            "credit": 1610.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "W-1052": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 56,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Wholesale Invoices",
+        "raw": {
+          "Invoice": "W-1052",
+          "Invoice Date": "2026-05-07",
+          "Ship Date": "2026-05-08",
+          "Customer": "Marlow Grocers",
+          "Description": "Wholesale coffee",
+          "Amount": "2420"
+        }
+      },
+      {
+        "seq": 301,
+        "ts": "2026-12-08T16:32:53.014+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-08",
+        "verdict": "in month"
+      },
+      {
+        "seq": 302,
+        "ts": "2026-12-08T16:32:53.014+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-03",
+        "verdict": "applies",
+        "why": "Income when shipped (money received before shipment goes to Customer Deposits)"
+      },
+      {
+        "seq": 517,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-03: Wholesale sales: Income when shipped (money received before shipment goes to Customer Deposits); shipped 2026-05-08",
+        "path": "rules"
+      },
+      {
+        "seq": 518,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1100,
+            "debit": 2420.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 4100,
+            "debit": 0.0,
+            "credit": 2420.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "W-1053": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 57,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Wholesale Invoices",
+        "raw": {
+          "Invoice": "W-1053",
+          "Invoice Date": "2026-05-12",
+          "Ship Date": "2026-05-12",
+          "Customer": "Fernhill Bakery",
+          "Description": "Wholesale coffee",
+          "Amount": "1040"
+        }
+      },
+      {
+        "seq": 303,
+        "ts": "2026-12-08T16:32:53.014+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-12",
+        "verdict": "in month"
+      },
+      {
+        "seq": 304,
+        "ts": "2026-12-08T16:32:53.015+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-03",
+        "verdict": "applies",
+        "why": "Income when shipped (money received before shipment goes to Customer Deposits)"
+      },
+      {
+        "seq": 520,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-03: Wholesale sales: Income when shipped (money received before shipment goes to Customer Deposits); shipped 2026-05-12",
+        "path": "rules"
+      },
+      {
+        "seq": 521,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1100,
+            "debit": 1040.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 4100,
+            "debit": 0.0,
+            "credit": 1040.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "W-1054": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 58,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Wholesale Invoices",
+        "raw": {
+          "Invoice": "W-1054",
+          "Invoice Date": "2026-05-15",
+          "Ship Date": "2026-05-18",
+          "Customer": "Birch Hotel",
+          "Description": "Wholesale coffee",
+          "Amount": "1980"
+        }
+      },
+      {
+        "seq": 305,
+        "ts": "2026-12-08T16:32:53.015+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-18",
+        "verdict": "in month"
+      },
+      {
+        "seq": 306,
+        "ts": "2026-12-08T16:32:53.015+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-03",
+        "verdict": "applies",
+        "why": "Income when shipped (money received before shipment goes to Customer Deposits)"
+      },
+      {
+        "seq": 523,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-03: Wholesale sales: Income when shipped (money received before shipment goes to Customer Deposits); shipped 2026-05-18",
+        "path": "rules"
+      },
+      {
+        "seq": 524,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1100,
+            "debit": 1980.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 4100,
+            "debit": 0.0,
+            "credit": 1980.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "W-1055": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 59,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Wholesale Invoices",
+        "raw": {
+          "Invoice": "W-1055",
+          "Invoice Date": "2026-05-20",
+          "Ship Date": "2026-05-21",
+          "Customer": "Marlow Grocers",
+          "Description": "Wholesale coffee",
+          "Amount": "2250"
+        }
+      },
+      {
+        "seq": 307,
+        "ts": "2026-12-08T16:32:53.015+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-21",
+        "verdict": "in month"
+      },
+      {
+        "seq": 308,
+        "ts": "2026-12-08T16:32:53.015+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-03",
+        "verdict": "applies",
+        "why": "Income when shipped (money received before shipment goes to Customer Deposits)"
+      },
+      {
+        "seq": 526,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-03: Wholesale sales: Income when shipped (money received before shipment goes to Customer Deposits); shipped 2026-05-21",
+        "path": "rules"
+      },
+      {
+        "seq": 527,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1100,
+            "debit": 2250.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 4100,
+            "debit": 0.0,
+            "credit": 2250.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "W-1056": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 60,
+        "ts": "2026-12-08T16:32:38.079+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Wholesale Invoices",
+        "raw": {
+          "Invoice": "W-1056",
+          "Invoice Date": "2026-05-26",
+          "Ship Date": "2026-05-27",
+          "Customer": "Juniper Cafe",
+          "Description": "60 bags at $30",
+          "Amount": "1800"
+        }
+      },
+      {
+        "seq": 141,
+        "ts": "2026-12-08T16:32:38.082+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "mentioned_in",
+        "message": "M-505",
+        "text": "Juniper W-1056: only 40 of the 60 bags went out today. The last 20 ship June 3."
+      },
+      {
+        "seq": 192,
+        "ts": "2026-12-08T16:32:53.009+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "model",
+        "why_read": "named in M-505: the message may change what shipped",
+        "tag": "wholesale_sale",
+        "confidence": "high",
+        "why": "This is a wholesale invoice to Juniper Cafe for 60 bags, and the warehouse says only 40 bags shipped in May with the last 20 shipping June 3.",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "60 bags at $30"
+          },
+          {
+            "source": "M-505",
+            "quote": "only 40 of the 60 bags went out today. The last 20 ship June 3."
+          }
+        ],
+        "shipped_qty": 40,
+        "call": {
+          "cache": "miss",
+          "model": "claude-opus-5-5",
+          "request_id": "req_011ChpabaCJu4jtsuBN7QsEs",
+          "attempts": 1,
+          "problems": null,
+          "answered": true
+        }
+      },
+      {
+        "seq": 309,
+        "ts": "2026-12-08T16:32:53.015+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-27",
+        "verdict": "in month"
+      },
+      {
+        "seq": 310,
+        "ts": "2026-12-08T16:32:53.015+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-03",
+        "verdict": "applies",
+        "why": "Income when shipped (money received before shipment goes to Customer Deposits)"
+      },
+      {
+        "seq": 529,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "math",
+        "formula": "recognise shipped quantity only: 40 of 60 x 30.00 = 1,200.00 (M-505)",
+        "shipped": 40,
+        "units": 60,
+        "unit_price": 30.0
+      },
+      {
+        "seq": 530,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "flag",
+        "review": "partial",
+        "message": "20 of 60 units (600.00) not shipped yet: income of the month they ship, not May"
+      },
+      {
+        "seq": 531,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Computation",
+        "reason": "R-03: recognise shipped quantity only: 40 of 60 x 30.00 = 1,200.00 (M-505); read as wholesale_sale by model, M-505",
+        "path": "rules"
+      },
+      {
+        "seq": 532,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1100,
+            "debit": 1200.0,
+            "credit": 0.0,
+            "decided_by": "Computation"
+          },
+          {
+            "account": 4100,
+            "debit": 0.0,
+            "credit": 1200.0,
+            "decided_by": "Computation"
+          }
+        ]
+      }
+    ]
+  },
+  "W-1057": {
+    "coverage": {
+      "state": "deferred",
+      "month": "2026-06",
+      "cite": "C-12"
+    },
+    "trail": [
+      {
+        "seq": 61,
+        "ts": "2026-12-08T16:32:38.080+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Wholesale Invoices",
+        "raw": {
+          "Invoice": "W-1057",
+          "Invoice Date": "2026-05-29",
+          "Ship Date": "2026-06-01",
+          "Customer": "Birch Hotel",
+          "Description": "Wholesale coffee",
+          "Amount": "2160"
+        }
+      },
+      {
+        "seq": 311,
+        "ts": "2026-12-08T16:32:53.015+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-06-01",
+        "verdict": "deferred to 2026-06",
+        "cite": "C-12"
+      },
+      {
+        "seq": 535,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "flag",
+        "review": "deferred",
+        "message": "belongs to 2026-06 (C-12: deciding date 2026-06-01 is after 2026-05-31): not booked now"
+      }
+    ]
+  },
+  "B-501": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 62,
+        "ts": "2026-12-08T16:32:38.080+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bills",
+        "raw": {
+          "ID": "B-501",
+          "Bill Date": "2026-05-04",
+          "Vendor": "Harbor Bean Imports",
+          "Bill Number": "HB-2217",
+          "Description": "Green coffee (20 bags)",
+          "Received or Period": "2026-05-04",
+          "Amount": "5900"
+        }
+      },
+      {
+        "seq": 112,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settled_by",
+        "bank": "K-515",
+        "ref": "HB-2217"
+      },
+      {
+        "seq": 193,
+        "ts": "2026-12-08T16:32:53.009+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "model",
+        "why_read": "bill: the vendor and description say what was bought",
+        "tag": "coffee_purchase",
+        "confidence": "high",
+        "why": "The bill from Harbor Bean Imports is for 20 bags of green coffee, the same kind of purchase as the April green coffee bills booked to coffee beans.",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "Green coffee (20 bags)"
+          }
+        ],
+        "precedent": "B-407",
+        "call": {
+          "cache": "miss",
+          "model": "claude-opus-5-5",
+          "request_id": "req_011Chpaande2YYMiGrASPXY4",
+          "attempts": 1,
+          "problems": null,
+          "answered": true
+        }
+      },
+      {
+        "seq": 315,
+        "ts": "2026-12-08T16:32:53.015+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-04",
+        "verdict": "in month"
+      },
+      {
+        "seq": 316,
+        "ts": "2026-12-08T16:32:53.015+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-05",
+        "verdict": "applies",
+        "why": "Cost when received"
+      },
+      {
+        "seq": 539,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-05: Coffee and packaging: Cost when received; read as coffee_purchase by model",
+        "path": "rules"
+      },
+      {
+        "seq": 540,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 5000,
+            "debit": 5900.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 2000,
+            "debit": 0.0,
+            "credit": 5900.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "B-502": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 63,
+        "ts": "2026-12-08T16:32:38.080+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bills",
+        "raw": {
+          "ID": "B-502",
+          "Bill Date": "2026-05-06",
+          "Vendor": "Cascade Power",
+          "Bill Number": "CP-0426",
+          "Description": "Electric service",
+          "Received or Period": "April 2026",
+          "Amount": "432"
+        }
+      },
+      {
+        "seq": 109,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settled_by",
+        "bank": "K-513",
+        "ref": "CP-0426"
+      },
+      {
+        "seq": 140,
+        "ts": "2026-12-08T16:32:38.082+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "trues_up_accrual",
+        "ref": "CP-0426",
+        "accrued": 410.0,
+        "billed": 432.0,
+        "period": "2026-04"
+      },
+      {
+        "seq": 317,
+        "ts": "2026-12-08T16:32:53.015+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-06",
+        "verdict": "in month"
+      },
+      {
+        "seq": 318,
+        "ts": "2026-12-08T16:32:53.015+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-10",
+        "verdict": "applies",
+        "why": "The bill comes one month late. At month end, estimate the current month using the most recent actual bill then record only the difference"
+      },
+      {
+        "seq": 542,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "math",
+        "formula": "bill 432.00 for 2026-04 replaces accrual CP-0426 410.00; difference 22.00 to Utilities",
+        "accrued": 410.0,
+        "billed": 432.0,
+        "difference": 22.0
+      },
+      {
+        "seq": 543,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Computation",
+        "reason": "R-10: bill 432.00 for 2026-04 replaces accrual CP-0426 410.00; difference 22.00 to Utilities",
+        "path": "rules"
+      },
+      {
+        "seq": 544,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 2050,
+            "debit": 410.0,
+            "credit": 0.0,
+            "decided_by": "Computation"
+          },
+          {
+            "account": 6550,
+            "debit": 22.0,
+            "credit": 0.0,
+            "decided_by": "Computation"
+          },
+          {
+            "account": 2000,
+            "debit": 0.0,
+            "credit": 432.0,
+            "decided_by": "Computation"
+          }
+        ]
+      }
+    ]
+  },
+  "B-503": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 64,
+        "ts": "2026-12-08T16:32:38.080+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bills",
+        "raw": {
+          "ID": "B-503",
+          "Bill Date": "2026-05-08",
+          "Vendor": "Boxline Packaging",
+          "Bill Number": "BX-7815",
+          "Description": "Retail bags and labels (PO 611)",
+          "Received or Period": "2026-05-07",
+          "Amount": "486"
+        }
+      },
+      {
+        "seq": 121,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settled_by",
+        "bank": "K-519",
+        "ref": "BX-7815"
+      },
+      {
+        "seq": 194,
+        "ts": "2026-12-08T16:32:53.009+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "model",
+        "why_read": "bill: the vendor and description say what was bought",
+        "tag": "retail_packaging",
+        "confidence": "high",
+        "why": "The Boxline Packaging bill is for retail bags and labels, the same kind of item as the April bill B-403.",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "Retail bags and labels (PO 611)"
+          }
+        ],
+        "precedent": "B-403",
+        "call": {
+          "cache": "miss",
+          "model": "claude-opus-5-5",
+          "request_id": "req_011Chpaane8mvpiinhG42Pdv",
+          "attempts": 1,
+          "problems": null,
+          "answered": true
+        }
+      },
+      {
+        "seq": 319,
+        "ts": "2026-12-08T16:32:53.015+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-07",
+        "verdict": "in month"
+      },
+      {
+        "seq": 320,
+        "ts": "2026-12-08T16:32:53.015+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-05",
+        "verdict": "applies",
+        "why": "Cost when received"
+      },
+      {
+        "seq": 546,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-05: Coffee and packaging: Cost when received; read as retail_packaging by model",
+        "path": "rules"
+      },
+      {
+        "seq": 547,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 5100,
+            "debit": 486.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 2000,
+            "debit": 0.0,
+            "credit": 486.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "B-504": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 65,
+        "ts": "2026-12-08T16:32:38.080+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bills",
+        "raw": {
+          "ID": "B-504",
+          "Bill Date": "2026-05-08",
+          "Vendor": "Boxline Packaging",
+          "Bill Number": "BX-7816",
+          "Description": "Retail bags and labels (PO 612)",
+          "Received or Period": "2026-05-07",
+          "Amount": "486"
+        }
+      },
+      {
+        "seq": 124,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settled_by",
+        "bank": "K-520",
+        "ref": "BX-7816"
+      },
+      {
+        "seq": 195,
+        "ts": "2026-12-08T16:32:53.009+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "model",
+        "why_read": "bill: the vendor and description say what was bought",
+        "tag": "retail_packaging",
+        "confidence": "high",
+        "why": "The Boxline Packaging bill is for retail bags and labels, the same kind of item as the April bill B-403.",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "Retail bags and labels (PO 612)"
+          }
+        ],
+        "precedent": "B-403",
+        "call": {
+          "cache": "miss",
+          "model": "claude-opus-5-5",
+          "request_id": "req_011ChpaanddmfTVt7dVK2u6w",
+          "attempts": 1,
+          "problems": null,
+          "answered": true
+        }
+      },
+      {
+        "seq": 321,
+        "ts": "2026-12-08T16:32:53.015+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-07",
+        "verdict": "in month"
+      },
+      {
+        "seq": 322,
+        "ts": "2026-12-08T16:32:53.015+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-05",
+        "verdict": "applies",
+        "why": "Cost when received"
+      },
+      {
+        "seq": 549,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-05: Coffee and packaging: Cost when received; read as retail_packaging by model",
+        "path": "rules"
+      },
+      {
+        "seq": 550,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 5100,
+            "debit": 486.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 2000,
+            "debit": 0.0,
+            "credit": 486.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "B-505": {
+    "coverage": {
+      "state": "duplicate",
+      "of": "B-501"
+    },
+    "trail": [
+      {
+        "seq": 66,
+        "ts": "2026-12-08T16:32:38.080+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bills",
+        "raw": {
+          "ID": "B-505",
+          "Bill Date": "2026-05-12",
+          "Vendor": "Harbor Bean Imports",
+          "Bill Number": "HB2217R",
+          "Description": "Green coffee (20 bags)",
+          "Received or Period": "2026-05-04",
+          "Amount": "5900"
+        }
+      },
+      {
+        "seq": 80,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "duplicate_of",
+        "of": "B-501",
+        "basis": "same vendor, amount, received date and bill number ('HB2217R' reads as HB-2217)"
+      },
+      {
+        "seq": 81,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "flag",
+        "message": "duplicate of B-501: not booked; confirm with the vendor"
+      }
+    ]
+  },
+  "B-506": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 67,
+        "ts": "2026-12-08T16:32:38.080+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bills",
+        "raw": {
+          "ID": "B-506",
+          "Bill Date": "2026-05-13",
+          "Vendor": "Palletwise Carriers",
+          "Bill Number": "PW-90",
+          "Description": "3 pallets green coffee (port to roastery)",
+          "Received or Period": "2026-05-12",
+          "Amount": "515"
+        }
+      },
+      {
+        "seq": 196,
+        "ts": "2026-12-08T16:32:53.009+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "model",
+        "why_read": "bill: the vendor and description say what was bought",
+        "tag": "inbound_coffee_freight",
+        "confidence": "high",
+        "why": "The Palletwise Carriers bill is freight moving three pallets of green coffee from the port to the roastery.",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "3 pallets green coffee (port to roastery)"
+          }
+        ],
+        "call": {
+          "cache": "miss",
+          "model": "claude-opus-5-5",
+          "request_id": "req_011ChpaaneddS1r8ipjr9vYS",
+          "attempts": 1,
+          "problems": null,
+          "answered": true
+        }
+      },
+      {
+        "seq": 323,
+        "ts": "2026-12-08T16:32:53.015+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-12",
+        "verdict": "in month"
+      },
+      {
+        "seq": 324,
+        "ts": "2026-12-08T16:32:53.015+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "C-09",
+        "verdict": "applies",
+        "why": "Coffee Beans"
+      },
+      {
+        "seq": 552,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Correction",
+        "reason": "C-09: Any carrier, inbound coffee only: Coffee Beans; read as inbound_coffee_freight by model",
+        "path": "rules"
+      },
+      {
+        "seq": 553,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 5000,
+            "debit": 515.0,
+            "credit": 0.0,
+            "decided_by": "Correction"
+          },
+          {
+            "account": 2000,
+            "debit": 0.0,
+            "credit": 515.0,
+            "decided_by": "Correction"
+          }
+        ]
+      }
+    ]
+  },
+  "B-507": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 68,
+        "ts": "2026-12-08T16:32:38.080+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bills",
+        "raw": {
+          "ID": "B-507",
+          "Bill Date": "2026-05-14",
+          "Vendor": "Northway Freight",
+          "Bill Number": "NF-5610",
+          "Description": "Wholesale orders (roastery to customers)",
+          "Received or Period": "2026-05-14",
+          "Amount": "310"
+        }
+      },
+      {
+        "seq": 197,
+        "ts": "2026-12-08T16:32:53.010+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "model",
+        "why_read": "bill: the vendor and description say what was bought",
+        "tag": "outbound_freight",
+        "confidence": "high",
+        "why": "This Northway Freight bill is for shipping wholesale orders from the roastery to customers, which is outbound freight, the same kind of charge as April's bill B-405.",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "Wholesale orders (roastery to customers)"
+          },
+          {
+            "source": "row",
+            "quote": "Northway Freight"
+          }
+        ],
+        "precedent": "B-405",
+        "call": {
+          "cache": "miss",
+          "model": "claude-opus-5-5",
+          "request_id": "req_011ChpaanedUrSG9aWCLDuw1",
+          "attempts": 1,
+          "problems": null,
+          "answered": true
+        }
+      },
+      {
+        "seq": 325,
+        "ts": "2026-12-08T16:32:53.015+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-14",
+        "verdict": "in month"
+      },
+      {
+        "seq": 326,
+        "ts": "2026-12-08T16:32:53.015+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "C-03",
+        "verdict": "applies",
+        "why": "Shipping and Fulfillment"
+      },
+      {
+        "seq": 555,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Correction",
+        "reason": "C-03: All Northway Freight: Shipping and Fulfillment; read as outbound_freight by model",
+        "path": "rules"
+      },
+      {
+        "seq": 556,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 5200,
+            "debit": 310.0,
+            "credit": 0.0,
+            "decided_by": "Correction"
+          },
+          {
+            "account": 2000,
+            "debit": 0.0,
+            "credit": 310.0,
+            "decided_by": "Correction"
+          }
+        ]
+      }
+    ]
+  },
+  "B-508": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 69,
+        "ts": "2026-12-08T16:32:38.080+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bills",
+        "raw": {
+          "ID": "B-508",
+          "Bill Date": "2026-05-15",
+          "Vendor": "Millstone Equipment",
+          "Bill Number": "ME-319",
+          "Description": "Bean grinder",
+          "Received or Period": "2026-05-15",
+          "Amount": "2350"
+        }
+      },
+      {
+        "seq": 85,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "group",
+        "key": "Millstone Equipment|ME-319",
+        "members": [
+          "B-508",
+          "B-513"
+        ],
+        "total": 2590.0
+      },
+      {
+        "seq": 198,
+        "ts": "2026-12-08T16:32:53.010+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "model",
+        "why_read": "bill: the vendor and description say what was bought",
+        "tag": "new_equipment",
+        "confidence": "high",
+        "why": "The bill is for a bean grinder from an equipment vendor, billed with delivery and installation on the same bill number, like the April packing table that was booked as equipment.",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "Bean grinder"
+          },
+          {
+            "source": "row",
+            "quote": "Millstone Equipment"
+          },
+          {
+            "source": "row",
+            "quote": "ME-319"
+          }
+        ],
+        "precedent": "B-411",
+        "call": {
+          "cache": "miss",
+          "model": "claude-opus-5-5",
+          "request_id": "req_011Chpaande1bBGMXE7uLd6h",
+          "attempts": 1,
+          "problems": null,
+          "answered": true
+        }
+      },
+      {
+        "seq": 327,
+        "ts": "2026-12-08T16:32:53.016+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-15",
+        "verdict": "in month"
+      },
+      {
+        "seq": 328,
+        "ts": "2026-12-08T16:32:53.016+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-08",
+        "verdict": "overridden",
+        "why": "C-10 overrides it"
+      },
+      {
+        "seq": 329,
+        "ts": "2026-12-08T16:32:53.016+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "C-10",
+        "verdict": "applies",
+        "why": "Equipment"
+      },
+      {
+        "seq": 558,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "math",
+        "formula": "ME-319 total 2,590.00 (2,350.00 + 240.00) vs threshold 2,500.00"
+      },
+      {
+        "seq": 559,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Correction",
+        "reason": "C-10: Every equipment purchase: Equipment; ME-319 total 2,590.00 (2,350.00 + 240.00) >= 2,500.00: Equipment; read as new_equipment by model",
+        "path": "rules"
+      },
+      {
+        "seq": 560,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1500,
+            "debit": 2350.0,
+            "credit": 0.0,
+            "decided_by": "Correction"
+          },
+          {
+            "account": 2000,
+            "debit": 0.0,
+            "credit": 2350.0,
+            "decided_by": "Correction"
+          }
+        ]
+      }
+    ]
+  },
+  "B-509": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 70,
+        "ts": "2026-12-08T16:32:38.080+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bills",
+        "raw": {
+          "ID": "B-509",
+          "Bill Date": "2026-05-18",
+          "Vendor": "Brightline Roaster Service",
+          "Bill Number": "BR-131",
+          "Description": "Replace failed burner on existing roaster",
+          "Received or Period": "2026-05-18",
+          "Amount": "2760"
+        }
+      },
+      {
+        "seq": 133,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settled_by",
+        "bank": "K-524",
+        "ref": "BR-131"
+      },
+      {
+        "seq": 199,
+        "ts": "2026-12-08T16:32:53.010+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "model",
+        "why_read": "bill: the vendor and description say what was bought",
+        "tag": "repair_existing_equipment",
+        "confidence": "high",
+        "why": "The bill is for replacing a failed burner on the roaster the business already owns, which is a repair, matching how the April Brightline bill was booked.",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "Replace failed burner on existing roaster"
+          }
+        ],
+        "precedent": "B-406",
+        "call": {
+          "cache": "miss",
+          "model": "claude-opus-5-5",
+          "request_id": "req_011Chpaazp7dhGBMLtZzKCBX",
+          "attempts": 1,
+          "problems": null,
+          "answered": true
+        }
+      },
+      {
+        "seq": 330,
+        "ts": "2026-12-08T16:32:53.016+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-18",
+        "verdict": "in month"
+      },
+      {
+        "seq": 331,
+        "ts": "2026-12-08T16:32:53.016+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "C-06",
+        "verdict": "applies",
+        "why": "Repairs and Maintenance"
+      },
+      {
+        "seq": 562,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Correction",
+        "reason": "C-06: Every repair to equipment we own: Repairs and Maintenance; read as repair_existing_equipment by model",
+        "path": "rules"
+      },
+      {
+        "seq": 563,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 6450,
+            "debit": 2760.0,
+            "credit": 0.0,
+            "decided_by": "Correction"
+          },
+          {
+            "account": 2000,
+            "debit": 0.0,
+            "credit": 2760.0,
+            "decided_by": "Correction"
+          }
+        ]
+      }
+    ]
+  },
+  "B-510": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 71,
+        "ts": "2026-12-08T16:32:38.080+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bills",
+        "raw": {
+          "ID": "B-510",
+          "Bill Date": "2026-05-19",
+          "Vendor": "Harbor Bean Imports",
+          "Bill Number": "HB-2225",
+          "Description": "Sample coffee for new wholesale blend testing",
+          "Received or Period": "2026-05-19",
+          "Amount": "280"
+        }
+      },
+      {
+        "seq": 200,
+        "ts": "2026-12-08T16:32:53.010+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "model",
+        "why_read": "bill: the vendor and description say what was bought",
+        "tag": "coffee_samples",
+        "confidence": "high",
+        "why": "The bill describes coffee bought as samples to test a new wholesale blend, not green coffee to roast for sale.",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "Sample coffee for new wholesale blend testing"
+          }
+        ],
+        "call": {
+          "cache": "miss",
+          "model": "claude-opus-5-5",
+          "request_id": "req_011Chpab1XnDW3eWUAYt6zA8",
+          "attempts": 1,
+          "problems": null,
+          "answered": true
+        }
+      },
+      {
+        "seq": 332,
+        "ts": "2026-12-08T16:32:53.016+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-19",
+        "verdict": "in month"
+      },
+      {
+        "seq": 333,
+        "ts": "2026-12-08T16:32:53.016+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-07",
+        "verdict": "applies",
+        "why": "Coffee Beans"
+      },
+      {
+        "seq": 565,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Rule",
+        "reason": "R-07: Coffee samples: Coffee Beans; read as coffee_samples by model",
+        "path": "rules"
+      },
+      {
+        "seq": 566,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 5000,
+            "debit": 280.0,
+            "credit": 0.0,
+            "decided_by": "Rule"
+          },
+          {
+            "account": 2000,
+            "debit": 0.0,
+            "credit": 280.0,
+            "decided_by": "Rule"
+          }
+        ]
+      }
+    ]
+  },
+  "B-511": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 72,
+        "ts": "2026-12-08T16:32:38.080+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bills",
+        "raw": {
+          "ID": "B-511",
+          "Bill Date": "2026-05-21",
+          "Vendor": "Boxline Packaging",
+          "Bill Number": "BX-7850",
+          "Description": "Shipping boxes",
+          "Received or Period": "2026-05-21",
+          "Amount": "512"
+        }
+      },
+      {
+        "seq": 201,
+        "ts": "2026-12-08T16:32:53.010+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "model",
+        "why_read": "bill: the vendor and description say what was bought",
+        "tag": "shipping_boxes",
+        "confidence": "high",
+        "why": "The Boxline Packaging bill is described as shipping boxes, the same kind of item as the April shipping-box bill B-409.",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "Shipping boxes"
+          },
+          {
+            "source": "row",
+            "quote": "Boxline Packaging"
+          }
+        ],
+        "precedent": "B-409",
+        "call": {
+          "cache": "miss",
+          "model": "claude-opus-5-5",
+          "request_id": "req_011Chpab1rsKwMWZtbNdmxXV",
+          "attempts": 1,
+          "problems": null,
+          "answered": true
+        }
+      },
+      {
+        "seq": 334,
+        "ts": "2026-12-08T16:32:53.016+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-21",
+        "verdict": "in month"
+      },
+      {
+        "seq": 335,
+        "ts": "2026-12-08T16:32:53.016+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-06",
+        "verdict": "overridden",
+        "why": "C-08 overrides it"
+      },
+      {
+        "seq": 336,
+        "ts": "2026-12-08T16:32:53.016+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "C-08",
+        "verdict": "applies",
+        "why": "Packaging"
+      },
+      {
+        "seq": 568,
+        "ts": "2026-12-08T16:32:53.023+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Correction",
+        "reason": "C-08: Every shipping box purchase: Packaging; read as shipping_boxes by model",
+        "path": "rules"
+      },
+      {
+        "seq": 569,
+        "ts": "2026-12-08T16:32:53.023+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 5100,
+            "debit": 512.0,
+            "credit": 0.0,
+            "decided_by": "Correction"
+          },
+          {
+            "account": 2000,
+            "debit": 0.0,
+            "credit": 512.0,
+            "decided_by": "Correction"
+          }
+        ]
+      }
+    ]
+  },
+  "B-512": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 73,
+        "ts": "2026-12-08T16:32:38.080+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bills",
+        "raw": {
+          "ID": "B-512",
+          "Bill Date": "2026-05-22",
+          "Vendor": "Northway Freight",
+          "Bill Number": "NF-5644",
+          "Description": "Mixed load: 2 pallets green coffee in ($260), 1 pallet wholesale orders out ($130)",
+          "Received or Period": "2026-05-22",
+          "Amount": "390"
+        }
+      },
+      {
+        "seq": 202,
+        "ts": "2026-12-08T16:32:53.010+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "model",
+        "why_read": "bill: the vendor and description say what was bought",
+        "tag": "inbound_coffee_freight",
+        "confidence": "high",
+        "why": "The Northway Freight bill states a mixed load with $260 for green coffee pallets coming in and $130 for wholesale orders going out, so it splits between inbound coffee freight and outbound freight.",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "Mixed load: 2 pallets green coffee in ($260), 1 pallet wholesale orders out ($130)"
+          }
+        ],
+        "split": [
+          {
+            "tag": "inbound_coffee_freight",
+            "amount": 260.0,
+            "quote": "2 pallets green coffee in ($260)"
+          },
+          {
+            "tag": "outbound_freight",
+            "amount": 130.0,
+            "quote": "1 pallet wholesale orders out ($130)"
+          }
+        ],
+        "call": {
+          "cache": "miss",
+          "model": "claude-opus-5-5",
+          "request_id": "req_011Chpab2U5r5vUFVdCmnotg",
+          "attempts": 1,
+          "problems": null,
+          "answered": true
+        }
+      },
+      {
+        "seq": 337,
+        "ts": "2026-12-08T16:32:53.016+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-22",
+        "verdict": "in month"
+      },
+      {
+        "seq": 338,
+        "ts": "2026-12-08T16:32:53.016+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "C-03",
+        "verdict": "overridden",
+        "why": "C-09 overrides it"
+      },
+      {
+        "seq": 339,
+        "ts": "2026-12-08T16:32:53.016+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "C-09",
+        "verdict": "applies",
+        "why": "Coffee Beans"
+      },
+      {
+        "seq": 340,
+        "ts": "2026-12-08T16:32:53.016+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "part": "inbound_coffee_freight",
+        "id": "C-03",
+        "verdict": "overridden",
+        "why": "C-09 overrides it"
+      },
+      {
+        "seq": 341,
+        "ts": "2026-12-08T16:32:53.016+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "part": "inbound_coffee_freight",
+        "id": "C-09",
+        "verdict": "applies",
+        "why": "Coffee Beans"
+      },
+      {
+        "seq": 342,
+        "ts": "2026-12-08T16:32:53.016+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "part": "outbound_freight",
+        "id": "C-03",
+        "verdict": "applies",
+        "why": "Shipping and Fulfillment"
+      },
+      {
+        "seq": 571,
+        "ts": "2026-12-08T16:32:53.023+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Correction",
+        "reason": "C-09: Any carrier, inbound coffee only: Coffee Beans; part of 390.00; read as inbound_coffee_freight by model",
+        "path": "rules"
+      },
+      {
+        "seq": 572,
+        "ts": "2026-12-08T16:32:53.023+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 5000,
+            "debit": 260.0,
+            "credit": 0.0,
+            "decided_by": "Correction"
+          },
+          {
+            "account": 5200,
+            "debit": 130.0,
+            "credit": 0.0,
+            "decided_by": "Correction"
+          },
+          {
+            "account": 2000,
+            "debit": 0.0,
+            "credit": 390.0,
+            "decided_by": "Correction"
+          }
+        ]
+      }
+    ]
+  },
+  "B-513": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 74,
+        "ts": "2026-12-08T16:32:38.080+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bills",
+        "raw": {
+          "ID": "B-513",
+          "Bill Date": "2026-05-22",
+          "Vendor": "Millstone Equipment",
+          "Bill Number": "ME-319",
+          "Description": "Delivery and installation",
+          "Received or Period": "2026-05-22",
+          "Amount": "240"
+        }
+      },
+      {
+        "seq": 86,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "group",
+        "key": "Millstone Equipment|ME-319",
+        "members": [
+          "B-508",
+          "B-513"
+        ],
+        "total": 2590.0
+      },
+      {
+        "seq": 203,
+        "ts": "2026-12-08T16:32:53.010+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "model",
+        "why_read": "bill: the vendor and description say what was bought",
+        "tag": "new_equipment",
+        "confidence": "high",
+        "why": "The delivery and installation charge is billed on the same Millstone Equipment bill ME-319 as the new bean grinder, so it is part of the new equipment, just as the April delivery and setup on ME-302 was.",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "Delivery and installation"
+          },
+          {
+            "source": "row",
+            "quote": "ME-319"
+          },
+          {
+            "source": "row",
+            "quote": "Millstone Equipment"
+          }
+        ],
+        "precedent": "B-412",
+        "call": {
+          "cache": "miss",
+          "model": "claude-opus-5-5",
+          "request_id": "req_011ChpabAXWq9L7VirTj98g3",
+          "attempts": 1,
+          "problems": null,
+          "answered": true
+        }
+      },
+      {
+        "seq": 343,
+        "ts": "2026-12-08T16:32:53.016+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-22",
+        "verdict": "in month"
+      },
+      {
+        "seq": 344,
+        "ts": "2026-12-08T16:32:53.016+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-08",
+        "verdict": "overridden",
+        "why": "C-10 overrides it"
+      },
+      {
+        "seq": 345,
+        "ts": "2026-12-08T16:32:53.016+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "C-10",
+        "verdict": "applies",
+        "why": "Equipment"
+      },
+      {
+        "seq": 574,
+        "ts": "2026-12-08T16:32:53.023+00:00",
+        "stage": "compute",
+        "step": "math",
+        "formula": "ME-319 total 2,590.00 (2,350.00 + 240.00) vs threshold 2,500.00"
+      },
+      {
+        "seq": 575,
+        "ts": "2026-12-08T16:32:53.023+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Correction",
+        "reason": "C-10: Every equipment purchase: Equipment; ME-319 total 2,590.00 (2,350.00 + 240.00) >= 2,500.00: Equipment; read as new_equipment by model",
+        "path": "rules"
+      },
+      {
+        "seq": 576,
+        "ts": "2026-12-08T16:32:53.023+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1500,
+            "debit": 240.0,
+            "credit": 0.0,
+            "decided_by": "Correction"
+          },
+          {
+            "account": 2000,
+            "debit": 0.0,
+            "credit": 240.0,
+            "decided_by": "Correction"
+          }
+        ]
+      }
+    ]
+  },
+  "B-514": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 75,
+        "ts": "2026-12-08T16:32:38.080+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bills",
+        "raw": {
+          "ID": "B-514",
+          "Bill Date": "2026-05-26",
+          "Vendor": "Alder & Finch",
+          "Bill Number": "AF-0526",
+          "Description": "May accounting services",
+          "Received or Period": "May 2026",
+          "Amount": "650"
+        }
+      },
+      {
+        "seq": 204,
+        "ts": "2026-12-08T16:32:53.010+00:00",
+        "stage": "read",
+        "step": "read",
+        "by": "alias",
+        "why_read": "bill: the vendor and description say what was bought",
+        "tag": "professional_services",
+        "alias": "V-alder_finch",
+        "vendor": "Alder & Finch",
+        "confidence": "high",
+        "evidence": [
+          {
+            "source": "row",
+            "quote": "Alder & Finch"
+          }
+        ],
+        "why": "vendor alias V-alder_finch: ALDER & FINCH is professional_services (Accounting, legal or other professional services)"
+      },
+      {
+        "seq": 346,
+        "ts": "2026-12-08T16:32:53.016+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-26",
+        "verdict": "in month"
+      },
+      {
+        "seq": 347,
+        "ts": "2026-12-08T16:32:53.016+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "T-professional_services",
+        "verdict": "applies",
+        "why": "no rule or correction covers professional_services: standing default 6350 Professional Fees"
+      },
+      {
+        "seq": 578,
+        "ts": "2026-12-08T16:32:53.023+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Tag",
+        "reason": "T-professional_services: professional_services -> 6350 Professional Fees; read as professional_services by alias V-alder_finch",
+        "path": "rules"
+      },
+      {
+        "seq": 579,
+        "ts": "2026-12-08T16:32:53.023+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 6350,
+            "debit": 650.0,
+            "credit": 0.0,
+            "decided_by": "Tag"
+          },
+          {
+            "account": 2000,
+            "debit": 0.0,
+            "credit": 650.0,
+            "decided_by": "Tag"
+          }
+        ]
+      }
+    ]
+  },
+  "B-515": {
+    "coverage": {
+      "state": "deferred",
+      "month": "2026-06",
+      "cite": "R-01"
+    },
+    "trail": [
+      {
+        "seq": 76,
+        "ts": "2026-12-08T16:32:38.080+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "May Bills",
+        "raw": {
+          "ID": "B-515",
+          "Bill Date": "2026-05-29",
+          "Vendor": "Harbor Bean Imports",
+          "Bill Number": "HB-2231",
+          "Description": "Green coffee (16 bags)",
+          "Received or Period": "2026-06-02",
+          "Amount": "4760"
+        }
+      },
+      {
+        "seq": 348,
+        "ts": "2026-12-08T16:32:53.016+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-06-02",
+        "verdict": "deferred to 2026-06",
+        "cite": "R-01"
+      },
+      {
+        "seq": 582,
+        "ts": "2026-12-08T16:32:53.023+00:00",
+        "stage": "compute",
+        "step": "flag",
+        "review": "deferred",
+        "message": "belongs to 2026-06 (R-01: deciding date 2026-06-02 is after 2026-05-31): not booked now"
+      }
+    ]
+  },
+  "W-1050": {
+    "coverage": {
+      "state": "booked"
+    },
+    "trail": [
+      {
+        "seq": 77,
+        "ts": "2026-12-08T16:32:38.080+00:00",
+        "stage": "load",
+        "step": "input",
+        "tab": "Apr Wholesale Invoices",
+        "raw": {
+          "Invoice": "W-1050",
+          "Invoice Date": "2026-04-30",
+          "Ship Date": "2026-05-02",
+          "Customer": "Birch Hotel",
+          "Description": "Wholesale coffee",
+          "Amount": "2040"
+        },
+        "carried_in_from": "apr"
+      },
+      {
+        "seq": 118,
+        "ts": "2026-12-08T16:32:38.081+00:00",
+        "stage": "match",
+        "step": "match",
+        "relation": "settled_by",
+        "bank": "K-517",
+        "ref": "W-1050"
+      },
+      {
+        "seq": 312,
+        "ts": "2026-12-08T16:32:53.015+00:00",
+        "stage": "resolve",
+        "step": "date",
+        "date": "2026-05-02",
+        "verdict": "in month"
+      },
+      {
+        "seq": 313,
+        "ts": "2026-12-08T16:32:53.015+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "C-12",
+        "verdict": "applies",
+        "why": "Not April income"
+      },
+      {
+        "seq": 314,
+        "ts": "2026-12-08T16:32:53.015+00:00",
+        "stage": "resolve",
+        "step": "consider",
+        "id": "R-03",
+        "verdict": "outranked",
+        "why": "C-12 takes precedence (R-02)"
+      },
+      {
+        "seq": 536,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "decide",
+        "decided_by": "Correction",
+        "reason": "C-12: Every wholesale order: Not April income; shipped 2026-05-02",
+        "path": "rules"
+      },
+      {
+        "seq": 537,
+        "ts": "2026-12-08T16:32:53.022+00:00",
+        "stage": "compute",
+        "step": "lines",
+        "lines": [
+          {
+            "account": 1100,
+            "debit": 2040.0,
+            "credit": 0.0,
+            "decided_by": "Correction"
+          },
+          {
+            "account": 4100,
+            "debit": 0.0,
+            "credit": 2040.0,
+            "decided_by": "Correction"
+          }
+        ]
+      }
+    ]
+  }
+}

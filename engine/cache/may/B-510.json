@@ -1,0 +1,19 @@
+{
+  "key": "8fc9b0acc0ea158d78feaea31346636b49f2c4ba4184344347ec6bda41204cce",
+  "prompt_version": "read-2026-12-07.3",
+  "model": "claude-opus-5-5",
+  "request_id": "req_011Chpab1XnDW3eWUAYt6zA8",
+  "source_id": "B-510",
+  "reading": {
+    "tag": "coffee_samples",
+    "confidence": "high",
+    "why": "The bill describes coffee bought as samples to test a new wholesale blend, not green coffee to roast for sale.",
+    "evidence": [
+      {
+        "source": "row",
+        "quote": "Sample coffee for new wholesale blend testing"
+      }
+    ]
+  },
+  "problems": null
+}

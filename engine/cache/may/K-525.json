@@ -1,0 +1,24 @@
+{
+  "key": "b77f1dc7e3cd9bdd9e975eac8dc0da6cd1ec0a7993fd33cb98f96bc43e199758",
+  "prompt_version": "read-2026-12-07.3",
+  "model": "claude-opus-5-5",
+  "request_id": "req_011ChpabYhGENU4P9L3pgkrf",
+  "source_id": "K-525",
+  "reading": {
+    "tag": "rent",
+    "confidence": "high",
+    "why": "The owner confirms this payment to Harborview Properties is the June rent paid early, at the new rent of $3,350, matching how April rent was booked.",
+    "evidence": [
+      {
+        "source": "row",
+        "quote": "HARBORVIEW PROPERTIES JUN RENT"
+      },
+      {
+        "source": "M-506",
+        "quote": "Harborview wanted June early, so rent went out today. New rent is $3,350."
+      }
+    ],
+    "precedent": "K-401"
+  },
+  "problems": null
+}

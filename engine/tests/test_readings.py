@@ -87,6 +87,18 @@ def test_context_holds_evidence_not_answers(closed):
     assert may["CC-507"]["notes"] and "CC-506" in may["CC-507"]["notes"][0]
 
 
+def test_the_first_of_two_identical_charges_is_told_it_is_the_first(closed):
+    """M-501: "Pingmail charged us twice on the 11th... the second $89 comes back." The reader of CC-506 must
+    know CC-506 is the first charge and CC-507 the repeat, or it cannot tell the plan from the refund (May's
+    live run sent CC-506 to Ask Client at medium confidence for exactly that). April has no such pair, so
+    none of April's prompts change and its committed answers keep their cache keys."""
+    may = closed["may"]["readings"]["contexts"]
+    assert may["CC-506"]["notes"] == ["code found the same date, description and amount again on CC-507: this row "
+                                      "is the first of these identical charges, and CC-507 is the repeat"]
+    assert len(may["CC-507"]["notes"]) == 2 and "repeat" not in may["CC-507"]["notes"][0]   # the repeat: unchanged
+    assert all(not c["notes"] or "is the first" not in c["notes"][0] for c in closed["apr"]["readings"]["contexts"].values())
+
+
 def test_vendor_history_is_april_as_apr_entries_booked_it(rules):
     """May's history is April's rows by vendor as Apr Entries booked them, after corrections: the account
     other than the row's own side (Checking, the card, Accounts Payable), and the Correction column's ids.

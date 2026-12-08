@@ -1,0 +1,51 @@
+[
+  {
+    "source_id": "K-518",
+    "kind": "ask_client",
+    "message": "On 2026-05-21 the business received $1,840.00 by \"ONLINE TRANSFER REF 88213\". Who sent this money and what was it for (for example, a wholesale customer paying ahead of an order, or the owner putting money into the business)?",
+    "why": "read as unknown with low confidence: The row is an incoming online transfer with only a reference number, no open document matches it, and the only nearby message is about a Toyland purchase, not this deposit."
+  },
+  {
+    "source_id": "CC-508",
+    "kind": "message_conflict",
+    "message": "M-502 (\"Please book the CircuitBay laptop to office supplies.\") asks to book it as office_supplies (6250); R-11 books it to [3000]: the rule was followed",
+    "message_id": "M-502",
+    "quote": "Please book the CircuitBay laptop to office supplies.",
+    "asked_tag": "office_supplies",
+    "asked_account": 6250
+  },
+  {
+    "source_id": "CC-516",
+    "kind": "ask_client",
+    "message": "On 2026-05-25 the card shows a $212.40 charge from \"SQ *MARKET ST 4471\". What was this purchase, and was it for the business?",
+    "why": "read as unknown with low confidence: The card line shows only a Square merchant name with no message or history explaining what was bought, so the client needs to say what it was."
+  },
+  {
+    "source_id": "W-1056",
+    "kind": "partial",
+    "message": "20 of 60 units (600.00) not shipped yet: income of the month they ship, not May",
+    "not_booked": 600.0
+  },
+  {
+    "source_id": "W-1057",
+    "kind": "deferred",
+    "message": "belongs to 2026-06 (C-12: deciding date 2026-06-01 is after 2026-05-31): not booked now",
+    "month": "2026-06"
+  },
+  {
+    "source_id": "B-515",
+    "kind": "deferred",
+    "message": "belongs to 2026-06 (R-01: deciding date 2026-06-02 is after 2026-05-31): not booked now",
+    "month": "2026-06"
+  },
+  {
+    "source_id": "B-505",
+    "kind": "match",
+    "message": "duplicate of B-501: not booked; confirm with the vendor"
+  },
+  {
+    "source_id": "CC-507",
+    "kind": "match",
+    "message": "repeats CC-506 on the same day: possible double charge"
+  }
+]

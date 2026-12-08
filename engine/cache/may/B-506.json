@@ -1,0 +1,19 @@
+{
+  "key": "4395ad9bc71ccd523a1d7387a9ee66cc860d02ae4ca747f6561f00b85c09fa68",
+  "prompt_version": "read-2026-12-07.3",
+  "model": "claude-opus-5-5",
+  "request_id": "req_011ChpaaneddS1r8ipjr9vYS",
+  "source_id": "B-506",
+  "reading": {
+    "tag": "inbound_coffee_freight",
+    "confidence": "high",
+    "why": "The Palletwise Carriers bill is freight moving three pallets of green coffee from the port to the roastery.",
+    "evidence": [
+      {
+        "source": "row",
+        "quote": "3 pallets green coffee (port to roastery)"
+      }
+    ]
+  },
+  "problems": null
+}

@@ -124,6 +124,7 @@ def test_cc507_repeats_cc506(months):
     """CC-507 is an identical same-day Pingmail charge. Marked, not dropped: R-13 decides it later."""
     assert rec(months, "may", "CC-507")["duplicate_of"] == "CC-506"
     assert "duplicate_of" not in rec(months, "may", "CC-506")
+    assert rec(months, "may", "CC-506")["repeated_by"] == ["CC-507"]   # the first charge knows its repeat
     assert months["may"][2].decisions["CC-507"]["coverage"] is None
 
 

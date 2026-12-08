@@ -9,7 +9,10 @@ What it finds, in this order (each step only sees rows the previous ones left in
   1. duplicates   bills: same vendor, amount, received date and bill number once normalized
                   (B-505 'HB2217R' re-sends B-501 'HB-2217'); a duplicate bill is never booked.
                   card: identical same-day charges (CC-507 repeats CC-506); booked later (R-13 if
-                  recoverable), so here it is only marked.
+                  recoverable), so here it is only marked. Both sides are marked: the repeat with
+                  duplicate_of, the first charge with repeated_by, so the reader of either row knows which
+                  of the two it is (M-501 says "the second $89 comes back": the reader of CC-506 needs to
+                  know CC-506 is the first).
   2. groups       bills from one vendor under one bill number (ME-319: grinder 2,350 + install 240).
                   C-10 tests the $2,500 equipment threshold on the group total, not each line.
   3. references   document numbers in bank descriptions ('HARBOR BEAN IMPORTS HB-2211').
@@ -32,7 +35,8 @@ the coverage hard check fails the run if any row is left without a state.
 Result of match_month():
   {"rows":   {source_id: {"refs": [...], "settles": [settlement, ...], "settlement": total,
                           "settled_by": [bank id, ...],
-                          "duplicate_of": id, "duplicate_basis": str, "group": key, "pattern": str,
+                          "duplicate_of": id, "duplicate_basis": str, "repeated_by": [card ids],
+                          "group": key, "pattern": str,
                           "counterparty": str, "loan_balance_before_c": int, "trues_up_accrual": ref,
                           "mentioned_in": [message id, ...], "booked_earlier": month, "flags": [str, ...]}},
    "groups": {key: {"key", "vendor", "bill_number", "members": [bill ids], "total_c"}},
@@ -139,12 +143,15 @@ class Matcher:
 
     def find_duplicate_charges(self):
         """Identical card charges on the same day (same description and amount): the later one is
-        marked duplicate_charge_of the first. Whether we get it back (R-13) is for the message and the
-        model to say, so the charge is still booked later, not dropped."""
+        marked duplicate_charge_of the first, and the first records it in repeated_by. Whether we get it
+        back (R-13) is for the message and the model to say, so the charge is still booked later, not
+        dropped. Marking the first too matters when a message says which of the two is refunded ('the
+        second $89 comes back'): without it, the first charge's reader cannot tell it is the first."""
         firsts = {}
         for c in sorted(self.rows["card"], key=lambda c: (c["date"], c["id"])):
             key = (c["date"], c["description"].upper(), c["amount_c"])
             if key in firsts:
+                self.rec(firsts[key]).setdefault("repeated_by", []).append(c["id"])
                 self.rec(c["id"]).update(duplicate_of=firsts[key], duplicate_basis="identical charge on the same day")
                 self.link(c["id"], "duplicate_charge_of", of=firsts[key], basis="identical charge on the same day")
                 self.flag(c["id"], f"repeats {firsts[key]} on the same day: possible double charge")

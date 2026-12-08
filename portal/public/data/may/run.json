@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "run_id": "may-20261208T163238Z-3548",
+  "month": "may",
+  "read_mode": "live",
+  "status": "passed",
+  "started_at": "2026-12-08T16:32:38.045+00:00",
+  "finished_at": "2026-12-08T16:32:53.035+00:00",
+  "duration_ms": 14989.3,
+  "git": {
+    "commit": "a3165b5",
+    "dirty": true,
+    "dirty_paths": [
+      "engine/match.py",
+      "engine/readings.py",
+      "engine/reset_month.py",
+      "engine/run.py"
+    ]
+  },
+  "inputs": {
+    "May_Bank.csv": "8872841d466bcf241c202338c537a9d9dd1b73659ab4c59dbdb8074b0a94f94b",
+    "May_Card.csv": "0bed7b559b645ee2b39ffc3705779e770aa7935946892164058e6347470bae11",
+    "May_Store_Payouts.csv": "e768c1f2b555d062860c3b64a93bd430066889dae230f6157cf4c7bfd48918a0",
+    "May_Wholesale_Invoices.csv": "d61b3641511180362da5058d7a3f74b234db888e18bd8ed880dccffc2a9554a0",
+    "May_Bills.csv": "7dd67b2fad09f3259ef8640260888c49008ae9dd08eba428964d44fdaf727a6c",
+    "May_Messages.csv": "27c19ccbcbb5dec75d495347f96f5d112624bf2e615b9d7039fa2307957d3ebe",
+    "Apr_Open_Items.csv": "8bf9b41b38d0d6bb57f2e2201059ec84ac73808c0e52c9b3c46d94cffdabec17",
+    "Apr_Wholesale_Invoices.csv": "334fcb4c82084fead650d3f1e0c76fde95602155e789b231cf1941adc003a014",
+    "Apr_Bills.csv": "30a6fdc616c934bd4babf56703f38e8e7430e44d0a2144e80e1e02644bfcb1b8"
+  },
+  "stages": [
+    {
+      "name": "load",
+      "status": "ok",
+      "started_at": "2026-12-08T16:32:38.077+00:00",
+      "ms": 3.4,
+      "counts": {
+        "bank": 26,
+        "card": 20,
+        "payouts": 6,
+        "invoices": 8,
+        "bills": 15,
+        "quarantined": 0
+      },
+      "error": null
+    },
+    {
+      "name": "match",
+      "status": "ok",
+      "started_at": "2026-12-08T16:32:38.081+00:00",
+      "ms": 1.0,
+      "counts": {
+        "settlements": 18,
+        "duplicates": 2,
+        "groups": 1,
+        "flags": 2
+      },
+      "error": null
+    },
+    {
+      "name": "read",
+      "status": "ok",
+      "started_at": "2026-12-08T16:32:38.082+00:00",
+      "ms": 14928.4,
+      "counts": {
+        "needed": 38,
+        "read": 38,
+        "by_alias": 15,
+        "by_live": 23,
+        "missing": 0,
+        "invalid": 0
+      },
+      "error": null
+    },
+    {
+      "name": "resolve",
+      "status": "ok",
+      "started_at": "2026-12-08T16:32:53.010+00:00",
+      "ms": 6.4,
+      "counts": {
+        "rules": 51,
+        "settlement": 18,
+        "unsure": 2,
+        "deferred": 2
+      },
+      "error": null
+    },
+    {
+      "name": "compute",
+      "status": "ok",
+      "started_at": "2026-12-08T16:32:53.016+00:00",
+      "ms": 6.3,
+      "counts": {
+        "entries": 71,
+        "review": 8
+      },
+      "error": null
+    },
+    {
+      "name": "month_end",
+      "status": "ok",
+      "started_at": "2026-12-08T16:32:53.023+00:00",
+      "ms": 0.4,
+      "counts": {
+        "entries": 3
+      },
+      "error": null
+    },
+    {
+      "name": "pnl",
+      "status": "ok",
+      "started_at": "2026-12-08T16:32:53.023+00:00",
+      "ms": 0.6,
+      "counts": {
+        "lines": 166
+      },
+      "error": null
+    }
+  ],
+  "coverage": {
+    "booked": 71,
+    "booked_earlier": 1,
+    "deferred": 2,
+    "duplicate": 1
+  },
+  "model": {
+    "calls": 23,
+    "input_tokens": 25591,
+    "output_tokens": 5782,
+    "cache_read_tokens": 48496,
+    "cache_write_tokens": 20512,
+    "retries": 0,
+    "fallbacks": 0,
+    "cost_usd": 0.33026,
+    "latency_ms": 80596.0
+  },
+  "warnings": [],
+  "errors": [],
+  "checks": {
+    "hard": {
+      "ok": true,
+      "problems": []
+    },
+    "load": {
+      "ok": true,
+      "problems": []
+    },
+    "sources": {
+      "ok": true,
+      "problems": []
+    },
+    "duplicates": {
+      "ok": true,
+      "problems": []
+    },
+    "pnl": {
+      "ok": true,
+      "problems": []
+    },
+    "ledger": {
+      "ok": true,
+      "problems": []
+    },
+    "readings": {
+      "ok": true,
+      "problems": []
+    },
+    "booked": {
+      "ok": true,
+      "problems": []
+    },
+    "review": {
+      "ok": true,
+      "problems": []
+    }
+  }
+}

@@ -47,9 +47,11 @@ fixture is for stage_eval.py only: the portal must show what the model read, so 
 Uncommitted changes (tracer.dirty_paths: the inputs, engine code, rules.json, fixtures or cached answers):
 run.json records them, and the kind of run decides what happens (dirty_refusal). A run that costs money
 (--read live) or is published is refused, so every published run.json and every paid model call names a
-commit that reproduces it; a cheap one (--read cache --no-publish) runs with a warning.
+commit that reproduces it; a cheap one (--read cache --no-publish) runs with a warning. --allow-dirty
+runs a refused one anyway, with a warning: run.json keeps git.dirty and the paths, and the portal's run strip
+says "with uncommitted changes", so the run is never mistaken for one its commit reproduces.
 
-Run:  .venv/bin/python engine/run.py --month apr|may [--read cache|live] [--refresh] [--no-publish]
+Run:  .venv/bin/python engine/run.py --month apr|may [--read cache|live] [--refresh] [--no-publish] [--allow-dirty]
 Exit: 0 published (or clean with --no-publish), 1 the gate failed (nothing published), 2 inputs missing,
       3 the publish step itself failed (the portal keeps its old data), 4 refused: uncommitted changes.
 Tested by engine/tests/test_run.py (the model is faked; nothing touches the network).
@@ -300,17 +302,21 @@ def close_month(month_key, read="cache", reader=None, refresh=False, publish_it=
     return result, t
 
 
-def dirty_refusal(read, publish_it, paths):
+def dirty_refusal(read, publish_it, paths, allow_dirty=False):
     """What to do about uncommitted changes, by the kind of run. Returns (refuse, message); message is None
     when the tree is clean. paths: tracer.dirty_paths() (None: git could not be read).
     Refused: a live read (it costs money) or a publish (the portal shows it), because their run.json must
-    name a commit that reproduces them. Allowed with a warning: everything else (cheap, local, not shown)."""
+    name a commit that reproduces them. Allowed with a warning: everything else (cheap, local, not shown),
+    and any run with allow_dirty (--allow-dirty, the accountant's explicit choice): run.json still records
+    git.dirty and the paths, and the portal's run strip says "with uncommitted changes"."""
     if paths == []:
         return False, None
     costly = read == "live" or publish_it
     what = ("git could not be read, so the run cannot be tied to a commit" if paths is None else
             f"uncommitted changes to what decides the books: {', '.join(paths[:8])}"
             + (f" and {len(paths) - 8} more" if len(paths) > 8 else ""))
+    if costly and allow_dirty:
+        return False, f"warning (--allow-dirty): {what}; run.json records them, and the recorded commit alone does not reproduce this run"
     if costly:
         kind = " and ".join(k for k, on in (("calls the model", read == "live"), ("publishes", publish_it)) if on)
         return True, f"refused: this run {kind}; {what}. Commit first, so run.json names a commit that reproduces it."
@@ -356,11 +362,13 @@ def main():
                     help="cache: committed model answers (default); live: call the model for rows not cached")
     ap.add_argument("--refresh", action="store_true", help="--read live: ignore cached answers")
     ap.add_argument("--no-publish", action="store_true", help="run and gate only; never touch the portal data")
+    ap.add_argument("--allow-dirty", action="store_true",
+                    help="run live or publish despite uncommitted changes; run.json and the portal mark the run dirty")
     a = ap.parse_args()
     if not (CSV_DIR / "Apr_Entries.csv").exists():
         print(f"missing {CSV_DIR}: run engine/export_csv.py first")
         sys.exit(EXIT_INPUTS)
-    refuse, message = dirty_refusal(a.read, not a.no_publish, dirty_paths())
+    refuse, message = dirty_refusal(a.read, not a.no_publish, dirty_paths(), a.allow_dirty)
     if message:
         print(f"RUN {a.month.upper()}: {message}")
     if refuse:

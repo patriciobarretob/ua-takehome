@@ -32,7 +32,9 @@ Context given for one row (build_context; read.py turns it into the prompt):
   candidates  bank lines only: open documents whose amount, or the sum of up to MAX_CANDIDATE_DOCS of
               them, equals the line. The reader picks one or none (match)
   related     bills code grouped with this one (same vendor and bill number: ME-319 grinder + install)
-  notes       what match found about the row (an identical charge on the same day)
+  notes       what match found about the row: an identical charge on the same day, on either side of the
+              pair (the repeat names the first; the first names its repeat, so "the second $89 comes back"
+              in M-501 can be placed)
   history     the prior closed month's rows of the same vendor as its approved entries booked them, after
               corrections: account, name and correction ids (booked_history; May sees Apr Entries). None for
               April: the replay must test the reading, not recall the answer
@@ -300,6 +302,12 @@ def match_notes(rec):
     if rec.get("duplicate_of"):
         notes.append(f"code found the same date, description and amount on {rec['duplicate_of']} "
                      f"({rec.get('duplicate_basis', 'identical')})")
+    if rec.get("repeated_by"):
+        # The first of identical same-day charges (match.find_duplicate_charges). Said plainly, so a message
+        # about "the second" charge can be placed: this row is the first, the repeat is the other one.
+        later = ", ".join(rec["repeated_by"])
+        notes.append(f"code found the same date, description and amount again on {later}: this row is the first "
+                     f"of these identical charges, and {later} is the repeat")
     for f in rec.get("flags", []):
         notes.append(f"code flag: {f}")
     return notes

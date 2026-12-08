@@ -1,0 +1,28 @@
+{
+  "key": "6f74d3588fd06c49797cbd649e66099cf673a1e146425db4adf7eb2672d7142d",
+  "prompt_version": "read-2026-12-07.3",
+  "model": "claude-opus-5-5",
+  "request_id": "req_011ChpabKF8uSbnYvkZWyDKu",
+  "source_id": "CC-508",
+  "reading": {
+    "tag": "personal_spend",
+    "confidence": "high",
+    "why": "The owner states the CircuitBay laptop is for the owner's daughter starting college, so it is a personal purchase paid with the business card, despite the request to book it to office supplies.",
+    "evidence": [
+      {
+        "source": "row",
+        "quote": "CIRCUITBAY LAPTOP"
+      },
+      {
+        "source": "M-502",
+        "quote": "It is for my daughter, she starts college in the fall."
+      }
+    ],
+    "client_says": {
+      "message": "M-502",
+      "quote": "Please book the CircuitBay laptop to office supplies.",
+      "tag": "office_supplies"
+    }
+  },
+  "problems": null
+}
