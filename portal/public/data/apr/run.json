@@ -1,15 +1,16 @@
 {
   "schema": 1,
-  "run_id": "apr-20261208T041042Z-b25b",
+  "run_id": "apr-20261208T160516Z-51ac",
   "month": "apr",
   "read_mode": "cache",
   "status": "passed",
-  "started_at": "2026-12-08T04:10:42.495+00:00",
-  "finished_at": "2026-12-08T04:10:42.553+00:00",
-  "duration_ms": 58.2,
+  "started_at": "2026-12-08T16:05:16.170+00:00",
+  "finished_at": "2026-12-08T16:05:16.238+00:00",
+  "duration_ms": 67.7,
   "git": {
-    "commit": "78c35fa",
-    "dirty": true
+    "commit": "665e1d9",
+    "dirty": false,
+    "dirty_paths": []
   },
   "inputs": {
     "Apr_Bank.csv": "0b58aeaa30a773d7c29370682fb05ce9be3335a5b0f4772eb8cf4734373a3249",
@@ -24,8 +25,8 @@
     {
       "name": "load",
       "status": "ok",
-      "started_at": "2026-12-08T04:10:42.527+00:00",
-      "ms": 1.8,
+      "started_at": "2026-12-08T16:05:16.204+00:00",
+      "ms": 5.5,
       "counts": {
         "bank": 26,
         "card": 17,
@@ -39,8 +40,8 @@
     {
       "name": "match",
       "status": "ok",
-      "started_at": "2026-12-08T04:10:42.528+00:00",
-      "ms": 0.9,
+      "started_at": "2026-12-08T16:05:16.210+00:00",
+      "ms": 1.0,
       "counts": {
         "settlements": 19,
         "duplicates": 0,
@@ -52,8 +53,8 @@
     {
       "name": "read",
       "status": "ok",
-      "started_at": "2026-12-08T04:10:42.529+00:00",
-      "ms": 14.0,
+      "started_at": "2026-12-08T16:05:16.211+00:00",
+      "ms": 15.6,
       "counts": {
         "needed": 32,
         "read": 32,
@@ -67,7 +68,7 @@
     {
       "name": "resolve",
       "status": "ok",
-      "started_at": "2026-12-08T04:10:42.543+00:00",
+      "started_at": "2026-12-08T16:05:16.226+00:00",
       "ms": 1.9,
       "counts": {
         "rules": 47,
@@ -79,8 +80,8 @@
     {
       "name": "compute",
       "status": "ok",
-      "started_at": "2026-12-08T04:10:42.545+00:00",
-      "ms": 2.2,
+      "started_at": "2026-12-08T16:05:16.228+00:00",
+      "ms": 2.3,
       "counts": {
         "entries": 66,
         "review": 1
@@ -90,7 +91,7 @@
     {
       "name": "month_end",
       "status": "ok",
-      "started_at": "2026-12-08T04:10:42.547+00:00",
+      "started_at": "2026-12-08T16:05:16.230+00:00",
       "ms": 0.1,
       "counts": {
         "entries": 3
@@ -100,7 +101,7 @@
     {
       "name": "pnl",
       "status": "ok",
-      "started_at": "2026-12-08T04:10:42.548+00:00",
+      "started_at": "2026-12-08T16:05:16.231+00:00",
       "ms": 0.3,
       "counts": {
         "lines": 155
@@ -152,6 +153,10 @@
       "problems": []
     },
     "readings": {
+      "ok": true,
+      "problems": []
+    },
+    "booked": {
       "ok": true,
       "problems": []
     },

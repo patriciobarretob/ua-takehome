@@ -2,8 +2,10 @@
 // The portal: one month's close as a single story, top to bottom. The run strip says which engine run made
 // the books; then 1 what came in, 2 what the system booked and why, 3 what needs you, 4 the P&L, 5 sign off.
 // Reads the engine's JSON through lib/load.ts (public/data/, or public/preview/ with npm run dev:preview);
-// keeps the accountant's review in localStorage (lib/storage.ts). This file is the client boundary: the
-// page is a static export and everything below runs in the browser.
+// keeps the accountant's review in localStorage (lib/storage.ts). A month the firm already closed in the
+// workbook (lib/config.ts MONTHS closedIn: April) is shown read-only, as the reference: no review state, no
+// edits, no sign-off. This file is the client boundary: the page is a static export and everything below
+// runs in the browser.
 
 import { useEffect, useMemo, useReducer, useState } from "react";
 import { applyChanges, fixedAccounts, keyLines, targetAccounts } from "@/lib/changes";
@@ -11,7 +13,7 @@ import { CLIENT, DATA_ROOT, FIRM, MONTHS } from "@/lib/config";
 import { nextMonthName } from "@/lib/format";
 import { loadMonth, type LoadResult } from "@/lib/load";
 import { buildPnl } from "@/lib/pnl";
-import { signOffStatus } from "@/lib/review";
+import { closedMonthStatus, EMPTY_STATE, signOffStatus } from "@/lib/review";
 import { reduce } from "@/lib/state";
 import { loadState, saveState, storageKey } from "@/lib/storage";
 import type { MonthData, Pnl } from "@/lib/types";
@@ -65,7 +67,7 @@ export default function Portal() {
             {MONTHS.map((m) => (
               <button key={m.key} type="button" aria-pressed={m.key === month} onClick={() => setMonth(m.key)}>
                 {m.label}
-                {results ? <MonthNote res={results[m.key]} /> : null}
+                {results ? <MonthNote res={results[m.key]} closed={m.closedIn != null} /> : null}
               </button>
             ))}
           </nav>
@@ -98,10 +100,11 @@ export default function Portal() {
   );
 }
 
-/** The note on a month's tab when it cannot open: "not published" when nothing is there yet (normal before
- *  a close), "cannot be shown" when a publish is there but broken (an error the page explains). */
-function MonthNote({ res }: { res: LoadResult }) {
-  if (res.ok) return null;
+/** The note on a month's tab: "closed" for a month the firm closed in the workbook (shown read-only);
+ *  otherwise only when it cannot open: "not published" when nothing is there yet (normal before a close),
+ *  "cannot be shown" when a publish is there but broken (an error the page explains). */
+function MonthNote({ res, closed }: { res: LoadResult; closed: boolean }) {
+  if (res.ok) return closed ? <span className="muted small"> closed</span> : null;
   return res.missing
     ? <span className="muted small"> not published</span>
     : <span className="bad-text small"> cannot be shown</span>;
@@ -110,9 +113,15 @@ function MonthNote({ res }: { res: LoadResult }) {
 /** One published month: the review state, the lines with changes, the live P&L, and the five sections. */
 function MonthView({ data, meta, prior }: { data: MonthData; meta: MonthMeta; prior: { short: string; pnl: Pnl } | null }) {
   const key = storageKey(data.month, data.run.run_id);
+  const closed = meta.closedIn != null;
   // Lazy init from localStorage is safe here: this view only renders after the fetch, in the browser.
-  const [state, dispatch] = useReducer(reduce, key, (k: string) => loadState(k));
-  useEffect(() => saveState(key, state), [key, state]);
+  const [saved, dispatch] = useReducer(reduce, key, (k: string) => loadState(k));
+  // A month closed in the workbook has no review of its own: anything stored for it (from before it was
+  // marked closed) is ignored and never written, so its books are exactly the engine's.
+  const state = closed ? EMPTY_STATE : saved;
+  useEffect(() => {
+    if (!closed) saveState(key, saved);
+  }, [closed, key, saved]);
 
   const { close } = data;
   const fixed = useMemo(() => fixedAccounts(close.accounts), [close]);
@@ -136,10 +145,13 @@ function MonthView({ data, meta, prior }: { data: MonthData; meta: MonthMeta; pr
     names: new Map(close.chart.map((a) => [a.account, a.name])),
     human: close.human_decided_by,
     askClient: close.accounts.ask_client,
-    locked: state.signoff != null,
+    locked: closed || state.signoff != null,
+    closedIn: meta.closedIn,
     books: meta.books,
   };
-  const status = signOffStatus(data.review, state, lines, v.askClient);
+  const status = closed ? closedMonthStatus(data.review, lines) : signOffStatus(data.review, state, lines, v.askClient);
+  // Section pills: a closed month shows "closed" in both, never "open" or "ready".
+  const closedPill = <span className="pill ok">closed</span>;
 
   return (
     <>
@@ -148,11 +160,11 @@ function MonthView({ data, meta, prior }: { data: MonthData; meta: MonthMeta; pr
         <a href="#came-in">1 Came in</a>
         <a href="#booked">2 Booked</a>
         <a href="#needs-you">
-          3 Needs you {status.open.length ? <span className="pill warn">{status.open.length} open</span> : <span className="pill ok">done</span>}
+          3 Needs you {closed ? closedPill : status.open.length ? <span className="pill warn">{status.open.length} open</span> : <span className="pill ok">done</span>}
         </a>
         <a href="#pnl">4 P&amp;L</a>
         <a href="#sign-off">
-          5 Sign off {state.signoff ? <span className="pill ok">signed</span> : status.ready ? <span className="pill ok">ready</span> : null}
+          5 Sign off {closed ? closedPill : state.signoff ? <span className="pill ok">signed</span> : status.ready ? <span className="pill ok">ready</span> : null}
         </a>
       </nav>
       <CameIn v={v} />

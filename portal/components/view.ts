@@ -26,8 +26,11 @@ export type View = {
   /** rules.json human_decided_by ("Accountant") and the Ask Client account (1900). */
   human: string;
   askClient: number;
-  /** True once signed off: every control that edits is hidden. */
+  /** True once signed off, or for a month closed in the workbook: every control that edits is hidden. */
   locked: boolean;
+  /** The workbook tab that holds the final entries of a month the firm already closed there ("Apr
+   *  Entries"); null for a month reviewed and signed here (lib/config.ts MONTHS closedIn). */
+  closedIn: string | null;
   /** The workbook tabs the closed books fill (lib/config.ts MONTHS); null: nothing to download. */
   books: BooksTabs | null;
 };

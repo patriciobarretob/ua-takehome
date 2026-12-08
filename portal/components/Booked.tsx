@@ -62,7 +62,8 @@ export function Booked({ v }: { v: View }) {
         <span><WhoBadge who="ai" /> read a description or message and gave it a tag from a closed list, never an account</span>
         <span><WhoBadge who="alias" /> known vendor, tagged in code</span>
         <span><WhoBadge who="code" /> matching, firm rules, corrections, dates and all the math</span>
-        <span><WhoBadge who="you" /> your changes</span>
+        {/* A month closed in the workbook cannot be changed here, so it has no "you" in its legend. */}
+        {v.closedIn ? null : <span><WhoBadge who="you" /> your changes</span>}
       </p>
       <div className="chips" role="group" aria-label="Filter entries">
         {chips.filter((c) => c.n > 0 || c.id === "all").map((c) => (

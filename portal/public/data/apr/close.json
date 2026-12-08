@@ -627,5 +627,202 @@
       ]
     }
   },
-  "quarantined": []
+  "quarantined": [],
+  "chart": [
+    {
+      "account": 1000,
+      "name": "Checking",
+      "type": "Asset"
+    },
+    {
+      "account": 1050,
+      "name": "Store Payouts in Transit",
+      "type": "Asset"
+    },
+    {
+      "account": 1100,
+      "name": "Accounts Receivable",
+      "type": "Asset"
+    },
+    {
+      "account": 1150,
+      "name": "Vendor Refunds Receivable",
+      "type": "Asset"
+    },
+    {
+      "account": 1200,
+      "name": "Prepaid Expenses",
+      "type": "Asset"
+    },
+    {
+      "account": 1500,
+      "name": "Equipment",
+      "type": "Asset"
+    },
+    {
+      "account": 1900,
+      "name": "Ask Client",
+      "type": "Asset"
+    },
+    {
+      "account": 2000,
+      "name": "Accounts Payable",
+      "type": "Liability"
+    },
+    {
+      "account": 2050,
+      "name": "Accrued Expenses",
+      "type": "Liability"
+    },
+    {
+      "account": 2100,
+      "name": "Credit Card",
+      "type": "Liability"
+    },
+    {
+      "account": 2200,
+      "name": "Gift Cards Outstanding",
+      "type": "Liability"
+    },
+    {
+      "account": 2300,
+      "name": "Customer Deposits",
+      "type": "Liability"
+    },
+    {
+      "account": 2500,
+      "name": "Equipment Loan",
+      "type": "Liability"
+    },
+    {
+      "account": 3000,
+      "name": "Owner Draws and Contributions",
+      "type": "Equity"
+    },
+    {
+      "account": 4000,
+      "name": "Online Sales",
+      "type": "Income"
+    },
+    {
+      "account": 4100,
+      "name": "Wholesale Sales",
+      "type": "Income"
+    },
+    {
+      "account": 4900,
+      "name": "Discounts and Refunds",
+      "type": "Income"
+    },
+    {
+      "account": 5000,
+      "name": "Coffee Beans",
+      "type": "Cost of Goods Sold"
+    },
+    {
+      "account": 5100,
+      "name": "Packaging",
+      "type": "Cost of Goods Sold"
+    },
+    {
+      "account": 5200,
+      "name": "Shipping and Fulfillment",
+      "type": "Cost of Goods Sold"
+    },
+    {
+      "account": 6000,
+      "name": "Advertising",
+      "type": "Expense"
+    },
+    {
+      "account": 6050,
+      "name": "Contract Labor",
+      "type": "Expense"
+    },
+    {
+      "account": 6100,
+      "name": "Insurance",
+      "type": "Expense"
+    },
+    {
+      "account": 6150,
+      "name": "Interest",
+      "type": "Expense"
+    },
+    {
+      "account": 6200,
+      "name": "Meals and Travel",
+      "type": "Expense"
+    },
+    {
+      "account": 6250,
+      "name": "Office Supplies",
+      "type": "Expense"
+    },
+    {
+      "account": 6300,
+      "name": "Payment and Bank Fees",
+      "type": "Expense"
+    },
+    {
+      "account": 6350,
+      "name": "Professional Fees",
+      "type": "Expense"
+    },
+    {
+      "account": 6400,
+      "name": "Rent",
+      "type": "Expense"
+    },
+    {
+      "account": 6450,
+      "name": "Repairs and Maintenance",
+      "type": "Expense"
+    },
+    {
+      "account": 6500,
+      "name": "Software",
+      "type": "Expense"
+    },
+    {
+      "account": 6550,
+      "name": "Utilities",
+      "type": "Expense"
+    }
+  ],
+  "accounts": {
+    "checking": 1000,
+    "store_payouts_in_transit": 1050,
+    "accounts_receivable": 1100,
+    "vendor_refunds_receivable": 1150,
+    "prepaid_expenses": 1200,
+    "equipment": 1500,
+    "ask_client": 1900,
+    "accounts_payable": 2000,
+    "accrued_expenses": 2050,
+    "credit_card": 2100,
+    "gift_cards_outstanding": 2200,
+    "customer_deposits": 2300,
+    "equipment_loan": 2500,
+    "owner": 3000,
+    "online_sales": 4000,
+    "wholesale_sales": 4100,
+    "discounts_refunds": 4900,
+    "coffee_beans": 5000,
+    "packaging": 5100,
+    "shipping_fulfillment": 5200,
+    "advertising": 6000,
+    "contract_labor": 6050,
+    "insurance": 6100,
+    "interest": 6150,
+    "meals_travel": 6200,
+    "office_supplies": 6250,
+    "bank_fees": 6300,
+    "professional_fees": 6350,
+    "rent": 6400,
+    "repairs_maintenance": 6450,
+    "software": 6500,
+    "utilities": 6550
+  },
+  "human_decided_by": "Accountant"
 }

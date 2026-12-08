@@ -10,9 +10,11 @@
     "debit": null,
     "credit": 3200.0,
     "decided_by": "Rule",
-    "reason": "R-15: Rent: Cost of the month it covers; covers 2026-04",
+    "reason": "R-15: Rent: Cost of the month it covers; covers 2026-04; read as rent by alias V-harborview",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "rent"
   },
   {
     "entry": "A-001",
@@ -25,9 +27,11 @@
     "debit": 3200.0,
     "credit": null,
     "decided_by": "Rule",
-    "reason": "R-15: Rent: Cost of the month it covers; covers 2026-04",
+    "reason": "R-15: Rent: Cost of the month it covers; covers 2026-04; read as rent by alias V-harborview",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "rent"
   },
   {
     "entry": "A-002",
@@ -42,7 +46,9 @@
     "decided_by": "Rule",
     "reason": "R-04: Online store sales: Use the sales dates, not the payout date; deposit of payout S-0330, in transit at 2026-03-31",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-002",
@@ -57,7 +63,9 @@
     "decided_by": "Rule",
     "reason": "R-04: Online store sales: Use the sales dates, not the payout date; deposit of payout S-0330, in transit at 2026-03-31",
     "question": "",
-    "ref": "S-0330"
+    "ref": "S-0330",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-003",
@@ -70,9 +78,11 @@
     "debit": null,
     "credit": 6000.0,
     "decided_by": "Correction",
-    "reason": "C-01: Every annual insurance policy: Prepaid Expenses. April cost is $500.; starts 2026-04-01, month one 2026-04",
+    "reason": "C-01: Every annual insurance policy: Prepaid Expenses. April cost is $500.; starts 2026-04-01, month one 2026-04; read as insurance by alias V-pacific_mutual",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "insurance"
   },
   {
     "entry": "A-003",
@@ -85,9 +95,11 @@
     "debit": 6000.0,
     "credit": null,
     "decided_by": "Correction",
-    "reason": "C-01: Every annual insurance policy: Prepaid Expenses. April cost is $500.; starts 2026-04-01, month one 2026-04",
+    "reason": "C-01: Every annual insurance policy: Prepaid Expenses. April cost is $500.; starts 2026-04-01, month one 2026-04; read as insurance by alias V-pacific_mutual",
     "question": "",
-    "ref": "K-403"
+    "ref": "K-403",
+    "read_by": "alias",
+    "tag": "insurance"
   },
   {
     "entry": "A-004",
@@ -102,7 +114,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; pays open bill HB-2198 carried in from 2026-03-31",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-004",
@@ -117,7 +131,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; pays open bill HB-2198 carried in from 2026-03-31",
     "question": "",
-    "ref": "HB-2198"
+    "ref": "HB-2198",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-005",
@@ -132,7 +148,9 @@
     "decided_by": "Rule",
     "reason": "R-04: Online store sales: Use the sales dates, not the payout date; deposit of payout S-0401",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-005",
@@ -147,7 +165,9 @@
     "decided_by": "Rule",
     "reason": "R-04: Online store sales: Use the sales dates, not the payout date; deposit of payout S-0401",
     "question": "",
-    "ref": "S-0401"
+    "ref": "S-0401",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-006",
@@ -162,7 +182,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; collects open invoice W-1041 carried in from 2026-03-31",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-006",
@@ -177,7 +199,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; collects open invoice W-1041 carried in from 2026-03-31",
     "question": "",
-    "ref": "W-1041"
+    "ref": "W-1041",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-007",
@@ -192,7 +216,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; pays open bill BX-7710 carried in from 2026-03-31",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-007",
@@ -207,7 +233,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; pays open bill BX-7710 carried in from 2026-03-31",
     "question": "",
-    "ref": "BX-7710"
+    "ref": "BX-7710",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-008",
@@ -222,7 +250,9 @@
     "decided_by": "Computation",
     "reason": "C-02: 9.00% / 12 on balance 24,000.00 = interest 180.00; principal 760.00 - 180.00 = 580.00",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-008",
@@ -237,7 +267,9 @@
     "decided_by": "Computation",
     "reason": "C-02: 9.00% / 12 on balance 24,000.00 = interest 180.00; principal 760.00 - 180.00 = 580.00",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-008",
@@ -252,7 +284,9 @@
     "decided_by": "Computation",
     "reason": "C-02: 9.00% / 12 on balance 24,000.00 = interest 180.00; principal 760.00 - 180.00 = 580.00",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-009",
@@ -267,7 +301,9 @@
     "decided_by": "Rule",
     "reason": "R-11: Card payments and owner money: Card payments are transfers (owner money and personal spending go to Owner Draws and Contributions); pays the card ending 5512",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-009",
@@ -282,7 +318,9 @@
     "decided_by": "Rule",
     "reason": "R-11: Card payments and owner money: Card payments are transfers (owner money and personal spending go to Owner Draws and Contributions); pays the card ending 5512",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-010",
@@ -297,7 +335,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; collects open invoice W-1043 carried in from 2026-03-31",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-010",
@@ -312,7 +352,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; collects open invoice W-1043 carried in from 2026-03-31",
     "question": "",
-    "ref": "W-1043"
+    "ref": "W-1043",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-011",
@@ -327,7 +369,9 @@
     "decided_by": "Rule",
     "reason": "R-04: Online store sales: Use the sales dates, not the payout date; deposit of payout S-0406",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-011",
@@ -342,7 +386,9 @@
     "decided_by": "Rule",
     "reason": "R-04: Online store sales: Use the sales dates, not the payout date; deposit of payout S-0406",
     "question": "",
-    "ref": "S-0406"
+    "ref": "S-0406",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-012",
@@ -357,7 +403,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; pays bill CP-0326 of this month",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-012",
@@ -372,7 +420,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; pays bill CP-0326 of this month",
     "question": "",
-    "ref": "CP-0326"
+    "ref": "CP-0326",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-013",
@@ -387,7 +437,9 @@
     "decided_by": "Correction",
     "reason": "C-04: Every transfer to/from N Reyes: Owner Draws and Contributions",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-013",
@@ -402,7 +454,9 @@
     "decided_by": "Correction",
     "reason": "C-04: Every transfer to/from N Reyes: Owner Draws and Contributions",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-014",
@@ -417,7 +471,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; pays bill HB-2204 of this month",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-014",
@@ -432,7 +488,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; pays bill HB-2204 of this month",
     "question": "",
-    "ref": "HB-2204"
+    "ref": "HB-2204",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-015",
@@ -447,7 +505,9 @@
     "decided_by": "Rule",
     "reason": "R-04: Online store sales: Use the sales dates, not the payout date; deposit of payout S-0413",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-015",
@@ -462,7 +522,9 @@
     "decided_by": "Rule",
     "reason": "R-04: Online store sales: Use the sales dates, not the payout date; deposit of payout S-0413",
     "question": "",
-    "ref": "S-0413"
+    "ref": "S-0413",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-016",
@@ -477,7 +539,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; pays bill BX-7744 of this month",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-016",
@@ -492,7 +556,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; pays bill BX-7744 of this month",
     "question": "",
-    "ref": "BX-7744"
+    "ref": "BX-7744",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-017",
@@ -505,9 +571,11 @@
     "debit": 900.0,
     "credit": null,
     "decided_by": "Rule",
-    "reason": "R-11: Card payments and owner money: Card payments are transfers (owner money and personal spending go to Owner Draws and Contributions)",
+    "reason": "R-11: Card payments and owner money: Card payments are transfers (owner money and personal spending go to Owner Draws and Contributions); read as owner_money by model, M-402",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "model",
+    "tag": "owner_money"
   },
   {
     "entry": "A-017",
@@ -520,9 +588,11 @@
     "debit": null,
     "credit": 900.0,
     "decided_by": "Rule",
-    "reason": "R-11: Card payments and owner money: Card payments are transfers (owner money and personal spending go to Owner Draws and Contributions)",
+    "reason": "R-11: Card payments and owner money: Card payments are transfers (owner money and personal spending go to Owner Draws and Contributions); read as owner_money by model, M-402",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "model",
+    "tag": "owner_money"
   },
   {
     "entry": "A-018",
@@ -537,7 +607,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; pays bill NF-5501 of this month",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-018",
@@ -552,7 +624,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; pays bill NF-5501 of this month",
     "question": "",
-    "ref": "NF-5501"
+    "ref": "NF-5501",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-019",
@@ -567,7 +641,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; collects invoice W-1044",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-019",
@@ -582,7 +658,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; collects invoice W-1044",
     "question": "",
-    "ref": "W-1044"
+    "ref": "W-1044",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-020",
@@ -597,7 +675,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; pays bill NF-5538 of this month",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-020",
@@ -612,7 +692,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; pays bill NF-5538 of this month",
     "question": "",
-    "ref": "NF-5538"
+    "ref": "NF-5538",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-021",
@@ -627,7 +709,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; collects invoice W-1047",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-021",
@@ -642,7 +726,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; collects invoice W-1047",
     "question": "",
-    "ref": "W-1047"
+    "ref": "W-1047",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-022",
@@ -657,7 +743,9 @@
     "decided_by": "Rule",
     "reason": "R-04: Online store sales: Use the sales dates, not the payout date; deposit of payout S-0420",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-022",
@@ -672,7 +760,9 @@
     "decided_by": "Rule",
     "reason": "R-04: Online store sales: Use the sales dates, not the payout date; deposit of payout S-0420",
     "question": "",
-    "ref": "S-0420"
+    "ref": "S-0420",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-023",
@@ -687,7 +777,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; pays bill HB-2212 of this month",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-023",
@@ -702,7 +794,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; pays bill HB-2212 of this month",
     "question": "",
-    "ref": "HB-2212"
+    "ref": "HB-2212",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-024",
@@ -717,7 +811,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; pays bill BR-118 of this month",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-024",
@@ -732,7 +828,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; pays bill BR-118 of this month",
     "question": "",
-    "ref": "BR-118"
+    "ref": "BR-118",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-025",
@@ -747,7 +845,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; collects invoice W-1046",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-025",
@@ -762,7 +862,9 @@
     "decided_by": "Rule",
     "reason": "R-01: Every entry: Accrual basis; collects invoice W-1046",
     "question": "",
-    "ref": "W-1046"
+    "ref": "W-1046",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-026",
@@ -775,9 +877,11 @@
     "debit": null,
     "credit": 18.0,
     "decided_by": "Tag",
-    "reason": "T-bank_fee: bank_fee -> 6300 Payment and Bank Fees; tag from vendor alias V-account_fee",
+    "reason": "T-bank_fee: bank_fee -> 6300 Payment and Bank Fees; read as bank_fee by alias V-account_fee",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "bank_fee"
   },
   {
     "entry": "A-026",
@@ -790,9 +894,11 @@
     "debit": 18.0,
     "credit": null,
     "decided_by": "Tag",
-    "reason": "T-bank_fee: bank_fee -> 6300 Payment and Bank Fees; tag from vendor alias V-account_fee",
+    "reason": "T-bank_fee: bank_fee -> 6300 Payment and Bank Fees; read as bank_fee by alias V-account_fee",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "bank_fee"
   },
   {
     "entry": "A-027",
@@ -805,9 +911,11 @@
     "debit": 214.6,
     "credit": null,
     "decided_by": "Tag",
-    "reason": "T-outbound_freight: outbound_freight -> 5200 Shipping and Fulfillment; tag from vendor alias V-shiplane",
+    "reason": "T-outbound_freight: outbound_freight -> 5200 Shipping and Fulfillment; read as outbound_freight by alias V-shiplane",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "outbound_freight"
   },
   {
     "entry": "A-027",
@@ -820,9 +928,11 @@
     "debit": null,
     "credit": 214.6,
     "decided_by": "Tag",
-    "reason": "T-outbound_freight: outbound_freight -> 5200 Shipping and Fulfillment; tag from vendor alias V-shiplane",
+    "reason": "T-outbound_freight: outbound_freight -> 5200 Shipping and Fulfillment; read as outbound_freight by alias V-shiplane",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "outbound_freight"
   },
   {
     "entry": "A-028",
@@ -835,9 +945,11 @@
     "debit": 79.0,
     "credit": null,
     "decided_by": "Tag",
-    "reason": "T-software_subscription: software_subscription -> 6500 Software; tag from vendor alias V-pixelcart",
+    "reason": "T-software_subscription: software_subscription -> 6500 Software; read as software_subscription by alias V-pixelcart",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "software_subscription"
   },
   {
     "entry": "A-028",
@@ -850,9 +962,11 @@
     "debit": null,
     "credit": 79.0,
     "decided_by": "Tag",
-    "reason": "T-software_subscription: software_subscription -> 6500 Software; tag from vendor alias V-pixelcart",
+    "reason": "T-software_subscription: software_subscription -> 6500 Software; read as software_subscription by alias V-pixelcart",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "software_subscription"
   },
   {
     "entry": "A-029",
@@ -865,9 +979,11 @@
     "debit": 1200.0,
     "credit": null,
     "decided_by": "Rule",
-    "reason": "R-09: Prepaid annual plans: Under $1,000: cost when paid. $1,000 or more: spread evenly over 12 months (if the plan starts by the 15th, that month counts as month one. If it starts later, next month is month one); starts 2026-04-06, month one 2026-04",
+    "reason": "R-09: Prepaid annual plans: Under $1,000: cost when paid. $1,000 or more: spread evenly over 12 months (if the plan starts by the 15th, that month counts as month one. If it starts later, next month is month one); starts 2026-04-06, month one 2026-04; read as software_subscription by alias V-rooted_email",
     "question": "",
-    "ref": "CC-403"
+    "ref": "CC-403",
+    "read_by": "alias",
+    "tag": "software_subscription"
   },
   {
     "entry": "A-029",
@@ -880,9 +996,11 @@
     "debit": null,
     "credit": 1200.0,
     "decided_by": "Rule",
-    "reason": "R-09: Prepaid annual plans: Under $1,000: cost when paid. $1,000 or more: spread evenly over 12 months (if the plan starts by the 15th, that month counts as month one. If it starts later, next month is month one); starts 2026-04-06, month one 2026-04",
+    "reason": "R-09: Prepaid annual plans: Under $1,000: cost when paid. $1,000 or more: spread evenly over 12 months (if the plan starts by the 15th, that month counts as month one. If it starts later, next month is month one); starts 2026-04-06, month one 2026-04; read as software_subscription by alias V-rooted_email",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "software_subscription"
   },
   {
     "entry": "A-030",
@@ -895,9 +1013,11 @@
     "debit": 64.18,
     "credit": null,
     "decided_by": "Tag",
-    "reason": "T-office_supplies: office_supplies -> 6250 Office Supplies; tag from vendor alias V-meadow_market",
+    "reason": "T-office_supplies: office_supplies -> 6250 Office Supplies; read as office_supplies by alias V-meadow_market",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "office_supplies"
   },
   {
     "entry": "A-030",
@@ -910,9 +1030,11 @@
     "debit": null,
     "credit": 64.18,
     "decided_by": "Tag",
-    "reason": "T-office_supplies: office_supplies -> 6250 Office Supplies; tag from vendor alias V-meadow_market",
+    "reason": "T-office_supplies: office_supplies -> 6250 Office Supplies; read as office_supplies by alias V-meadow_market",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "office_supplies"
   },
   {
     "entry": "A-031",
@@ -925,9 +1047,11 @@
     "debit": 640.0,
     "credit": null,
     "decided_by": "Tag",
-    "reason": "T-advertising: advertising -> 6000 Advertising; tag from vendor alias V-socialreach",
+    "reason": "T-advertising: advertising -> 6000 Advertising; read as advertising by alias V-socialreach",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "advertising"
   },
   {
     "entry": "A-031",
@@ -940,9 +1064,11 @@
     "debit": null,
     "credit": 640.0,
     "decided_by": "Tag",
-    "reason": "T-advertising: advertising -> 6000 Advertising; tag from vendor alias V-socialreach",
+    "reason": "T-advertising: advertising -> 6000 Advertising; read as advertising by alias V-socialreach",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "advertising"
   },
   {
     "entry": "A-032",
@@ -955,9 +1081,11 @@
     "debit": 198.25,
     "credit": null,
     "decided_by": "Tag",
-    "reason": "T-outbound_freight: outbound_freight -> 5200 Shipping and Fulfillment; tag from vendor alias V-shiplane",
+    "reason": "T-outbound_freight: outbound_freight -> 5200 Shipping and Fulfillment; read as outbound_freight by alias V-shiplane",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "outbound_freight"
   },
   {
     "entry": "A-032",
@@ -970,9 +1098,11 @@
     "debit": null,
     "credit": 198.25,
     "decided_by": "Tag",
-    "reason": "T-outbound_freight: outbound_freight -> 5200 Shipping and Fulfillment; tag from vendor alias V-shiplane",
+    "reason": "T-outbound_freight: outbound_freight -> 5200 Shipping and Fulfillment; read as outbound_freight by alias V-shiplane",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "outbound_freight"
   },
   {
     "entry": "A-033",
@@ -985,9 +1115,11 @@
     "debit": 87.4,
     "credit": null,
     "decided_by": "Tag",
-    "reason": "T-office_supplies: office_supplies -> 6250 Office Supplies; tag from vendor alias V-pine_paper",
+    "reason": "T-office_supplies: office_supplies -> 6250 Office Supplies; read as office_supplies by alias V-pine_paper",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "office_supplies"
   },
   {
     "entry": "A-033",
@@ -1000,9 +1132,11 @@
     "debit": null,
     "credit": 87.4,
     "decided_by": "Tag",
-    "reason": "T-office_supplies: office_supplies -> 6250 Office Supplies; tag from vendor alias V-pine_paper",
+    "reason": "T-office_supplies: office_supplies -> 6250 Office Supplies; read as office_supplies by alias V-pine_paper",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "office_supplies"
   },
   {
     "entry": "A-034",
@@ -1015,9 +1149,11 @@
     "debit": 126.5,
     "credit": null,
     "decided_by": "Correction",
-    "reason": "C-05: This transaction only: Owner Draws and Contributions",
+    "reason": "C-05: This transaction only: Owner Draws and Contributions; read as personal_spend by model, M-401",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "model",
+    "tag": "personal_spend"
   },
   {
     "entry": "A-034",
@@ -1030,9 +1166,11 @@
     "debit": null,
     "credit": 126.5,
     "decided_by": "Correction",
-    "reason": "C-05: This transaction only: Owner Draws and Contributions",
+    "reason": "C-05: This transaction only: Owner Draws and Contributions; read as personal_spend by model, M-401",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "model",
+    "tag": "personal_spend"
   },
   {
     "entry": "A-035",
@@ -1045,9 +1183,11 @@
     "debit": 58.9,
     "credit": null,
     "decided_by": "Tag",
-    "reason": "T-meals_travel: meals_travel -> 6200 Meals and Travel; tag from vendor alias V-lakeside_diner",
+    "reason": "T-meals_travel: meals_travel -> 6200 Meals and Travel; read as meals_travel by alias V-lakeside_diner",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "meals_travel"
   },
   {
     "entry": "A-035",
@@ -1060,9 +1200,11 @@
     "debit": null,
     "credit": 58.9,
     "decided_by": "Tag",
-    "reason": "T-meals_travel: meals_travel -> 6200 Meals and Travel; tag from vendor alias V-lakeside_diner",
+    "reason": "T-meals_travel: meals_travel -> 6200 Meals and Travel; read as meals_travel by alias V-lakeside_diner",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "meals_travel"
   },
   {
     "entry": "A-036",
@@ -1075,9 +1217,11 @@
     "debit": 240.1,
     "credit": null,
     "decided_by": "Tag",
-    "reason": "T-outbound_freight: outbound_freight -> 5200 Shipping and Fulfillment; tag from vendor alias V-shiplane",
+    "reason": "T-outbound_freight: outbound_freight -> 5200 Shipping and Fulfillment; read as outbound_freight by alias V-shiplane",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "outbound_freight"
   },
   {
     "entry": "A-036",
@@ -1090,9 +1234,11 @@
     "debit": null,
     "credit": 240.1,
     "decided_by": "Tag",
-    "reason": "T-outbound_freight: outbound_freight -> 5200 Shipping and Fulfillment; tag from vendor alias V-shiplane",
+    "reason": "T-outbound_freight: outbound_freight -> 5200 Shipping and Fulfillment; read as outbound_freight by alias V-shiplane",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "outbound_freight"
   },
   {
     "entry": "A-037",
@@ -1105,9 +1251,11 @@
     "debit": 132.0,
     "credit": null,
     "decided_by": "Tag",
-    "reason": "T-maintenance_supplies: maintenance_supplies -> 6450 Repairs and Maintenance; tag from vendor alias V-cleancup",
+    "reason": "T-maintenance_supplies: maintenance_supplies -> 6450 Repairs and Maintenance; read as maintenance_supplies by alias V-cleancup",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "maintenance_supplies"
   },
   {
     "entry": "A-037",
@@ -1120,9 +1268,11 @@
     "debit": null,
     "credit": 132.0,
     "decided_by": "Tag",
-    "reason": "T-maintenance_supplies: maintenance_supplies -> 6450 Repairs and Maintenance; tag from vendor alias V-cleancup",
+    "reason": "T-maintenance_supplies: maintenance_supplies -> 6450 Repairs and Maintenance; read as maintenance_supplies by alias V-cleancup",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "maintenance_supplies"
   },
   {
     "entry": "A-038",
@@ -1135,9 +1285,11 @@
     "debit": 710.0,
     "credit": null,
     "decided_by": "Tag",
-    "reason": "T-advertising: advertising -> 6000 Advertising; tag from vendor alias V-socialreach",
+    "reason": "T-advertising: advertising -> 6000 Advertising; read as advertising by alias V-socialreach",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "advertising"
   },
   {
     "entry": "A-038",
@@ -1150,9 +1302,11 @@
     "debit": null,
     "credit": 710.0,
     "decided_by": "Tag",
-    "reason": "T-advertising: advertising -> 6000 Advertising; tag from vendor alias V-socialreach",
+    "reason": "T-advertising: advertising -> 6000 Advertising; read as advertising by alias V-socialreach",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "advertising"
   },
   {
     "entry": "A-039",
@@ -1165,9 +1319,11 @@
     "debit": 221.75,
     "credit": null,
     "decided_by": "Tag",
-    "reason": "T-outbound_freight: outbound_freight -> 5200 Shipping and Fulfillment; tag from vendor alias V-shiplane",
+    "reason": "T-outbound_freight: outbound_freight -> 5200 Shipping and Fulfillment; read as outbound_freight by alias V-shiplane",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "outbound_freight"
   },
   {
     "entry": "A-039",
@@ -1180,9 +1336,11 @@
     "debit": null,
     "credit": 221.75,
     "decided_by": "Tag",
-    "reason": "T-outbound_freight: outbound_freight -> 5200 Shipping and Fulfillment; tag from vendor alias V-shiplane",
+    "reason": "T-outbound_freight: outbound_freight -> 5200 Shipping and Fulfillment; read as outbound_freight by alias V-shiplane",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "outbound_freight"
   },
   {
     "entry": "A-040",
@@ -1195,9 +1353,11 @@
     "debit": 96.0,
     "credit": null,
     "decided_by": "Rule",
-    "reason": "R-09: Prepaid annual plans: Under $1,000: cost when paid. $1,000 or more: spread evenly over 12 months (if the plan starts by the 15th, that month counts as month one. If it starts later, next month is month one); 96.00 is under 1,000.00: cost when paid; expense 6500 from T-software_subscription; tag from vendor alias V-domain_harbor",
+    "reason": "R-09: Prepaid annual plans: Under $1,000: cost when paid. $1,000 or more: spread evenly over 12 months (if the plan starts by the 15th, that month counts as month one. If it starts later, next month is month one); 96.00 is under 1,000.00: cost when paid; expense 6500 from T-software_subscription; read as software_subscription by alias V-domain_harbor",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "software_subscription"
   },
   {
     "entry": "A-040",
@@ -1210,9 +1370,11 @@
     "debit": null,
     "credit": 96.0,
     "decided_by": "Rule",
-    "reason": "R-09: Prepaid annual plans: Under $1,000: cost when paid. $1,000 or more: spread evenly over 12 months (if the plan starts by the 15th, that month counts as month one. If it starts later, next month is month one); 96.00 is under 1,000.00: cost when paid; expense 6500 from T-software_subscription; tag from vendor alias V-domain_harbor",
+    "reason": "R-09: Prepaid annual plans: Under $1,000: cost when paid. $1,000 or more: spread evenly over 12 months (if the plan starts by the 15th, that month counts as month one. If it starts later, next month is month one); 96.00 is under 1,000.00: cost when paid; expense 6500 from T-software_subscription; read as software_subscription by alias V-domain_harbor",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "software_subscription"
   },
   {
     "entry": "A-041",
@@ -1225,9 +1387,11 @@
     "debit": 120.0,
     "credit": null,
     "decided_by": "Tag",
-    "reason": "T-software_subscription: software_subscription -> 6500 Software; tag from vendor alias V-shelfsense",
+    "reason": "T-software_subscription: software_subscription -> 6500 Software; read as software_subscription by alias V-shelfsense",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "software_subscription"
   },
   {
     "entry": "A-041",
@@ -1240,9 +1404,11 @@
     "debit": null,
     "credit": 120.0,
     "decided_by": "Tag",
-    "reason": "T-software_subscription: software_subscription -> 6500 Software; tag from vendor alias V-shelfsense",
+    "reason": "T-software_subscription: software_subscription -> 6500 Software; read as software_subscription by alias V-shelfsense",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "software_subscription"
   },
   {
     "entry": "A-042",
@@ -1255,9 +1421,11 @@
     "debit": 44.3,
     "credit": null,
     "decided_by": "Tag",
-    "reason": "T-meals_travel: meals_travel -> 6200 Meals and Travel; tag from vendor alias V-fuelstop",
+    "reason": "T-meals_travel: meals_travel -> 6200 Meals and Travel; read as meals_travel by alias V-fuelstop",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "meals_travel"
   },
   {
     "entry": "A-042",
@@ -1270,9 +1438,11 @@
     "debit": null,
     "credit": 44.3,
     "decided_by": "Tag",
-    "reason": "T-meals_travel: meals_travel -> 6200 Meals and Travel; tag from vendor alias V-fuelstop",
+    "reason": "T-meals_travel: meals_travel -> 6200 Meals and Travel; read as meals_travel by alias V-fuelstop",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "meals_travel"
   },
   {
     "entry": "A-043",
@@ -1285,9 +1455,11 @@
     "debit": 89.0,
     "credit": null,
     "decided_by": "Tag",
-    "reason": "T-software_subscription: software_subscription -> 6500 Software; tag from vendor alias V-pingmail",
+    "reason": "T-software_subscription: software_subscription -> 6500 Software; read as software_subscription by alias V-pingmail",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "software_subscription"
   },
   {
     "entry": "A-043",
@@ -1300,9 +1472,11 @@
     "debit": null,
     "credit": 89.0,
     "decided_by": "Tag",
-    "reason": "T-software_subscription: software_subscription -> 6500 Software; tag from vendor alias V-pingmail",
+    "reason": "T-software_subscription: software_subscription -> 6500 Software; read as software_subscription by alias V-pingmail",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "software_subscription"
   },
   {
     "entry": "A-044",
@@ -1317,7 +1491,9 @@
     "decided_by": "Computation",
     "reason": "C-07: sales 2026-04-01 to 2026-04-05: gross 2,840.00 - gift cards sold 100.00 = Online Sales 2,740.00; gift cards sold 100.00 - used 40.00 = 60.00 to Gift Cards Outstanding; discounts 85.00 + refunds 62.00; fees 78.74; net 2,574.26",
     "question": "",
-    "ref": "S-0401"
+    "ref": "S-0401",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-044",
@@ -1332,7 +1508,9 @@
     "decided_by": "Computation",
     "reason": "C-07: sales 2026-04-01 to 2026-04-05: gross 2,840.00 - gift cards sold 100.00 = Online Sales 2,740.00; gift cards sold 100.00 - used 40.00 = 60.00 to Gift Cards Outstanding; discounts 85.00 + refunds 62.00; fees 78.74; net 2,574.26",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-044",
@@ -1347,7 +1525,9 @@
     "decided_by": "Computation",
     "reason": "C-07: sales 2026-04-01 to 2026-04-05: gross 2,840.00 - gift cards sold 100.00 = Online Sales 2,740.00; gift cards sold 100.00 - used 40.00 = 60.00 to Gift Cards Outstanding; discounts 85.00 + refunds 62.00; fees 78.74; net 2,574.26",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-044",
@@ -1362,7 +1542,9 @@
     "decided_by": "Computation",
     "reason": "C-07: sales 2026-04-01 to 2026-04-05: gross 2,840.00 - gift cards sold 100.00 = Online Sales 2,740.00; gift cards sold 100.00 - used 40.00 = 60.00 to Gift Cards Outstanding; discounts 85.00 + refunds 62.00; fees 78.74; net 2,574.26",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-044",
@@ -1377,7 +1559,9 @@
     "decided_by": "Computation",
     "reason": "C-07: sales 2026-04-01 to 2026-04-05: gross 2,840.00 - gift cards sold 100.00 = Online Sales 2,740.00; gift cards sold 100.00 - used 40.00 = 60.00 to Gift Cards Outstanding; discounts 85.00 + refunds 62.00; fees 78.74; net 2,574.26",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-045",
@@ -1392,7 +1576,9 @@
     "decided_by": "Computation",
     "reason": "C-07: sales 2026-04-06 to 2026-04-12: gross 3,960.00 - gift cards sold 150.00 = Online Sales 3,810.00; gift cards sold 150.00 - used 75.00 = 75.00 to Gift Cards Outstanding; discounts 118.00 + refunds 94.00; fees 109.24; net 3,563.76",
     "question": "",
-    "ref": "S-0406"
+    "ref": "S-0406",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-045",
@@ -1407,7 +1593,9 @@
     "decided_by": "Computation",
     "reason": "C-07: sales 2026-04-06 to 2026-04-12: gross 3,960.00 - gift cards sold 150.00 = Online Sales 3,810.00; gift cards sold 150.00 - used 75.00 = 75.00 to Gift Cards Outstanding; discounts 118.00 + refunds 94.00; fees 109.24; net 3,563.76",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-045",
@@ -1422,7 +1610,9 @@
     "decided_by": "Computation",
     "reason": "C-07: sales 2026-04-06 to 2026-04-12: gross 3,960.00 - gift cards sold 150.00 = Online Sales 3,810.00; gift cards sold 150.00 - used 75.00 = 75.00 to Gift Cards Outstanding; discounts 118.00 + refunds 94.00; fees 109.24; net 3,563.76",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-045",
@@ -1437,7 +1627,9 @@
     "decided_by": "Computation",
     "reason": "C-07: sales 2026-04-06 to 2026-04-12: gross 3,960.00 - gift cards sold 150.00 = Online Sales 3,810.00; gift cards sold 150.00 - used 75.00 = 75.00 to Gift Cards Outstanding; discounts 118.00 + refunds 94.00; fees 109.24; net 3,563.76",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-045",
@@ -1452,7 +1644,9 @@
     "decided_by": "Computation",
     "reason": "C-07: sales 2026-04-06 to 2026-04-12: gross 3,960.00 - gift cards sold 150.00 = Online Sales 3,810.00; gift cards sold 150.00 - used 75.00 = 75.00 to Gift Cards Outstanding; discounts 118.00 + refunds 94.00; fees 109.24; net 3,563.76",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-046",
@@ -1467,7 +1661,9 @@
     "decided_by": "Computation",
     "reason": "C-07: sales 2026-04-13 to 2026-04-19: gross 4,125.00 - gift cards sold 50.00 = Online Sales 4,075.00; gift cards sold 50.00 - used 60.00 = -10.00 to Gift Cards Outstanding; discounts 124.00 + refunds 130.00; fees 114.29; net 3,696.71",
     "question": "",
-    "ref": "S-0413"
+    "ref": "S-0413",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-046",
@@ -1482,7 +1678,9 @@
     "decided_by": "Computation",
     "reason": "C-07: sales 2026-04-13 to 2026-04-19: gross 4,125.00 - gift cards sold 50.00 = Online Sales 4,075.00; gift cards sold 50.00 - used 60.00 = -10.00 to Gift Cards Outstanding; discounts 124.00 + refunds 130.00; fees 114.29; net 3,696.71",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-046",
@@ -1497,7 +1695,9 @@
     "decided_by": "Computation",
     "reason": "C-07: sales 2026-04-13 to 2026-04-19: gross 4,125.00 - gift cards sold 50.00 = Online Sales 4,075.00; gift cards sold 50.00 - used 60.00 = -10.00 to Gift Cards Outstanding; discounts 124.00 + refunds 130.00; fees 114.29; net 3,696.71",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-046",
@@ -1512,7 +1712,9 @@
     "decided_by": "Computation",
     "reason": "C-07: sales 2026-04-13 to 2026-04-19: gross 4,125.00 - gift cards sold 50.00 = Online Sales 4,075.00; gift cards sold 50.00 - used 60.00 = -10.00 to Gift Cards Outstanding; discounts 124.00 + refunds 130.00; fees 114.29; net 3,696.71",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-046",
@@ -1527,7 +1729,9 @@
     "decided_by": "Computation",
     "reason": "C-07: sales 2026-04-13 to 2026-04-19: gross 4,125.00 - gift cards sold 50.00 = Online Sales 4,075.00; gift cards sold 50.00 - used 60.00 = -10.00 to Gift Cards Outstanding; discounts 124.00 + refunds 130.00; fees 114.29; net 3,696.71",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-047",
@@ -1542,7 +1746,9 @@
     "decided_by": "Computation",
     "reason": "C-07: sales 2026-04-20 to 2026-04-26: gross 4,310.00 - gift cards sold 200.00 = Online Sales 4,110.00; gift cards sold 200.00 - used 90.00 = 110.00 to Gift Cards Outstanding; discounts 129.00 + refunds 71.00; fees 118.64; net 3,901.36",
     "question": "",
-    "ref": "S-0420"
+    "ref": "S-0420",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-047",
@@ -1557,7 +1763,9 @@
     "decided_by": "Computation",
     "reason": "C-07: sales 2026-04-20 to 2026-04-26: gross 4,310.00 - gift cards sold 200.00 = Online Sales 4,110.00; gift cards sold 200.00 - used 90.00 = 110.00 to Gift Cards Outstanding; discounts 129.00 + refunds 71.00; fees 118.64; net 3,901.36",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-047",
@@ -1572,7 +1780,9 @@
     "decided_by": "Computation",
     "reason": "C-07: sales 2026-04-20 to 2026-04-26: gross 4,310.00 - gift cards sold 200.00 = Online Sales 4,110.00; gift cards sold 200.00 - used 90.00 = 110.00 to Gift Cards Outstanding; discounts 129.00 + refunds 71.00; fees 118.64; net 3,901.36",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-047",
@@ -1587,7 +1797,9 @@
     "decided_by": "Computation",
     "reason": "C-07: sales 2026-04-20 to 2026-04-26: gross 4,310.00 - gift cards sold 200.00 = Online Sales 4,110.00; gift cards sold 200.00 - used 90.00 = 110.00 to Gift Cards Outstanding; discounts 129.00 + refunds 71.00; fees 118.64; net 3,901.36",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-047",
@@ -1602,7 +1814,9 @@
     "decided_by": "Computation",
     "reason": "C-07: sales 2026-04-20 to 2026-04-26: gross 4,310.00 - gift cards sold 200.00 = Online Sales 4,110.00; gift cards sold 200.00 - used 90.00 = 110.00 to Gift Cards Outstanding; discounts 129.00 + refunds 71.00; fees 118.64; net 3,901.36",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-048",
@@ -1617,7 +1831,9 @@
     "decided_by": "Computation",
     "reason": "C-07: sales 2026-04-27 to 2026-04-30: gross 2,510.00 - gift cards sold 75.00 = Online Sales 2,435.00; gift cards sold 75.00 - used 50.00 = 25.00 to Gift Cards Outstanding; discounts 75.00 + refunds 48.00; fees 69.17; net 2,267.83",
     "question": "",
-    "ref": "S-0427"
+    "ref": "S-0427",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-048",
@@ -1632,7 +1848,9 @@
     "decided_by": "Computation",
     "reason": "C-07: sales 2026-04-27 to 2026-04-30: gross 2,510.00 - gift cards sold 75.00 = Online Sales 2,435.00; gift cards sold 75.00 - used 50.00 = 25.00 to Gift Cards Outstanding; discounts 75.00 + refunds 48.00; fees 69.17; net 2,267.83",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-048",
@@ -1647,7 +1865,9 @@
     "decided_by": "Computation",
     "reason": "C-07: sales 2026-04-27 to 2026-04-30: gross 2,510.00 - gift cards sold 75.00 = Online Sales 2,435.00; gift cards sold 75.00 - used 50.00 = 25.00 to Gift Cards Outstanding; discounts 75.00 + refunds 48.00; fees 69.17; net 2,267.83",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-048",
@@ -1662,7 +1882,9 @@
     "decided_by": "Computation",
     "reason": "C-07: sales 2026-04-27 to 2026-04-30: gross 2,510.00 - gift cards sold 75.00 = Online Sales 2,435.00; gift cards sold 75.00 - used 50.00 = 25.00 to Gift Cards Outstanding; discounts 75.00 + refunds 48.00; fees 69.17; net 2,267.83",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-048",
@@ -1677,7 +1899,9 @@
     "decided_by": "Computation",
     "reason": "C-07: sales 2026-04-27 to 2026-04-30: gross 2,510.00 - gift cards sold 75.00 = Online Sales 2,435.00; gift cards sold 75.00 - used 50.00 = 25.00 to Gift Cards Outstanding; discounts 75.00 + refunds 48.00; fees 69.17; net 2,267.83",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-049",
@@ -1692,7 +1916,9 @@
     "decided_by": "Rule",
     "reason": "R-03: Wholesale sales: Income when shipped (money received before shipment goes to Customer Deposits); shipped 2026-04-03",
     "question": "",
-    "ref": "W-1044"
+    "ref": "W-1044",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-049",
@@ -1707,7 +1933,9 @@
     "decided_by": "Rule",
     "reason": "R-03: Wholesale sales: Income when shipped (money received before shipment goes to Customer Deposits); shipped 2026-04-03",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-050",
@@ -1722,7 +1950,9 @@
     "decided_by": "Rule",
     "reason": "R-03: Wholesale sales: Income when shipped (money received before shipment goes to Customer Deposits); shipped 2026-04-07",
     "question": "",
-    "ref": "W-1045"
+    "ref": "W-1045",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-050",
@@ -1737,7 +1967,9 @@
     "decided_by": "Rule",
     "reason": "R-03: Wholesale sales: Income when shipped (money received before shipment goes to Customer Deposits); shipped 2026-04-07",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-051",
@@ -1752,7 +1984,9 @@
     "decided_by": "Rule",
     "reason": "R-03: Wholesale sales: Income when shipped (money received before shipment goes to Customer Deposits); shipped 2026-04-09",
     "question": "",
-    "ref": "W-1046"
+    "ref": "W-1046",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-051",
@@ -1767,7 +2001,9 @@
     "decided_by": "Rule",
     "reason": "R-03: Wholesale sales: Income when shipped (money received before shipment goes to Customer Deposits); shipped 2026-04-09",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-052",
@@ -1782,7 +2018,9 @@
     "decided_by": "Rule",
     "reason": "R-03: Wholesale sales: Income when shipped (money received before shipment goes to Customer Deposits); shipped 2026-04-14",
     "question": "",
-    "ref": "W-1047"
+    "ref": "W-1047",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-052",
@@ -1797,7 +2035,9 @@
     "decided_by": "Rule",
     "reason": "R-03: Wholesale sales: Income when shipped (money received before shipment goes to Customer Deposits); shipped 2026-04-14",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-053",
@@ -1812,7 +2052,9 @@
     "decided_by": "Rule",
     "reason": "R-03: Wholesale sales: Income when shipped (money received before shipment goes to Customer Deposits); shipped 2026-04-21",
     "question": "",
-    "ref": "W-1048"
+    "ref": "W-1048",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-053",
@@ -1827,7 +2069,9 @@
     "decided_by": "Rule",
     "reason": "R-03: Wholesale sales: Income when shipped (money received before shipment goes to Customer Deposits); shipped 2026-04-21",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-054",
@@ -1842,7 +2086,9 @@
     "decided_by": "Rule",
     "reason": "R-03: Wholesale sales: Income when shipped (money received before shipment goes to Customer Deposits); shipped 2026-04-24",
     "question": "",
-    "ref": "W-1049"
+    "ref": "W-1049",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-054",
@@ -1857,7 +2103,9 @@
     "decided_by": "Rule",
     "reason": "R-03: Wholesale sales: Income when shipped (money received before shipment goes to Customer Deposits); shipped 2026-04-24",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-055",
@@ -1870,9 +2118,11 @@
     "debit": 5310.0,
     "credit": null,
     "decided_by": "Rule",
-    "reason": "R-05: Coffee and packaging: Cost when received",
+    "reason": "R-05: Coffee and packaging: Cost when received; read as coffee_purchase by model",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "model",
+    "tag": "coffee_purchase"
   },
   {
     "entry": "A-055",
@@ -1885,9 +2135,11 @@
     "debit": null,
     "credit": 5310.0,
     "decided_by": "Rule",
-    "reason": "R-05: Coffee and packaging: Cost when received",
+    "reason": "R-05: Coffee and packaging: Cost when received; read as coffee_purchase by model",
     "question": "",
-    "ref": "HB-2204"
+    "ref": "HB-2204",
+    "read_by": "model",
+    "tag": "coffee_purchase"
   },
   {
     "entry": "A-056",
@@ -1902,7 +2154,9 @@
     "decided_by": "Computation",
     "reason": "R-10: bill 410.00 for 2026-03 replaces accrual CP-0326 395.00; difference 15.00 to Utilities",
     "question": "",
-    "ref": "CP-0326"
+    "ref": "CP-0326",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-056",
@@ -1917,7 +2171,9 @@
     "decided_by": "Computation",
     "reason": "R-10: bill 410.00 for 2026-03 replaces accrual CP-0326 395.00; difference 15.00 to Utilities",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-056",
@@ -1932,7 +2188,9 @@
     "decided_by": "Computation",
     "reason": "R-10: bill 410.00 for 2026-03 replaces accrual CP-0326 395.00; difference 15.00 to Utilities",
     "question": "",
-    "ref": "CP-0326"
+    "ref": "CP-0326",
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-057",
@@ -1945,9 +2203,11 @@
     "debit": 738.0,
     "credit": null,
     "decided_by": "Rule",
-    "reason": "R-05: Coffee and packaging: Cost when received",
+    "reason": "R-05: Coffee and packaging: Cost when received; read as retail_packaging by model",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "model",
+    "tag": "retail_packaging"
   },
   {
     "entry": "A-057",
@@ -1960,9 +2220,11 @@
     "debit": null,
     "credit": 738.0,
     "decided_by": "Rule",
-    "reason": "R-05: Coffee and packaging: Cost when received",
+    "reason": "R-05: Coffee and packaging: Cost when received; read as retail_packaging by model",
     "question": "",
-    "ref": "BX-7744"
+    "ref": "BX-7744",
+    "read_by": "model",
+    "tag": "retail_packaging"
   },
   {
     "entry": "A-058",
@@ -1975,9 +2237,11 @@
     "debit": 420.0,
     "credit": null,
     "decided_by": "Correction",
-    "reason": "C-09: Any carrier, inbound coffee only: Coffee Beans",
+    "reason": "C-09: Any carrier, inbound coffee only: Coffee Beans; read as inbound_coffee_freight by model",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "model",
+    "tag": "inbound_coffee_freight"
   },
   {
     "entry": "A-058",
@@ -1990,9 +2254,11 @@
     "debit": null,
     "credit": 420.0,
     "decided_by": "Correction",
-    "reason": "C-09: Any carrier, inbound coffee only: Coffee Beans",
+    "reason": "C-09: Any carrier, inbound coffee only: Coffee Beans; read as inbound_coffee_freight by model",
     "question": "",
-    "ref": "NF-5501"
+    "ref": "NF-5501",
+    "read_by": "model",
+    "tag": "inbound_coffee_freight"
   },
   {
     "entry": "A-059",
@@ -2005,9 +2271,11 @@
     "debit": 295.0,
     "credit": null,
     "decided_by": "Correction",
-    "reason": "C-03: All Northway Freight: Shipping and Fulfillment",
+    "reason": "C-03: All Northway Freight: Shipping and Fulfillment; read as outbound_freight by model",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "model",
+    "tag": "outbound_freight"
   },
   {
     "entry": "A-059",
@@ -2020,9 +2288,11 @@
     "debit": null,
     "credit": 295.0,
     "decided_by": "Correction",
-    "reason": "C-03: All Northway Freight: Shipping and Fulfillment",
+    "reason": "C-03: All Northway Freight: Shipping and Fulfillment; read as outbound_freight by model",
     "question": "",
-    "ref": "NF-5538"
+    "ref": "NF-5538",
+    "read_by": "model",
+    "tag": "outbound_freight"
   },
   {
     "entry": "A-060",
@@ -2035,9 +2305,11 @@
     "debit": 2640.0,
     "credit": null,
     "decided_by": "Correction",
-    "reason": "C-06: Every repair to equipment we own: Repairs and Maintenance",
+    "reason": "C-06: Every repair to equipment we own: Repairs and Maintenance; read as repair_existing_equipment by model",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "model",
+    "tag": "repair_existing_equipment"
   },
   {
     "entry": "A-060",
@@ -2050,9 +2322,11 @@
     "debit": null,
     "credit": 2640.0,
     "decided_by": "Correction",
-    "reason": "C-06: Every repair to equipment we own: Repairs and Maintenance",
+    "reason": "C-06: Every repair to equipment we own: Repairs and Maintenance; read as repair_existing_equipment by model",
     "question": "",
-    "ref": "BR-118"
+    "ref": "BR-118",
+    "read_by": "model",
+    "tag": "repair_existing_equipment"
   },
   {
     "entry": "A-061",
@@ -2065,9 +2339,11 @@
     "debit": 4130.0,
     "credit": null,
     "decided_by": "Rule",
-    "reason": "R-05: Coffee and packaging: Cost when received",
+    "reason": "R-05: Coffee and packaging: Cost when received; read as coffee_purchase by model",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "model",
+    "tag": "coffee_purchase"
   },
   {
     "entry": "A-061",
@@ -2080,9 +2356,11 @@
     "debit": null,
     "credit": 4130.0,
     "decided_by": "Rule",
-    "reason": "R-05: Coffee and packaging: Cost when received",
+    "reason": "R-05: Coffee and packaging: Cost when received; read as coffee_purchase by model",
     "question": "",
-    "ref": "HB-2211"
+    "ref": "HB-2211",
+    "read_by": "model",
+    "tag": "coffee_purchase"
   },
   {
     "entry": "A-062",
@@ -2095,9 +2373,11 @@
     "debit": 340.0,
     "credit": null,
     "decided_by": "Correction",
-    "reason": "C-11: This transaction only: Advertising",
+    "reason": "C-11: This transaction only: Advertising; read as coffee_samples by model",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "model",
+    "tag": "coffee_samples"
   },
   {
     "entry": "A-062",
@@ -2110,9 +2390,11 @@
     "debit": null,
     "credit": 340.0,
     "decided_by": "Correction",
-    "reason": "C-11: This transaction only: Advertising",
+    "reason": "C-11: This transaction only: Advertising; read as coffee_samples by model",
     "question": "",
-    "ref": "HB-2212"
+    "ref": "HB-2212",
+    "read_by": "model",
+    "tag": "coffee_samples"
   },
   {
     "entry": "A-063",
@@ -2125,9 +2407,11 @@
     "debit": 486.0,
     "credit": null,
     "decided_by": "Correction",
-    "reason": "C-08: Every shipping box purchase: Packaging",
+    "reason": "C-08: Every shipping box purchase: Packaging; read as shipping_boxes by model",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "model",
+    "tag": "shipping_boxes"
   },
   {
     "entry": "A-063",
@@ -2140,9 +2424,11 @@
     "debit": null,
     "credit": 486.0,
     "decided_by": "Correction",
-    "reason": "C-08: Every shipping box purchase: Packaging",
+    "reason": "C-08: Every shipping box purchase: Packaging; read as shipping_boxes by model",
     "question": "",
-    "ref": "BX-7790"
+    "ref": "BX-7790",
+    "read_by": "model",
+    "tag": "shipping_boxes"
   },
   {
     "entry": "A-064",
@@ -2155,9 +2441,11 @@
     "debit": 650.0,
     "credit": null,
     "decided_by": "Tag",
-    "reason": "T-professional_services: professional_services -> 6350 Professional Fees; tag from vendor alias V-alder_finch",
+    "reason": "T-professional_services: professional_services -> 6350 Professional Fees; read as professional_services by alias V-alder_finch",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "professional_services"
   },
   {
     "entry": "A-064",
@@ -2170,9 +2458,11 @@
     "debit": null,
     "credit": 650.0,
     "decided_by": "Tag",
-    "reason": "T-professional_services: professional_services -> 6350 Professional Fees; tag from vendor alias V-alder_finch",
+    "reason": "T-professional_services: professional_services -> 6350 Professional Fees; read as professional_services by alias V-alder_finch",
     "question": "",
-    "ref": "AF-0426"
+    "ref": "AF-0426",
+    "read_by": "alias",
+    "tag": "professional_services"
   },
   {
     "entry": "A-065",
@@ -2185,9 +2475,11 @@
     "debit": 1980.0,
     "credit": null,
     "decided_by": "Correction",
-    "reason": "C-10: Every equipment purchase: Equipment; ME-302 total 2,620.00 (1,980.00 + 640.00) >= 2,500.00: Equipment",
+    "reason": "C-10: Every equipment purchase: Equipment; ME-302 total 2,620.00 (1,980.00 + 640.00) >= 2,500.00: Equipment; read as new_equipment by model, M-403",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "model",
+    "tag": "new_equipment"
   },
   {
     "entry": "A-065",
@@ -2200,9 +2492,11 @@
     "debit": null,
     "credit": 1980.0,
     "decided_by": "Correction",
-    "reason": "C-10: Every equipment purchase: Equipment; ME-302 total 2,620.00 (1,980.00 + 640.00) >= 2,500.00: Equipment",
+    "reason": "C-10: Every equipment purchase: Equipment; ME-302 total 2,620.00 (1,980.00 + 640.00) >= 2,500.00: Equipment; read as new_equipment by model, M-403",
     "question": "",
-    "ref": "ME-302"
+    "ref": "ME-302",
+    "read_by": "model",
+    "tag": "new_equipment"
   },
   {
     "entry": "A-066",
@@ -2215,9 +2509,11 @@
     "debit": 640.0,
     "credit": null,
     "decided_by": "Correction",
-    "reason": "C-10: Every equipment purchase: Equipment; ME-302 total 2,620.00 (1,980.00 + 640.00) >= 2,500.00: Equipment",
+    "reason": "C-10: Every equipment purchase: Equipment; ME-302 total 2,620.00 (1,980.00 + 640.00) >= 2,500.00: Equipment; read as new_equipment by model, M-403",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "model",
+    "tag": "new_equipment"
   },
   {
     "entry": "A-066",
@@ -2230,9 +2526,11 @@
     "debit": null,
     "credit": 640.0,
     "decided_by": "Correction",
-    "reason": "C-10: Every equipment purchase: Equipment; ME-302 total 2,620.00 (1,980.00 + 640.00) >= 2,500.00: Equipment",
+    "reason": "C-10: Every equipment purchase: Equipment; ME-302 total 2,620.00 (1,980.00 + 640.00) >= 2,500.00: Equipment; read as new_equipment by model, M-403",
     "question": "",
-    "ref": "ME-302"
+    "ref": "ME-302",
+    "read_by": "model",
+    "tag": "new_equipment"
   },
   {
     "entry": "A-067",
@@ -2245,9 +2543,11 @@
     "debit": 500.0,
     "credit": null,
     "decided_by": "Computation",
-    "reason": "C-01: 6,000.00 / 12 months = 500.00 (month one 2026-04, starts 2026-04-01)",
+    "reason": "C-01: 6,000.00 / 12 months = 500.00 (month one 2026-04, starts 2026-04-01); read as insurance by alias V-pacific_mutual",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "insurance"
   },
   {
     "entry": "A-067",
@@ -2260,9 +2560,11 @@
     "debit": null,
     "credit": 500.0,
     "decided_by": "Computation",
-    "reason": "C-01: 6,000.00 / 12 months = 500.00 (month one 2026-04, starts 2026-04-01)",
+    "reason": "C-01: 6,000.00 / 12 months = 500.00 (month one 2026-04, starts 2026-04-01); read as insurance by alias V-pacific_mutual",
     "question": "",
-    "ref": "K-403"
+    "ref": "K-403",
+    "read_by": "alias",
+    "tag": "insurance"
   },
   {
     "entry": "A-068",
@@ -2275,9 +2577,11 @@
     "debit": 100.0,
     "credit": null,
     "decided_by": "Computation",
-    "reason": "R-09: 1,200.00 / 12 months = 100.00 (month one 2026-04, starts 2026-04-06)",
+    "reason": "R-09: 1,200.00 / 12 months = 100.00 (month one 2026-04, starts 2026-04-06); read as software_subscription by alias V-rooted_email",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": "alias",
+    "tag": "software_subscription"
   },
   {
     "entry": "A-068",
@@ -2290,9 +2594,11 @@
     "debit": null,
     "credit": 100.0,
     "decided_by": "Computation",
-    "reason": "R-09: 1,200.00 / 12 months = 100.00 (month one 2026-04, starts 2026-04-06)",
+    "reason": "R-09: 1,200.00 / 12 months = 100.00 (month one 2026-04, starts 2026-04-06); read as software_subscription by alias V-rooted_email",
     "question": "",
-    "ref": "CC-403"
+    "ref": "CC-403",
+    "read_by": "alias",
+    "tag": "software_subscription"
   },
   {
     "entry": "A-069",
@@ -2307,7 +2613,9 @@
     "decided_by": "Computation",
     "reason": "R-10: estimate for 2026-04 = most recent actual bill CP-0326 (B-402) 410.00",
     "question": "",
-    "ref": null
+    "ref": null,
+    "read_by": null,
+    "tag": null
   },
   {
     "entry": "A-069",
@@ -2322,6 +2630,8 @@
     "decided_by": "Computation",
     "reason": "R-10: estimate for 2026-04 = most recent actual bill CP-0326 (B-402) 410.00",
     "question": "",
-    "ref": "CP-0426"
+    "ref": "CP-0426",
+    "read_by": null,
+    "tag": null
   }
 ]

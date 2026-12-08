@@ -1,11 +1,13 @@
 // lib/review.ts: sign-off stays locked until every review item is resolved the way its kind allows, and
 // every entry balances. Uses April's real review item (W-1050 deferred) plus a synthetic Ask Client line
 // built from an April card charge, and one built from April's Rooted Email prepaid release (a month-end
-// entry, as engine/month_end.py books a prepaid read as unknown). Run: npm test.
+// entry, as engine/month_end.py books a prepaid read as unknown). Also: a month the firm closed in the
+// workbook (April) has nothing open and nothing to sign. Run: npm test.
 
 import { describe, expect, it } from "vitest";
 import { applyChanges, fixedAccounts, keyLines } from "./changes";
-import { allowedActions, EMPTY_STATE, itemKey, signOffStatus, stillAskClient, type ReviewState } from "./review";
+import { MONTHS } from "./config";
+import { allowedActions, closedMonthStatus, EMPTY_STATE, itemKey, signOffStatus, stillAskClient, type ReviewState } from "./review";
 import { ACCOUNTS, aprEntries, aprReview, chartFromWorkbook } from "./testdata";
 import type { ReviewItem } from "./types";
 
@@ -85,6 +87,16 @@ describe("sign-off", () => {
     const { lines, review } = month();
     expect(allowedActions(review[1], lines.filter((l) => l.source_id === "CC-404"), fixed)).toEqual(["change", "wait"]);
     expect(allowedActions(review[0], [], fixed)).toEqual(["approve"]);   // W-1050: deferred, nothing booked
+  });
+
+  it("a month closed in the workbook has nothing open and nothing to sign, whatever its review lists", () => {
+    // April as published: W-1050's deferral was settled by Apr Entries, so it is not the accountant's.
+    const lines = keyLines(aprEntries());
+    expect(closedMonthStatus(aprReview(), lines)).toEqual({ total: 1, resolved: 1, open: [], unbalanced: [], ready: false });
+  });
+
+  it("only April is closed in the workbook; May is reviewed and signed in the portal", () => {
+    expect(Object.fromEntries(MONTHS.map((m) => [m.key, m.closedIn]))).toEqual({ may: null, apr: "Apr Entries" });
   });
 
   it("answers a prepaid release the engine put in Ask Client (a month-end ADJ entry) like any other row", () => {

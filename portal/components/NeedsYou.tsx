@@ -1,10 +1,12 @@
 // Section 3, what needs you: one card per review item (review.json), with what the system did, why it is
 // here, and the resolutions its kind allows (lib/review.ts allowedActions): approve, change the account, or
 // for Ask Client, book it once the client answers or leave it waiting. Then every line you changed anywhere,
-// with Undo. A card's resolution decides its source's lines as a whole (lib/state.ts).
+// with Undo. A card's resolution decides its source's lines as a whole (lib/state.ts). For a month the firm
+// closed in the workbook (View closedIn) the cards are read-only: each says the workbook settled it.
 
 import { useState } from "react";
 import { applyChanges, canChange, type Changes } from "@/lib/changes";
+import { FIRM } from "@/lib/config";
 import { monthLabel, when } from "@/lib/format";
 import { fmt } from "@/lib/money";
 import { allowedActions, groupBySource, itemKey, KINDS, openReason, type Action, type Resolution, type SignOffStatus } from "@/lib/review";
@@ -30,8 +32,16 @@ export function NeedsYou({ v, status }: { v: View; status: SignOffStatus }) {
     <section id="needs-you" className="panel">
       <h2>
         <span className="n">3</span>What needs you
-        <span className={`pill ${status.open.length ? "warn" : "ok"}`}>{status.resolved} of {status.total} resolved</span>
+        {v.closedIn
+          ? <span className="pill ok">closed in {v.closedIn}</span>
+          : <span className={`pill ${status.open.length ? "warn" : "ok"}`}>{status.resolved} of {status.total} resolved</span>}
       </h2>
+      {v.closedIn ? (
+        <p className="muted">
+          {FIRM} closed {v.label} in the workbook. The engine closed it again from its inputs to show it matches,
+          and these are the items that run raised: {v.closedIn} already settles each one, so nothing here needs you.
+        </p>
+      ) : null}
       {v.data.review.length === 0 ? <p className="muted">Nothing to review this month.</p> : null}
       <div className="cards">
         {v.data.review.map((item, i) => {
@@ -50,6 +60,16 @@ export function NeedsYou({ v, status }: { v: View; status: SignOffStatus }) {
           );
         })}
       </div>
+      {v.closedIn ? null : <Changed v={v} changed={changed} />}
+    </section>
+  );
+}
+
+/** The lines the accountant moved to another account, with Undo while the month is open. Not shown for a
+ *  month closed in the workbook, where nothing can be changed. */
+function Changed({ v, changed }: { v: View; changed: ReviewedLine[] }) {
+  return (
+    <>
       <h3>Changed by you</h3>
       {changed.length ? (
         <table className="lines">
@@ -74,7 +94,7 @@ export function NeedsYou({ v, status }: { v: View; status: SignOffStatus }) {
       ) : (
         <p className="muted small">No lines changed. Any line the system classified can be changed in section 2, and shows here.</p>
       )}
-    </section>
+    </>
   );
 }
 
@@ -161,6 +181,8 @@ function ItemCard({ v, item, k, src, engineSrc, res, why }: {
             <button type="button" onClick={() => v.dispatch({ type: "unresolve", key: k, lineKeys })}>Undo</button>
           ) : null}
         </div>
+      ) : v.closedIn ? (
+        <p className="resolved muted small">Settled in {v.closedIn}, the firm&apos;s final entries for {v.label}.</p>
       ) : v.locked ? null : (
         <div className="resolve">
           <div className="actions" role="group" aria-label="Resolution">

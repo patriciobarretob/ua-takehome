@@ -76,6 +76,13 @@ export function signOffStatus(review: ReviewItem[], state: ReviewState, lines: R
   return { total: review.length, resolved: review.length - open.length, open, unbalanced: bad, ready: open.length === 0 && bad.length === 0 };
 }
 
+/** The status of a month the firm already closed in the workbook (lib/config.ts MONTHS closedIn): every
+ *  review item counts as resolved, because the workbook's Entries tab already settled it, and the month is
+ *  never ready to sign, because it was signed there. No review state is read: a closed month has none. */
+export function closedMonthStatus(review: ReviewItem[], lines: ReviewedLine[]): SignOffStatus {
+  return { total: review.length, resolved: review.length, open: [], unbalanced: unbalanced(lines), ready: false };
+}
+
 /** Lines grouped by source id, in file order. */
 export function groupBySource<T extends Line>(lines: T[]): Map<string, T[]> {
   const m = new Map<string, T[]>();

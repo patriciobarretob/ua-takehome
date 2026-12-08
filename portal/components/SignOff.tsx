@@ -3,11 +3,12 @@
 // and the signature. Signing needs a name and a ready checklist. It writes the closed books first (the
 // workbook with the month filled in and a Sign-off tab, lib/closedBooks.ts) and downloads them; only if
 // that worked does it lock the month and record the time. A signed month can download them again; Reopen
-// unlocks it.
+// unlocks it. A month the firm closed in the workbook (View closedIn) has no checklist or signature: it
+// says where it was signed and shows only what carries forward.
 
 import { useState, type FormEvent } from "react";
 import { BooksError, booksFileName, buildClosedBooks } from "@/lib/closedBooks";
-import { DATA_ROOT, TEMPLATE_URL } from "@/lib/config";
+import { DATA_ROOT, FIRM, TEMPLATE_URL } from "@/lib/config";
 import { monthLabel, when } from "@/lib/format";
 import { fmt } from "@/lib/money";
 import { itemKey, stillAskClient, type SignOff as Signature, type SignOffStatus } from "@/lib/review";
@@ -79,6 +80,13 @@ export function SignOff({ v, status }: { v: View; status: SignOffStatus }) {
     <section id="sign-off" className="panel">
       <h2><span className="n">5</span>Sign off</h2>
       <div className="grid2">
+        {v.closedIn ? (
+          <div>
+            <h3>Closed in the workbook</h3>
+            <p>{FIRM} signed off {v.label} in the workbook: {v.closedIn} holds its final entries, so there is nothing to sign here.</p>
+            <p className="muted small">Shown as the reference month: its closing balances below are where {v.next} starts.</p>
+          </div>
+        ) : (
         <div>
           <h3>Before you sign</h3>
           <ul className="checklist">
@@ -126,6 +134,7 @@ export function SignOff({ v, status }: { v: View; status: SignOffStatus }) {
           )}
           {error ? <p className="bad-text small" role="alert">Not signed: {error}</p> : null}
         </div>
+        )}
         <div>
           <h3>What carries to {v.next}</h3>
           <Balances rows={closingRows(v.data.close.closing)} />

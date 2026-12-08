@@ -11,10 +11,14 @@ export type BooksTabs = { entries: string; pnl: string };
 
 /** Months the portal knows, newest first: the first one that is published opens by default. `prior` is the
  *  month its P&L is compared with. `books`: the tabs its signed workbook fills; null for April, whose final
- *  entries are already in the workbook (Apr Entries is the answer key), so there is nothing to download. */
-export const MONTHS: { key: string; label: string; short: string; prior: string | null; books: BooksTabs | null }[] = [
-  { key: "may", label: "May 2026", short: "May", prior: "apr", books: { entries: "May Entries", pnl: "May P&L" } },
-  { key: "apr", label: "April 2026", short: "April", prior: null, books: null },
+ *  entries are already in the workbook (Apr Entries is the answer key), so there is nothing to download.
+ *  `closedIn`: the workbook tab holding the month's final entries when the firm already closed it there.
+ *  Such a month is a reference, shown read-only: the engine closed it again from its inputs to prove it
+ *  matches, so its review items are already settled in that tab and there is nothing to approve or sign.
+ *  null: the accountant reviews and signs the month here. */
+export const MONTHS: { key: string; label: string; short: string; prior: string | null; books: BooksTabs | null; closedIn: string | null }[] = [
+  { key: "may", label: "May 2026", short: "May", prior: "apr", books: { entries: "May Entries", pnl: "May P&L" }, closedIn: null },
+  { key: "apr", label: "April 2026", short: "April", prior: null, books: null, closedIn: "Apr Entries" },
 ];
 
 /** The workbook the closed books are written into: a byte-for-byte copy of data/workbook.xlsx (npm run
