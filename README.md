@@ -11,8 +11,6 @@ I split the sytem in two parts to utilize the strength of each language/framewor
 Live link:
 https://ua-takehome.vercel.app
 
-Live link with improved UI/UX:
-
 Path to filled workbook:
 deliverables/Tidewell_Close_May2026_signed.xlsx
 
